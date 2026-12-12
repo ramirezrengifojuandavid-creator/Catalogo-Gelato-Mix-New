@@ -24,8 +24,8 @@ CHROME = '/opt/pw-browsers/chromium'  # navegador del entorno en la nube
 # Valores esperados: actualízalos si cambian los productos a propósito.
 TOTAL_PRODUCTS = 58
 LINE_COUNTS = {'Tradicionales': 13, 'Premium': 13, 'Sin Azúcar': 13, 'Limpieza': 4}
-SECTIONS = ['#inicio', '#mezclas', '#promo', '#diferencias', '#catalogo', '#kits', '#rentabilidad',
-            '#academia', '#preparacion', '#preguntas', '#contacto']
+SECTIONS = ['#inicio', '#mezclas', '#promo', '#diferencias', '#catalogo', '#kits', '#insumos', '#rentabilidad',
+            '#academia', '#preparacion', '#preguntas', '#instagram', '#contacto']
 NAV = ['Inicio', 'Mezclas', 'Sabores', 'Promoción 20 + 1', 'Calculadora', 'Kits', 'Aprende', 'Contacto']
 PROMO_CASES = {0: 0, 5: 0, 15: 0, 19: 0, 20: 1, 21: 1, 39: 1, 40: 2, 41: 2, 60: 3}
 WA = 'https://wa.me/573017615114'
@@ -219,6 +219,17 @@ def main():
         check('16. Calculadora: rendimiento, mezcla por cono y gastos fijos', c1[0] == 50 and c1[1] == '$760' and neta1 - neta2 == 1000000 and 'NaN' not in c1[2], f'{c1}, diferencia={neta1 - neta2}')
         page.evaluate('cart = {}; renderCart();')
 
+        # ---------- Insumos, Instagram y datos del negocio ----------
+        page.click('#insKit .btn')
+        page.wait_for_timeout(300)
+        kit = page.evaluate("Object.values(cart).map(x => x.name).sort()")
+        page.evaluate('toggleCart(false); cart = {}; renderCart();')
+        html = page.content()
+        ig = page.get_attribute('#instagram a.ig', 'href')
+        bad = [w for w in ['leche fría', 'local 1146', '¿Cuándo llegan las máquinas'] if w in html]
+        ok = kit == sorted(['Jabón Líquido Neutro Biodegradable', 'Sanitizante', 'Vaselina para Alimentos']) and 'local 1134' in html and ig == 'https://www.instagram.com/gelato.mix.distribuidora/' and not bad
+        check('17. Kit de limpieza, Instagram, leche líquida entera y local 1134', ok, f'kit={kit}, ig={ig}, sobra={bad}')
+
         if shots:
             page.evaluate('window.scrollTo(0,0)')
             page.wait_for_timeout(600)
@@ -243,7 +254,7 @@ def main():
         c, pg, merr, sw = phone(False)
         c2, pg2, merr2, sw2 = phone(True)
         ok = sw == [390, 390] and sw2[1] == 390 and not merr and not merr2
-        check('17. Sin scroll horizontal en 390 px (y sin errores)', ok, f'ancho={sw} / modo celular={sw2}, errores={(merr + merr2)[:2]}')
+        check('18. Sin scroll horizontal en 390 px (y sin errores)', ok, f'ancho={sw} / modo celular={sw2}, errores={(merr + merr2)[:2]}')
         if shots:
             pg2.evaluate('window.scrollTo(0,0)')
             pg2.wait_for_timeout(600)

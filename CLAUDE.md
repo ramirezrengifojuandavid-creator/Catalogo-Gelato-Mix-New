@@ -9,7 +9,7 @@ Guía de trabajo para Claude Code en este repositorio. Léela completa antes de 
 - **Cliente**: emprendedores y dueños de heladerías, puntos de venta y negocios de vending, que compran para revender. Son adultos que buscan rentabilidad, confianza y rapidez.
 - **Objetivo del sitio**: que el visitante arme su pedido y lo envíe por **WhatsApp (+57 301 761 5114)**. Envíos a toda Colombia; el flete se cotiza por WhatsApp.
 - **Argumento clave**: cada cono le cuesta al cliente **$600 a $700 con todo incluido**.
-- **Datos del local**: Calle 44 # 80-237, C.C. La Gran Esquina, local 1146, Medellín. Teléfonos 301 761 5114 y 305 240 0668. Instagram @gelato.mix.distribuidora.
+- **Datos del local**: Calle 44 # 80-237, C.C. La Gran Esquina, local 1134, Medellín. Teléfonos 301 761 5114 y 305 240 0668. Instagram @gelato.mix.distribuidora.
 - **URL pública**: https://gelatomixprojectnew.vercel.app/. El dominio anterior `gelato-mix.detroyuniverse.lat` ya no está bajo control del dueño: no lo uses en enlaces ni QR.
 - **El dueño no programa.** Entrégale archivos listos y pasos simples, en español y en respuestas cortas.
 
@@ -25,8 +25,9 @@ Guía de trabajo para Claude Code en este repositorio. Léela completa antes de 
 │   ├── addons/{geometries,environments,controls}/
 │   └── fonts/LilitaOne.ttf            # fuente de marca para las etiquetas de las bolsas
 ├── tests/smoke_test.py # prueba de humo con Playwright (Python)
+├── promo/              # piezas para Instagram (publicación, historia, QR y texto); no se publica en el sitio
 ├── .claude/skills/     # skills del proyecto (ver sección 11)
-├── .vercelignore       # evita que CLAUDE.md, .claude/ y tests/ se publiquen en el sitio
+├── .vercelignore       # evita que CLAUDE.md, .claude/, tests/ y promo/ se publiquen en el sitio
 └── CLAUDE.md
 ```
 
@@ -64,7 +65,8 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 - **Primero el celular**: prueba en 390 px. No puede haber scroll horizontal.
 - Un llamado a la acción principal por sección; WhatsApp siempre accesible.
 - Las máquinas 3D muestran el funcionamiento real: **2 sabores y la boquilla central combinada**.
-- Orden de la página: barra 20 + 1, menú (Inicio, Mezclas, Sabores, Promoción 20 + 1, Calculadora, Kits, Aprende, Contacto), héroe, categorías y más pedidos (`#mezclas`), promoción (`#promo`), diferencias Tradicional/Premium, catálogo, Arma tu caja (`#kits`), calculadora, academia, preparación, preguntas, contacto.
+- Orden de la página: barra 20 + 1, menú (Inicio, Mezclas, Sabores, Promoción 20 + 1, Calculadora, Kits, Aprende, Contacto), héroe, categorías y más pedidos (`#mezclas`), promoción (`#promo`), diferencias Tradicional/Premium, catálogo, Arma tu caja (`#kits`), insumos de limpieza (`#insumos`, con kit básico a precio normal), calculadora, academia, preparación, preguntas, Instagram (`#instagram`), contacto.
+- La preparación de Tradicional y Yogurt es con **leche líquida entera** (no "leche fría").
 - **Promoción 20 + 1** (configurable en `PROMO`): por cada 20 bolsas de Tradicional o Premium (cualquier sabor) va 1 bolsa adicional sin costo (`Math.floor(n/20)`). Limpieza, Yogurt, Sin Azúcar y Vending no cuentan. Internamente el regalo es Tradicional, pero al cliente solo se le dice "bolsa adicional"; el regalo nunca cuenta para más regalos.
 - No hay testimonios porque no hay reseñas reales; no los inventes.
 - Las bolsas del catálogo giran 120° y vuelven de frente (ciclo de 7 s, en ola); al girar muestran un reverso de marca (`paintCardBack`).
@@ -92,7 +94,7 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 ## 8. Pruebas
 
 ```bash
-python3 tests/smoke_test.py            # 17 verificaciones: secciones y menú, conteos, buscador, promoción 20 + 1 (19, 20, 21, 39, 40, 41 y 60 bolsas), Arma tu caja, carrito, WhatsApp, calculadora, 390 px, errores JS
+python3 tests/smoke_test.py            # 18 verificaciones: secciones y menú, insumos, Instagram, conteos, buscador, promoción 20 + 1 (19, 20, 21, 39, 40, 41 y 60 bolsas), Arma tu caja, carrito, WhatsApp, calculadora, 390 px, errores JS
 python3 tests/smoke_test.py --shots    # además guarda capturas en tests/screenshots/ (ignoradas por git)
 ```
 
