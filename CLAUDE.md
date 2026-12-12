@@ -34,7 +34,7 @@ Dentro de `index.html` hay tres bloques de script:
 
 1. **Script clásico**: datos (`PRODUCTS`, `LINES`, `KITS`, `FAQS`, `ACADEMIA`, `MACHINES`, `PREP`), catálogo con filtros, buscador y carrusel, carrito (`cart`, `localStorage` `gm_cart`), WhatsApp (`orderMessage`, `openWhatsApp`, `sendToWhatsApp`), calculadora de rentabilidad, kits y dibujo de etiquetas de las bolsas (`paintLabel`, `paintFront`, `paintBack`).
 2. **Módulo three.js** (`importmap` → `./vendor/`): máquinas 3D de `#maquinas` (`GM3D`) y bolsas 3D del catálogo (`initPouches`, con respaldo plano `flatPouches`).
-3. **Módulo three.js del hero** (`#heroStage`, `GMHero`): máquina con dos tolvas (Vainilla y Fresa) y tres boquillas, donde la del centro sirve el mixto.
+3. **Módulo three.js del hero** (`#heroStage`, `GMHero`): máquina con dos tolvas (Vainilla y Chocolate) y tres boquillas: sirve un cono de vainilla, uno de chocolate y el mixto por la boquilla central; los tres quedan a la vista.
 
 No hay backend, compilación ni `package.json`. Los logos van en base64 dentro de `index.html` (`LOGO`, `LOGOW`).
 
@@ -64,6 +64,8 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 - **Primero el celular**: prueba en 390 px. No puede haber scroll horizontal.
 - Un llamado a la acción principal por sección; WhatsApp siempre accesible.
 - Las máquinas 3D muestran el funcionamiento real: **2 sabores y la boquilla central combinada**.
+- Las bolsas del catálogo giran 120° y vuelven de frente (ciclo de 7 s, en ola); al girar muestran un reverso de marca (`paintCardBack`).
+- El héroe no lleva partículas ni adornos que compitan con la máquina.
 - Las dos máquinas (mesa y piso) **llegan en enero de 2027**: estado `jan` en `MACHINES`. Cuando lleguen, cambia el estado (ver `MACHINE_STATUS`) y quita el aviso "Nuevo" del héroe.
 - No vuelvas a agregar lo que se eliminó a propósito: el Club Gelato (cuentas y puntos) y las máquinas de granizado y de yogurt.
 - Antes de cambiar colores, tipografías o estructura visual, **pregúntale al dueño qué cambia y qué no**.
