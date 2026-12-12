@@ -122,10 +122,9 @@ No hace falta instalar nada más. Playwright para Python ya está en el entorno 
 - **Flujo**:
   1. Cambios en una rama o en local.
   2. `python3 tests/smoke_test.py` en verde.
-  3. Mostrarle al dueño una captura o un resumen.
-  4. Esperar su aprobación.
-  5. Commit a `main`.
-- **Nunca publiques ni hagas push sin la aprobación explícita del dueño.**
+  3. Commit y push a `main` (autorizado por el dueño).
+  4. Mostrarle al dueño una captura o un resumen.
+- **Autorización vigente (diciembre de 2026):** el dueño pidió que cada cambio se suba y se publique sin preguntar. Sube y publica en `main` solo cuando `python3 tests/smoke_test.py` esté en verde; si falla, no publiques y avísale. Después de publicar, mándale un resumen corto con una captura.
 - `.vercelignore` mantiene fuera del sitio público los archivos de trabajo (`CLAUDE.md`, `.claude/`, `tests/`). No lo borres.
 - Si el dueño sube los archivos a mano: en GitHub usa **Add file → Upload files**, arrastra los archivos o carpetas cambiados y toca **Commit changes**.
 - Al cambiar la URL pública, regenera los QR y los stickers.
