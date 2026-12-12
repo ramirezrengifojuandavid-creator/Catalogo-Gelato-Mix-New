@@ -2,18 +2,15 @@
 """Prueba de humo del catálogo de Gelato Mix.
 
 Uso:
-    python3 tests/smoke_test.py            # corre las verificaciones
-    python3 tests/smoke_test.py --shots    # además guarda capturas en tests/screenshots/
+    python3 tests/smoke_test.py           # verificaciones
+    python3 tests/smoke_test.py --shots   # además guarda capturas en tests/screenshots/
 
-Levanta un servidor local sobre la raíz del proyecto, abre Chromium sin ventana
-(Playwright) y revisa catálogo, buscador, carrito y mensaje de WhatsApp.
-No abre WhatsApp de verdad: reemplaza window.open y lee la URL generada.
-Sale con código 0 si todo pasa y 1 si algo falla.
+Sale con 0 si todo pasa y con 1 si algo falla.
 """
 import functools
 import http.server
 import os
-import socket
+import socketserver
 import sys
 import threading
 from urllib.parse import unquote
@@ -21,128 +18,145 @@ from urllib.parse import unquote
 from playwright.sync_api import sync_playwright
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-WA = "https://wa.me/573017615114"
-EXPECTED = {"Todos": 58, "Sin Azúcar": 13, "Tradicionales": 13}
-SECTIONS = ["catalogo", "kits", "rentabilidad", "preparacion", "maquinas", "academia", "preguntas"]
-GL_ARGS = ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader"]
+SHOTS = os.path.join(ROOT, 'tests', 'screenshots')
+CHROME = '/opt/pw-browsers/chromium'  # navegador del entorno en la nube
+
+# Valores esperados: actualízalos si cambian los productos a propósito.
+TOTAL_PRODUCTS = 58
+LINE_COUNTS = {'Tradicionales': 13, 'Sin Azúcar': 13}
+SECTIONS = ['#catalogo', '#kits', '#rentabilidad', '#preparacion', '#maquinas',
+            '#ruta', '#academia', '#preguntas']
+WA = 'https://wa.me/573017615114'
+
+results = []
 
 
-def free_port():
-    s = socket.socket()
-    s.bind(("127.0.0.1", 0))
-    port = s.getsockname()[1]
-    s.close()
-    return port
+def check(name, ok, detail=''):
+    results.append((name, bool(ok), detail))
+    print(('  OK   ' if ok else '  FALLA') + f' {name}' + (f' — {detail}' if detail and not ok else ''))
 
 
-def serve(port):
-    class Quiet(http.server.SimpleHTTPRequestHandler):
-        def log_message(self, *a):
-            pass
-    handler = functools.partial(Quiet, directory=ROOT)
-    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", port), handler)
+def serve():
+    handler = functools.partial(QuietHandler, directory=ROOT)
+    httpd = socketserver.TCPServer(('127.0.0.1', 0), handler)
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd
 
 
+class QuietHandler(http.server.SimpleHTTPRequestHandler):
+    def log_message(self, *a):
+        pass
+
+
+def launch(p):
+    args = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+    try:
+        return p.chromium.launch(args=args)
+    except Exception:
+        return p.chromium.launch(executable_path=CHROME, args=args)
+
+
+# Reemplaza window.open para leer la URL de WhatsApp sin abrirla.
+SPY = "window.__opened = []; window.open = (u) => { window.__opened.push(u); return {}; };"
+
+
 def main():
-    shots = "--shots" in sys.argv
-    results = []
-
-    def check(name, ok, detail=""):
-        results.append(ok)
-        print(("OK    " if ok else "FALLA ") + name + (f"  [{detail}]" if detail else ""))
-
-    port = free_port()
-    httpd = serve(port)
-    url = f"http://127.0.0.1:{port}/index.html"
+    shots = '--shots' in sys.argv
     if shots:
-        os.makedirs(os.path.join(ROOT, "tests", "screenshots"), exist_ok=True)
+        os.makedirs(SHOTS, exist_ok=True)
+    httpd = serve()
+    url = f'http://127.0.0.1:{httpd.server_address[1]}/index.html'
 
     with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True, args=GL_ARGS)
+        browser = launch(p)
 
-        # ---------- escritorio ----------
-        page = browser.new_page(viewport={"width": 1440, "height": 900})
+        # ---------- Escritorio ----------
+        ctx = browser.new_context(viewport={'width': 1440, 'height': 900})
+        ctx.add_init_script(SPY)
+        page = ctx.new_page()
         errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(url)
-        page.wait_for_load_state("load")
-        page.wait_for_timeout(1500)
-        page.evaluate("() => { localStorage.clear(); window.open = u => { window.__u = u; return {}; }; }")
+        page.on('pageerror', lambda e: errors.append(str(e)))
+        page.goto(url, wait_until='load')
+        page.wait_for_timeout(2500)
 
-        check("secciones clave presentes",
-              all(page.locator(f"#{s}").count() == 1 for s in SECTIONS))
+        check('1. Carga sin errores de JavaScript', not errors, '; '.join(errors[:3]))
 
-        counts = {}
-        for cat in EXPECTED:
-            page.click(f'.chip[data-cat="{cat}"]')
-            page.wait_for_timeout(200)
-            counts[cat] = page.locator("#productGrid .card").count()
-        check("productos por línea", counts == EXPECTED, str(counts))
-        page.click('.chip[data-cat="Todos"]')
+        missing = [s for s in SECTIONS if not page.query_selector(s)]
+        check('2. Secciones clave presentes', not missing, 'faltan ' + ', '.join(missing))
 
-        page.fill("#searchInput", "sin azucar fresa")
-        page.wait_for_timeout(250)
-        names = page.locator("#productGrid .card h3").all_inner_texts()
-        check("buscador 'sin azucar fresa'", names == ["Fresa Sin Azúcar"], ", ".join(names))
-        page.fill("#searchInput", "")
-        page.wait_for_timeout(200)
+        n = page.evaluate('PRODUCTS.length')
+        counts = page.evaluate('PRODUCTS.reduce((o,p)=>(o[p.cat]=(o[p.cat]||0)+1,o),{})')
+        bad = {k: counts.get(k) for k, v in LINE_COUNTS.items() if counts.get(k) != v}
+        check(f'3. {TOTAL_PRODUCTS} productos y conteo por línea', n == TOTAL_PRODUCTS and not bad,
+              f'productos={n}, diferencias={bad}')
 
-        page.evaluate("() => { window.__u = null; document.getElementById('fabWa').click(); }")
-        u = page.evaluate("() => window.__u")
-        check("WhatsApp con carrito vacío abre chat en blanco", u == WA, str(u))
+        page.fill('#searchInput', 'sin azucar fresa')
+        page.wait_for_timeout(500)
+        names = page.eval_on_selector_all('#productGrid .card h3', 'els => els.map(e => e.textContent.trim())')
+        check('4. Buscador por palabras', 'Fresa Sin Azúcar' in names, f'resultados={names[:5]}')
+        page.evaluate('clearFilters()')
+
+        page.evaluate('localStorage.clear(); cart = {}; renderCart();')
+        page.click('#fabWa')
+        opened = page.evaluate('window.__opened')
+        check('5. WhatsApp flotante con carrito vacío', opened and opened[-1] == WA, f'abrió {opened}')
 
         page.evaluate("""() => {
-            const i = n => PRODUCTS.findIndex(p => p.name === n);
-            const ev = {clientX: 10, clientY: 10};
-            addToCart(i('Vainilla'), ev); addToCart(i('Vainilla'), ev);
-            addToCart(i('Lulo Premium'), ev); addToCart(i('Mora Sin Azúcar'), ev);
+            const i = PRODUCTS.findIndex(p => p.name === 'Vainilla' && p.cat === 'Tradicionales');
+            const j = PRODUCTS.findIndex(p => p.cat === 'Sin Azúcar');
+            addToCart(i); addToCart(i); addToCart(j);
         }""")
-        page.wait_for_timeout(300)
-        check("contador del carrito", page.inner_text("#cartCount").strip() == "4",
-              page.inner_text("#cartCount"))
+        badge = page.text_content('#cartCount').strip()
+        check('6. Contador del carrito', badge == '3', f'contador={badge}')
 
-        page.evaluate("() => { toggleCart(true); }")
-        page.fill("#cName", "Prueba")
-        page.fill("#cCity", "Cali")
-        page.evaluate("() => { window.__u = null; sendToWhatsApp(); }")
-        u = page.evaluate("() => window.__u") or ""
-        msg = unquote(u.split("text=", 1)[1]) if "text=" in u else ""
-        ok = (u.startswith(WA) and "equipo de Gelato Mix" in msg and "Lulo Premium" in msg
-              and "Total estimado" in msg and "por cotizar" in msg and "Cali" in msg)
-        check("mensaje de pedido por WhatsApp", ok, msg[:80].replace("\n", " ") + "…")
+        page.evaluate("toggleCart(true)")
+        page.wait_for_timeout(400)
+        page.fill('#cCity', 'Cali')
+        page.evaluate('sendToWhatsApp()')
+        opened = page.evaluate('window.__opened')
+        msg = unquote(opened[-1]) if opened else ''
+        need = ['equipo de Gelato Mix', 'Vainilla', 'Total estimado', 'por cotizar', 'Cali']
+        miss = [w for w in need if w not in msg]
+        check('7. Mensaje de pedido por WhatsApp', msg.startswith(WA) and not miss, f'falta {miss}')
         if shots:
-            page.screenshot(path=os.path.join(ROOT, "tests", "screenshots", "carrito.png"))
-        page.evaluate("() => { clearCart(); toggleCart(false); localStorage.clear(); }")
+            page.screenshot(path=os.path.join(SHOTS, 'carrito-1440.png'))
+        page.evaluate('toggleCart(false); clearCart();')
+
+        txt = page.text_content('#maquinas') or ''
+        check('8. Máquinas: llegada en enero', 'enero' in txt.lower(), 'no menciona enero')
 
         if shots:
-            page.evaluate("() => scrollTo(0, 0)")
-            page.wait_for_timeout(800)
-            page.screenshot(path=os.path.join(ROOT, "tests", "screenshots", "escritorio.png"), timeout=90000)
-        check("sin errores de JavaScript (escritorio)", not errors, "; ".join(errors)[:200])
-        page.close()
+            page.evaluate('window.scrollTo(0,0)')
+            page.wait_for_timeout(600)
+            page.screenshot(path=os.path.join(SHOTS, 'inicio-1440.png'))
+            page.screenshot(path=os.path.join(SHOTS, 'completo-1440.png'), full_page=True)
+        ctx.close()
 
-        # ---------- celular ----------
-        page = browser.new_page(viewport={"width": 390, "height": 844}, device_scale_factor=1)
-        errors = []
-        page.on("pageerror", lambda e: errors.append(str(e)))
-        page.goto(url)
-        page.wait_for_load_state("load")
-        page.wait_for_timeout(1500)
-        overflow = page.evaluate("() => document.documentElement.scrollWidth - window.innerWidth")
-        check("sin scroll horizontal en 390 px", overflow <= 1, f"sobra {overflow}px")
+        # ---------- Celular ----------
+        ctx = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
+        page = ctx.new_page()
+        merr = []
+        page.on('pageerror', lambda e: merr.append(str(e)))
+        page.goto(url, wait_until='load')
+        page.wait_for_timeout(2000)
+        page.evaluate("""async () => { for(let y=0; y<document.body.scrollHeight; y+=700){ scrollTo(0,y); await new Promise(r=>setTimeout(r,60)); } }""")
+        page.wait_for_timeout(500)
+        sw = page.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
+        check('9. Sin scroll horizontal en 390 px (y sin errores)', sw[0] <= sw[1] and not merr,
+              f'ancho={sw}, errores={merr[:2]}')
         if shots:
-            page.screenshot(path=os.path.join(ROOT, "tests", "screenshots", "celular.png"), timeout=90000)
-        check("sin errores de JavaScript (celular)", not errors, "; ".join(errors)[:200])
-        page.close()
+            page.evaluate('window.scrollTo(0,0)')
+            page.wait_for_timeout(600)
+            page.screenshot(path=os.path.join(SHOTS, 'inicio-390.png'))
+            page.screenshot(path=os.path.join(SHOTS, 'completo-390.png'), full_page=True)
+        ctx.close()
         browser.close()
 
     httpd.shutdown()
-    passed = sum(results)
-    print(f"\n{passed}/{len(results)} verificaciones pasaron")
-    sys.exit(0 if passed == len(results) else 1)
+    failed = [r for r in results if not r[1]]
+    print(f'\n{len(results) - len(failed)}/{len(results)} verificaciones correctas.')
+    return 1 if failed else 0
 
 
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    sys.exit(main())

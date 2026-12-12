@@ -18,7 +18,8 @@ Guía de trabajo para Claude Code en este repositorio. Léela completa antes de 
 ```
 /
 ├── index.html          # Todo el sitio: HTML + CSS + JS (unas 4.200 líneas, ~373 KB)
-├── media/              # prep.mp4 y prep.jpg (video de preparación)
+├── media/              # prep.mp4 y prep.jpg (video), icon-192.png (ícono) y og.jpg (imagen al compartir)
+├── robots.txt, sitemap.xml  # SEO (apuntan a la URL pública)
 ├── vendor/
 │   ├── three.module.min.js            # three.js r160
 │   ├── addons/{geometries,environments,controls}/
@@ -63,6 +64,7 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 - **Primero el celular**: prueba en 390 px. No puede haber scroll horizontal.
 - Un llamado a la acción principal por sección; WhatsApp siempre accesible.
 - Las máquinas 3D muestran el funcionamiento real: **2 sabores y la boquilla central combinada**.
+- Las dos máquinas (mesa y piso) **llegan en enero de 2027**: estado `jan` en `MACHINES`. Cuando lleguen, cambia el estado (ver `MACHINE_STATUS`) y quita el aviso "Nuevo" del héroe.
 - No vuelvas a agregar lo que se eliminó a propósito: el Club Gelato (cuentas y puntos) y las máquinas de granizado y de yogurt.
 - Antes de cambiar colores, tipografías o estructura visual, **pregúntale al dueño qué cambia y qué no**.
 
