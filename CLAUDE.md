@@ -31,11 +31,12 @@ Guía de trabajo para Claude Code en este repositorio. Léela completa antes de 
 └── CLAUDE.md
 ```
 
-Dentro de `index.html` hay tres bloques de script:
+Dentro de `index.html` hay dos bloques de script:
 
 1. **Script clásico**: datos (`PRODUCTS`, `LINES`, `PROMO`, `SHOW_MACHINES`, `FAQS`, `ACADEMIA`, `MACHINES`, `PREP`), catálogo con filtros, buscador y carrusel, carrito (`cart`, `localStorage` `gm_cart`, validado con `cleanItems`), promoción 20 + 1 (`promoGifts`, `promoState`), constructor **Arma tu caja** (`box`, `localStorage` `gm_box`, `renderBoxGrid`, `renderBoxSummary`, `boxToCart`), WhatsApp (`orderMessage`, `openWhatsApp`, `sendToWhatsApp`), calculadora de rentabilidad y dibujo de etiquetas de las bolsas (`paintLabel`, `paintFront`, `paintBack`; `paintBagImgs` toma una foto fija del modelo 3D almohada para las tarjetas de líneas, más pedidos y Arma tu caja; sin WebGL usa `flatBag`).
 2. **Módulo three.js** (`importmap` → `./vendor/`): máquinas 3D de `#maquinas` (`GM3D`) y bolsas 3D del catálogo (`initPouches`, con respaldo plano `flatPouches`).
-3. **Módulo three.js del hero** (`#heroStage`, `GMHero`): dos tolvas de vidrio (Vainilla y Chocolate) reciben la mezcla y la sueltan a un recipiente de vidrio donde se combina; su boquilla sirve **un solo cono mixto**. Fondo azul noche dentro de la tarjeta, como la referencia que entregó el dueño.
+
+El héroe ya **no lleva animación**: muestra tres bolsas (Vainilla, Chocolate y Fresa Premium) en `.hero-bags`, con fotos del modelo 3D (`paintBagImgs`). El dueño pidió quitar la animación de tolvas y cono.
 
 No hay backend, compilación ni `package.json`. Los logos van en base64 dentro de `index.html` (`LOGO`, `LOGOW`).
 
@@ -70,7 +71,7 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 - **Promoción 20 + 1** (configurable en `PROMO`): por cada 20 bolsas de Tradicional o Premium (cualquier sabor) va 1 bolsa adicional sin costo (`Math.floor(n/20)`). Limpieza, Yogurt, Sin Azúcar y Vending no cuentan. Internamente el regalo es Tradicional, pero al cliente solo se le dice "bolsa adicional"; el regalo nunca cuenta para más regalos.
 - No hay testimonios porque no hay reseñas reales; no los inventes.
 - Las bolsas del catálogo giran 120° y vuelven de frente (ciclo de 7 s, en ola); al girar muestran un reverso de marca (`paintCardBack`).
-- El héroe no lleva partículas ni adornos que compitan con la máquina.
+- El héroe muestra las bolsas, sin animaciones ni adornos que compitan con el producto.
 - Las dos máquinas (mesa y piso) **llegan en enero de 2027**: estado `jan` en `MACHINES`. Por ahora están **ocultas** (`SHOW_MACHINES = false`): el código y las secciones `#maquinas` y `#ruta` siguen en el archivo con `data-feature="machines"`. Para mostrarlas, pon `SHOW_MACHINES = true` y cambia el estado (ver `MACHINE_STATUS`).
 - No vuelvas a agregar lo que se eliminó a propósito: el Club Gelato (cuentas y puntos) y las máquinas de granizado y de yogurt.
 - Antes de cambiar colores, tipografías o estructura visual, **pregúntale al dueño qué cambia y qué no**.
