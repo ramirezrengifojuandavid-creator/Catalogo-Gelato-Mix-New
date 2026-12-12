@@ -210,17 +210,23 @@ input{font:inherit;color:inherit}
 .vframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;background:#1b222d}
 .vframe::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);z-index:2}
 .hero-frame{height:min(78vh,720px);aspect-ratio:9/16;max-width:100%}
-.hero3d{background:radial-gradient(120% 70% at 50% 28%,#ffffff 0%,#eef6fb 50%,#d8eaf5 100%),var(--poster,none) center/cover no-repeat}
-.hero3d.ready{background:radial-gradient(120% 70% at 50% 28%,#ffffff 0%,#eef6fb 50%,#d8eaf5 100%)}
+.hero3d{background:radial-gradient(90% 55% at 50% 38%,#2b4763 0%,#172c42 55%,#0b1726 100%),var(--poster,none) center/cover no-repeat;box-shadow:0 30px 60px -28px rgba(8,30,52,.55)}
+.hero3d.ready{background:radial-gradient(90% 55% at 50% 38%,#2b4763 0%,#172c42 55%,#0b1726 100%)}
+.hero3d::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.12),inset 0 0 80px rgba(0,0,0,.35)}
 .hero3d canvas.h3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 .h3d-ui{position:absolute;inset:0;pointer-events:none;z-index:3}
-.h3d-tag{position:absolute;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line-2);font-size:12.5px;font-weight:800;color:var(--text);box-shadow:0 8px 20px -10px rgba(12,52,82,.35);white-space:nowrap}
-.h3d-tag.on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,146,206,.15)}
-.h3d-tag i,.h3d-spouts i{width:11px;height:11px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(12,52,82,.18)}
-.h3d-spouts{position:absolute;left:12px;right:12px;bottom:44px;display:flex;justify-content:center;gap:6px}
-.h3d-spouts span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--muted);transition:.35s var(--ease)}
-.h3d-spouts span.on{background:var(--brand);border-color:var(--brand);color:#fff;transform:translateY(-2px);box-shadow:0 10px 22px -10px rgba(0,146,206,.8)}
-.h3d-note{position:absolute;left:0;right:0;bottom:16px;text-align:center;font-size:11.5px;font-weight:700;color:var(--soft);letter-spacing:.02em}
+.h3d-ui [data-a]{position:absolute;white-space:nowrap}
+.h3d-tag{transform:translate(-50%,-50%);padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.22);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);font-size:14px;font-weight:800;color:#fff;letter-spacing:.01em}
+.h3d-name{transform:translate(-50%,0);font-family:'Oswald',sans-serif;font-size:15px;font-weight:400;color:rgba(255,255,255,.9);letter-spacing:.02em}
+.h3d-step{transform:translate(0,-50%);display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(10,22,36,.55);border:1px solid rgba(255,255,255,.1);font-size:12.5px;font-weight:800;color:#fff;transition:border-color .3s}
+.h3d-step.on{border-color:rgba(99,194,237,.55)}
+.h3d-gear{display:inline-flex;color:#c9dbe8}
+.h3d-step.on .h3d-gear{animation:h3dspin 2.4s linear infinite;color:#63c2ed}
+@keyframes h3dspin{to{transform:rotate(360deg)}}
+.h3d-spark{position:absolute;right:26px;bottom:30px;width:26px;height:26px;background:rgba(255,255,255,.75);clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);animation:h3dtw 3s ease-in-out infinite}
+@keyframes h3dtw{50%{opacity:.35;transform:scale(.8)}}
+@media (prefers-reduced-motion:reduce){.h3d-step.on .h3d-gear,.h3d-spark{animation:none}}
+@media (max-width:420px){.h3d-tag{font-size:12.5px;padding:5px 11px}.h3d-name{font-size:13px}.h3d-step{font-size:11.5px;padding:7px 10px}}
 .vplay{
   position:absolute;left:50%;top:50%;z-index:3;width:74px;height:74px;border-radius:50%;transform:translate(-50%,-50%);
   display:grid;place-items:center;background:rgba(255,255,255,0.96);border:1px solid rgba(12,52,82,.35);backdrop-filter:blur(8px);transition:transform .3s var(--ease),background .3s;
@@ -1156,7 +1162,7 @@ html{scroll-padding-top:122px}
 .b-item{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 20%,#fff),#fff 60%);transition:border-color .25s,box-shadow .25s}
 .b-item.picked{border-color:color-mix(in srgb,var(--c2) 70%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--c2) 35%,transparent)}
 .b-item.hl{background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 35%,#fff),#fff 60%)}
-.b-item img{width:70%;max-width:120px;margin:4px auto 0;display:block;min-height:60px}
+.b-item img{width:80%;max-width:150px;margin:4px auto 0;display:block;min-height:60px}
 .b-best{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#ffe3ee;color:#a5285d}
 .b-txt{display:flex;flex-direction:column;gap:1px}
 .b-txt b{font-size:14.5px;font-weight:800}
@@ -1352,7 +1358,7 @@ html{scroll-padding-top:122px}
     </div>
 
     <div class="hero-media reveal d2">
-      <div class="vframe hero-frame hero3d" id="heroStage" style="--poster:url('data:image/jpeg;base64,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')" role="img" aria-label="Animación: máquina de helado suave con dos sabores, vainilla y fresa; la boquilla del centro los combina"></div>
+      <div class="vframe hero-frame hero3d" id="heroStage" style="--poster:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCAIIASUDASIAAhEBAxEB/8QAHAAAAgIDAQEAAAAAAAAAAAAAAAECBgQFBwMI/8QATRAAAgEDAQIJBwcJBwMEAwAAAAECAwQRBRIhBgcTMTJBUWFxIlKBg5GxwhQzYqGywdEjNDU2QnN0gtIVJHKSk6LwFlXhJkNT8URUY//EABkBAQEBAQEBAAAAAAAAAAAAAAABAgMEBf/EACERAQEAAgIDAAMBAQAAAAAAAAABAhEDMRIhQRMiMlEE/9oADAMBAAIRAxEAPwDouo6hbaZZ1Lu8qKnRpre+3sSXWzlHCLjF1G/qSpafJ2dtnC2OnJd7+5Bxm69O/wBXdhSm1b2j2cJ7pT6393tKUdJHO171ru4uJOVatOpJvLc5N+889uXb9REZpEtuXb9Qbcu36hABLbl2/UG3Lt+oQAPbl2/UXri6oW93aXkbi3o1ZQqRac6ak0mu9FFLzxXy/K6hT+jCXvJl0uPa3rS7HH5ja/6MfwKBxg21O11ahyFOnShOgvJhBJZTe/cdOUdxQOM+li5sKnbCcfrRzwvtvLpSNqX/ABBtS7fqADs5Dal2/UG1Lt+oMAAbT/4h7Uv+IWAwA9qXd7A2n/xCwGADaf8AxBtS/wCIMBgA2pdv1BtS7fqAADal/wARYtDtoO1hOrThJybl5UU9xXcZ3LnZcrelyNrGC6oqKOPNdYu/BN5HG3o8k5OhSy3u/Jor/CCUYXkaVOMI7EFnZilvZapQxsQ7FvKTqNb5RfV6ud0pvHh1GOHdu3Tm1Jpj7cu36g25dv1CA9Lyjbl2/UG3Lt+oQEBty7fqDbmnuf1AIDZabwh1TTJqVpe1oJPOztZi/Q9x0zghw5o61ONpfRjQvHug49Gp3dz7jkDHTqSpVIzhJxlF5TTw0RX0cBpOB2svXNDo3E3mvD8nV75Lr9KwwMjiV9WlcXlatJtyqTcm33vJ4InU+cZE2gGA0AYHgBlQhgMBFy4sJ41a6p+dQz7JL8SnFt4s1/6gqfw8vfEmXS49umxjuKLxpQxT0+XXtSX1Iv8ACPklI41IP5DYy7KsvccsO3TLpzcY8Bg7uJAPAAIBhgBYAYAIMDABCJYDAHrY0+UvKMWtzms+HOXSEMzpQ9LKtoNPb1GG7oxbLZQ3zqz7FhHl577kez/nn62sbUq/I2tetnDjB48XuRScFo4T1Ni0hSX/ALk9/gkVk6cM/Xbnz39tIiJAdXBEWCQsARAkxBURMkIg6DxXX06Fvf003jag/tfgBh8XPRv/AFfxAQUyp02IlU6bEUCGCGioBghlBgBgEBceK+m5a1c1MboW7Xpcl+DKedD4r7Rwtb28kvnJKnH0b37zOf8ALWPa+015BSONTC06yXW6z+yXuEcQSOd8a1dOpYWye9KVRrs5kvvOWHbpl05+AwO7iAGBQgGACAYAIRIAIgMMEG34MwzdVZebD7yy0VikvpSK9wY+duP8K+8sMd3JLxPFzf29/BP0V3hVLNegurZk/r/8GjN3wm+ft39CS/3GlPVx/wAR5OX+6QiQjbmjgRIGBERIiRUQGxBV04uujf8Aq/iAOLzo3/q/iAyKdU6bIolU6bEaDGIkEe1jSo1ryjTua3IUJzSqVMZ2I9bwdIueAmm2dtCpbU6l43FNSlNb+/HMcxfMzrmoSzo2nSjlf3Wn9lD6fFQuNNha1G1pyis4a5SGfY0zCqUuUliNjLP8u/2RRsK9zXhUxGtUXVukyN5ysKCk5N57d5pGtlRrU1vtpRXVznWOC9s7TRbKi4JScNued+97zl9pXrVrmjR/J/lKkY/NR634HZreCi8JYUVhHLkvx0wer8Ecm4bXjv8AhFcRjT26dBKksZ345/rbOpX1wrSzrXEualCU/Yji07qrUqSqSknKbcm9lc7HHPezNKhSxvVjOWOzZ++LPR28ak/LsJpPtx+CPON3WSxmH+nH8D2pXNbaTVRxf0d3uOrk21hwatr+cE9Pq463CcUl7JGNwz4J2OgWdCvQvZurVlhW9TDbXW011L7zY6VcVqlWPKVqkvGTMXjQ/PNL/hn9olIpIDAoQDAD1sbb5XeULflYUeVmocpUeIxz1svN5xfW+n0Yzq17m5b53SglH2c/1lAlzM69f1qtHSLB0qs4N2tPfGTX7KJ72vxRLvSrahJONpXS+lF7/azFnRtZrELWpnupr8TbXd9cJyTqKWfOim/rR5Wc6tXaeU34fgVEuDkadKrWi7eUU4praWOvw7ywupSUYN0e3rj/AEmh065k9QdKUYJSi+ZM3ko+RHul7zx80/Z7uC/q0/CB0pRoSjaynhyW7ZeP9ppZYksRs6iz9GP9Jv8AVnKnaTlFRbhNPf2cxo/l1TzKa70n+J34rvCPPzTWdYsqdNtKVtLHh/4My3sqE4NOxqy71TT+88vlNRvnS9Bk0buvuSkl4QivuOrk2GmcFrTUZbPyS5hnrTSa9DkYHDPgrb8HVQlRvuVlWfzM0tuK7d3Ub/R7m4qVIRnWqSj2OTNRxofrBb/wdP3yJeyKcJkmJhUWIkyLIq5cXnRvvV/EAcXvRvvV/EBmin1OmxEqnTYkaQ0MRJFA+ZnWr79A6b/C0/so5K+ZnW779A6b/C0/sofUvSn3Hzy8TM1VL5BDwMS4+eXiZuq/o+HgVGitqioXNKq1lU5xk14M7fQnGpTjUg8xnFST7mcNOjcANdV1af2dcS/LUF+Tb/ah2eg58k9bdML8WbUraN3aVbebahVg4Nrqycbv7OpYXla1rLE6UnF9/eduktqOGUDjIsoxnZ3i3SlmlLvxvX3mcLq6aznrakpGdb2ledPlY0pOHbjn/Ewkb6nJq/oYbWOTS7lhHZxZGj/OxPHjQ/PNM/hn9oytPSV7NJYSqNL2mPxnp/K9LfV8mf2hfhFIwGBgAsBgYARktzOtap+h9P8A4Wn9lHJ3zM6zqixpFgnz/Jqf2UPpelLvOkzK0WKcZ5XUzGvOkzL0XoT8GKRrnVVvqkKr3KE034dZbakM0W47925ruKbffnMyzcHL5Xdm7epJcrSWN7511P7vYcObHc29HBnq6RvacasGn0KscekqdalKjVlTlzxeC8q2dSnVglu6Ue5lZ12ko1aVTmclh+gxw5aunTnx3PJqkZVrTnVmo04SnLsissxlzm3sVsaa5xbUp1nGXekk172ep42z0eEqdwoTi4yT3qSw0anjNbfCOmn1WtNL6yw2WZTtJS3yccN+D3Fe4zf1kh/C0/vJSKkxMkyLCosTJMiyKuPF90b71fxAHF90b71fxAZqqhU6bEiVTpsSNIaGhIkVB1HWK/6t6X/Cw9xyjqOsVv1b0v8AhYe4fUvSpXHzq8TM1T9HQ8DDufnV4mbqf6Oh4FFeLLwJ1Wz067qQu8U+WwlXb3RS6n+JoLahK5uKdGHSqSUVuzjJdqHF/S5GPLXdV1P2nCKUfRkzlZrVaxl7i8UKtKvSjOhUjUptbpReUygcZN7Cpd2tnB5lRTnPub5l7Dby4OVbXRnZ6ZdVaVZT21V28Pfzp7PUVTUeDOsRnOvWSupPfKUZ7Un7d5zx1ve3TLemhRvI/n9H+T3I0jTi2mmmupm8j+f0v5PcjvHCs3T/AM9qfvH7zw40Pn9K/cS96PfT/wA9n+8fvPDjP+f0r9xL3ol+EUgBgVSAYAJ8x1vWv0bZ/uIfZRyV8x1rWf0bZ/uIfZRPpelJvOkzL0XoT8GYt50mZei9Cfgy0jUX35zPxPbSpQjX2c7NSbSi84R5Xqzcz8TM0zR53tJ1m8RUsYx7znnrx9unHvy9L3Qt42unZm8za3sonCKa+VQpJ5dOPleLMiUbqjKVKndVKSlz08tJe011zaVdqVTb5VvfJt7zjx+O97duXy8daYaNtZ/oyP7+X2YmqRtbP9HRX/8AeX2YnpeVv7Bb7P8Awv3ld4zGnwlSXVbU0/rLFp/zlqvofeyt8ZP6zz/cU/cKRVWJjYmRUWJkmRZFXDi/6N9/J8QBxf8ARvv5PiAzVVGfTYkOfTYI0hoYkMqH1HV5S2+DGlyxjNtH3HKTqy/VXSv4aI+pelUufnfSWfTNCerW8HXU42qi8zi1lvsRWLr530l74J39CjawtKlSUa1aT2E15PMTPevTWOt+0dN4L2GnVoV6CqyrwlmM5Se72G/VWa6Tjn6WUZCjJLfP6iFSaoxcqri4d557u9u01HlPbmuhBvti954tKO+pCWfE9Y1Laq92YNrKfNkc4TjzPbiTSqjws0GtqVWFzZKG1CGzKnzOXXnPWaitY3VveUZ1rerTh5C2pRaWcLrOiK3qL9mHpI31o7uzlRrbEUsSUs9FremdcM7PVc8sN+1D0/8APJ/vH7zw4z/n9K/cS96Miwio3s4qoqqU35ceaW/nPDjO+f0r9xL3o7X44z6pADAoQDABPmOtaz+jbP8AcQ+yjkzOs6z+jrT9xD7KJ9X4pV50mbTgrayuasobDlFJuSXPgdPTKk9i4hB1U9+E1jJvNBtrqCm3Rns7+ZJP2nLPlk9R2w4rfdae506tSrTjGxq7LfXu+s86dOta1HSp1eRcsNxm8Z+422xGepTVxGooNZSnLfklK2dWezOFKtT6t2GkeW2vXJGlr0bymsVYqrBc2GpIx6ctpOHJxhBpp7jfS0dSk1bSnTlz4zuMK6s7+nmNShGo+qS613j3PZbL620NXTqSi+SrPaXU8YZ62sHDT4qUWny0uf8AwxNlStbly/NfaeN7XjSqqlXipL/46cknTl/5+49HFyW3Vebl45jNxs7BflbX/B97K1xlfrPP9xT9xYdKrcvdQajsxilGMc5wiucY361V/wB1T+yjve3nirsTGxEVFiZJkWFXDi/6N9/J8QBxf9G+9X8QGKsVGp02JDqdNiRtEkNCQ0EM7Twct7e80DS6deCnF2kWt7RxdHYeCVdS0DRKsH5MYclLxTaf1kyWNs+DekNpuyg2u1t/ee8tE01xSdnTxHesZ3GcN8zOO666jxpQVKChDdFLtyaHhFe17e+t4xhtUthvfzN5LAYmoWFK/pKFTdJdGa50SX2rR3Orwko1KVFwqRjjGdz7TdaTWnX06hVqLEpR+rO411Dg3GNROtX24Lnio4ybuMYwiowSUYrCS6kW2JDbfaRnCNWEoTW1CSaafWiQkmYaYdHQNMpLahbKLW/dKX4lD40MfKdLxzchPH+ZHSLybp2VVrn2cL07jmnGdNfLtOo/t07duXpe73HfDd7cc9RTAADq5gAABM7HeUadbTrZTWWqEOv6KOOvmOxxmq+n2NSHQq20cf5UYz3r03hrftWrmKh5McxS5sPBs9BqzjSqflJLc/2mYF7BqbCyr8jGS7Tw5PoY9IXleq68lyjaTyjyVzWT+dl7SFaW1Ub7SJh003+l6sqdLZubfa8nCae8x7/U54jToOUYx5pdfga2FZpYayRnNze/m7D0ZcmNnp5ceLKZe0pXNaTzKo2+0xZW9KdSU5QTlJtt9rPVhhnKWzp3ykvcbPQ6EFVUsc2/nKrxjfrVcfu6f2UXHR6csLC3ykkUrh/WjW4V3mzzU9im/FRSZ6+Pdnt4uXUy1FcZEkxHRyRZFkmJgW/i/wCjfer+IB8X/Rvv5PiAxWoqFTpsEOp02JG2TRJCQ0A0Wvgpwv8A7GtlY3du6tpym2pweJwb+poqqGijsceH+gy//LlH/FRl9w3w90PqvI+mnP8ApOODMeEXzrsD4d6L1XdP/Tqf0jXDjRms/LqC8YVf6Tj6GX8cPOuv/wDW+j//AL9v/kq/0jhw10eclFX1BtvCWxV/pOQDTcWpLnW9D8cPOu607+E1n8nh/wCL8DGv+E2m6ZKCvaypuednEZPOPBd5rtPuaVS2pz5SC2op42l1lK4d141dTowjJSUKfU872znjjLdN26i46lw+0WNu+SnVuZppqEIOOX3tnOtf1errmpTva1ONNySjGEW2opcxrhnaYyOVtpAMCoQDABF14NcM7e1srfT9ToyjSoLZhXp72l3r8CliFmyXTpFzrXBqs2/7RmvUy/AzIaNZ1YqVO6lsv6L/AAOVs6lodzTq6bbzdSCcqcW8yXPjecMuPGO+PJlfrG1C00vTlGV5qKpKTxHMJPPsTML5Vwf/AO8R/wBKp/Sa7jArxqXNrShNS2Yyk8PPO1+BUizixs3ovNnL2vvyvg//AN4h/pVP6SSvOD3/AHiP+lU/pKAIv4cE/Nn/AK6A73g4t/8Aa6fcqVT+kcdS4MrpapU9FGX4HPWIfixPzZ/66Lc8M9H0ulH+zY1b6uubajsQXjnec9vrqpe3le6rY5StNzljmyzzIm5JHO227pMiSZFlEWJkmRZBcOL/AKN9/J8QBxf9G+9X8QGL23FRqdNiQ6nTYkbYSQ0JEkUNDQkSQQwAZQ0MSGEMAAAwuwaQDAAGAAADKEAwAQhgQIWF2DACOAGIBCJCAixEmRCkJjEyCLEyTIsKiyLJMTILhxf9G+9X8QBxf9G+9X8QGL23FQqdNggqdNgjbBokiKJFEkNCQ0EMYhlEkMSGEAwABjEMAGAyhDAYQgGIBAMQUhEhARAYiBCGIBMQ2IKRFkmRZAmRZJkWBFiZJkWRVw4v+jfer+IA4v8Ao338nxAYvbcVCp02CCfTYI2wkhiQyiSGhIaCJDEhlDQxIYQxiGAwAZQDAYQAMAARIQCEMQCEMQUhDEyBAAARYiTIgJiY2JkVFiY2JgRZFkmRZFXDi/6N9/J8QBxf9G+9X8QGL21FQn02CCp02CNspIYkMokhoSGgiQxDKGhiQwhjLVY8ANUurWFxVqUaEJxUkm9qWGs8y/E8a/BalaZVxqENpeakveJZSyxXBm1dhYU3iV25+GV7kyNS109LyK7ePpSef9hRrRmU6drF7pSkv+eBOPyNc8M+Kl+IRhjNhFae+ktnwhJ/EH9wT6OV3xlv/wBwGvEbPb0//wCGP+Wf9ZF/IHLoKK7oy/qA1ojZS+Qrmgn/ACyXxHjKNq3uTWfHd9YGEI2EaFm2lKs/Hf8AgeztNOaWzcNN/Sk8f7ArUkWby30ezuJ4V8o5W7OPvNlQ4CV7xZtb6jJ9SlF+9EvoVADaa9oN7oNxClexh+UTcJQllSSNWOwmRZJkQExMbEyKixMbEwIkWSIsirhxf9G+9X8QBxf9G+/k+IDF7bioVOmwQVOmwRthJDQkMokhoSGgiSGIZQ0MSGEdb4DXdSrwQotTbnRnOGW89eV9TRj6lqVfaalGlL+XD+owOK+/jUtb3TJNKSfLQXW08J+5e0zdYoOM5biYz3VyrS3WoynudGKWeZTl+Jr51qEn5dvnHN5S+9Hvcww2YU0aZeir0NtclbNZ7XGXwnpVjFR2nSis/Rj+A9LtuVrZa3I9tYnGOIQ8ArXynRlzwe7shEjmh5r/AMsTyGEe7+S43RnnvhEjmh5sv8sTyAK9nVpJYjDPjCP4EoXFOKadFPPdD+kxhoIy+Wtnj+7PP+KP9JkUrxR6FLdnmc392DXxRkUo7wN5a6nUbWKVNeLk/ey0aNeXFeUYycVHsjFIqFjTzJFw0mMLW2qXFV7NOlByk+xJZZMulnbnHD+6lc8KLtOblCjs04pvdHCWcekrhlapePUNSurtrHL1ZTx2Jvd9RiiTUW+6TIjYghMTGxMiosTGxMCLIskyLIq4cX/Rvv5PiAOL/o338nxAYvbcVCfTYIKnTYI2waJEUSRRJDRFEkEMYhlEkMihhG14Nam9I1u1u9rEFPZqf4HuZ1XXLZSW3HepLOUcWOs8D9Up63wfp28p5u7SKhUi+drqfsJfV2vc0r95Sw3uNbUptywuss2p2jhJ7jW2lm6tfONyNMvS0pK1tXN8+DQ3lV1a0n1G+1qqqVNUo9W4rskRXmBJoRQgGGAAkkCROMQJQiZdvTy0eVKGWbKzoZa3BGy0u32px3GTw8v1pnBpWsHireS2Nz3qPO37l6TY6LZ4xOW5Le2znnDrWoazrcnbzU7a3jydKS/a7X7fcZvu6XH/AFXRDEUJiGxMKRFkiLIEyLJMiwpMixsTILhxf9G+9X8QBxf9G+9X8QGL23FQqdNiQ6nTYkbYSRJEUNFEkSRFDQRIZEZRJDEhhDM7RdVuNG1Cld20mnF+VHO6cetMwBgdnhUt9e02nf2e+NRb4vni+tPvPOnp/wAkoSqSWHgofATWquk6i4SzK0rYVWPm/SXedR1PFaxcqTUoyWU11md2XS63Nud6o3VryfUjWzhg315atSeUayrRfYzbLAcSODJlSl2EHTfd7QPHA1E9OTfd7SSpvu9oEIxPanTyTp0W+z2mZQtpNrcAW1DLW4sWk6e6ko7jx03T5zkvJfsMvhNrdLgxpmxRcZX9ZYpx836T7kS3RJtqOH3CJWVF6NYTxVkv7xOL6Kf7Pp6znRKpUlVqSqVJOU5tuUm8tsiSTTVIAEVCYhsQUhMZFkCYmNiYVFiY2RZBceL/AKN96v4gDi/6N96v4gMXtuKfU6bBBU6bBG2DRJEUSQDRJEUNFRIZEkk3zANDBJLnefAe1jmSRQ0m+oeF1v2Ec55xwa2lkIsGj0oUaLqtZa37zN0jhlX0m9dOrF17GT8qlnfHvjn3Gkle7FtsRZrW8tt9ZNbXbsVSFtq1lG90+qqtGa6udPsa6mV28tpQbTyVLQddu9Cu+WtZZhLdUpSfkzXf+J0W1urLhHYu6sfJqR+dot+VB/h3ll16qa/xVKtPDPCUTbXtu6cmmjXTWGVHionpCAlzmRRhtNAelCjtNbjeaZp0q0klENI0515rdu62azhPwwhZxqadosk5Y2at0n7VH8SW6WRtOEPCi14O05Wlko179x3vOY0vHtfcc0ubu4u6869zWnVqzeZSm8tni22222297b6wJIp7Xak/QLK7PYxAVDwnzP2icX2CFnHMFJiJOWedZFjPM/QBETGxECZEbEFJkWNiZBcOL/o33q/iAOL/AKN96v4gMXtuKhU6bEgqdNgjbKSGiKJBEkNCSyyWcbo+0qHhLn3vsG5N+HYQGBJDIoZQxiACWQEAQzL03UbrS7uFzZ1XTqx9kl2NdaMQAOj0dQt+EVjK5toqnc01+XoZ6Peu1Gvek6lWb5KyryS+hj3lT0m+npuo0LuDf5Oackv2o9a9KOv2FzUdDbt5cpCm9mUM/s88WvQzGeVxm28cZldKWtC1fP6Pr+xGVp+m3XLqFajUpdu3FxW7n5y90bmFxHyW89cW95Q+HmpqjZTtaNWTdersLMm3sR59/Y5bvQTDkuVXLCYtdwn4UbdOWm6VNxtluq1o7nVfYvo+8qIAdHMAAgAAEFAgABMQ2Ige1npb+8jJY8AFndgBMQMRFJkWSZFhVx4v+jfer+IA4vujfer+IDF7ain1OmwQVOmxI0ykhiQ1vaRUT5ljrYCbzJgUSASJbL693iENAC2V1t+A9pdUV6QAkovsFtvt9gslE9ntaXpDC876iAwJeT3hmPY/aRACeV5p0jgfqLoUbJ1N0KlBQm/CTSZzQ6DwNtJXulUopNPkp7L6sqfMY5P5rWH9Ta56ja/k5Vrd7M0m9z5zk/Cms531CPOoW8Nz7Xlv3l6qX99bUZW8XJrDjsuOWvA59wm8nV6kGsOFOmn/AJInLh1d105pZqNbtdyFtfRRED0OKWV5qDMex+0iICXk94YXne1EQAez2NP0icWupiDOCBMRLbfXv8RZT517AIiZLCfM/aKSa50BFiYMTIpMTGyLCrjxfdG+9X8QBxfdG+9X8QGK1FPqdNggqdNiRplIknjeRis+BJNLm397Kibi8t9XaHkrvFna3Pn6hAT2n1bvAQgKiSGRQwJAIAGMQAMBDKAunFzdyVS7ttp4xGoln0P7ilmy4Pat/Y2oq5dN1IOLjKKeMozlNxZdV1mvV5KlOo30Ytv0HGbmvK5uKtabblUk5Nt795btU4cUruwr29G0qQnVg4KTmvJz1lMJhNLldgAEbZMBAQACAAAQADEDEABlrmYgCm2nzrHeiLXWt6BizjmIIsTJvEu5kHue8irjxfdG+9X8QBxfdG+9X8QGa1FPqdNgkksv2BPptsjnJplNtsBIZRIllS59z7SAwiTTQCUmvDsJbn3FAgDDSABgIYQwEADGRGAwEADAQAMQAAAIAGIBAMQCAGIYgoEAiAYmNkWAmGc7n6AYmRVy4vujfer+IA4v98L1/u/iAzWop9V+WyKCp02JGkSQ0JDQQxiGioYCGUSTxzMe1nnSZFABPye9BjsaIgBLZfYGH2ER5fawhgIAGAgAYG0vNGnQ0Oy1OG1KNdyjU+i0931GqEu1s0YCAIAAQDEABQACAGIAABAIgGIGIKTENiILlxfdC+/k+IB8X/Rvl2cn8QGa0p1XptkUObxOWeYTWPAqGhoihoqJDIkihgIYQxiABgICiQCABgIAGWjR+Bte6jSralVVnRqR24xfTa8OorNHZ5antvEdpZb6lk7Pp2nRvbipd3UtuhF+RB9GW7OX3LqRy5MrOnTjxl91XL23jW0KpbUIuOmWtOTdeq98mo4WO3fg5ydV17TP+orFxtrmtTp0ptxt4JOL7P8A6KTrXBO+0i0jdVFt03LZcVvlHn3vHVuM8WU121yy76aABAd3EwEAAACAYgAgBAxAMiMTABAJJvmIpMfR8Qyo829kWFXLi96N96v4gDi96N96v4gM1VOqdNiQVOmxIqJDREaKJDIjCGMQFRJAIAJAIAGAhgAAAF04JcE7W8sI6nqk3yMm+TpJ4TS62/uLnbapa6ZCnQt4tUI7lFvPsXOa3QLCOraXbxsK0aVlTjFSa6Tljeu5m8jp+m22LGnDNWpz1Hhyi+ffn3HlzuVr1YzGRr4SnThWr6RCc4VNlui08wfak+pmr1ivqFnZTur+v8khNOFNuWW5NPcor7zZape6tpCdOvF1qD3QrQeHn053mvveDVzrlKncXcb2q3HahGrdRUYt92N3sJjJv2uVuvTmAFg13ghqWkxq3DoN2kMNzU09ld5Xz1yy9PLZoAABAAgAYgEAMBAACYAwoFl4wAiBCYxMirnxedG+9X8QBxedG+9X8QEqqbU6bEFTpsRUSGiIyiQCQwhgIYDQyKGUMBAESAQAMuPAzgfT1eh8vv6jja7TjCnF75tdr6kU3J1fg3CWl6Db0aEp13VjtxUVltve8diMZ5ajeGO632nw0/RKKtrePJwznZTy/HBjTpT/ALQqV7OtTquUm9lNbUd3YzGoaVqN3U2qjhbwb378syq2kVYQlO1rU7mrS3ONSO97t+9czPLu5PVqY/WW9UgoONxCVKcVnElzvuMOtwioQeFGeevbnj7jX0eEnIOVG5tZxa3OEnzehmdb1LfWaDlbU6dOcJb3OlFyS8Gxu3qpqTuNNwq1myutBuaF1WlT5VfklTllykt6T7uY5edA4eaDONvb1o3EqtZuWIbEYrqzjCKNc2Nza04VK9GUKc21GT5m1zo9HHZrW3Dkl3vXp4AIDq5GIBAMBAFAgEQMQCABDEFITGxMgufF50b71fxAHF50b71fxAZqqbU+cYgqfOMRoSGRGEMYgKGMQBEgEADGIAGAgAZ0/i71G2no0LZ1v7xRclKMnvw3lY7jl5kafcu0vqFdPHJzUn4Z3nPlwueOo3hl43bvdWpOdvKFvKMZtYUn1HjptCdpGalhtvOVLOTWWtZbEX5UlLysqWPJ7TMjLansxr1I98kmj52PNk9lwnR65pFtqtGTcNm4S8moufwb7DU6doF7YuLhc06bi8prLNu1UkvJuo82ez3mPUhcyhLEm5LmjtLeMuTK/FxmvrJulbT5Od0qc5U08ZW7L53hlU4eadDUtFo3NrcUKcbJSk6OUtpPs7+4sFtSoQdWpqUqcLdx2U60kk2+853w7nRoXdO1sr6FxbYc2qc9pLsTx1nf/nmdvlXLl8ZjpVgEB7nkMBAAAIABgIAAAEFAmAMgTExsiBdOLvo3/q/iAOLvo3/q/iAzVU2p02RQ6nTYkUMYhlQxkUMBgIZQxkRhDAQAMAABgIAOrcF7z5To1rXby6dLZl6Hh+43UYPk40M+U/KT7ik8Xt1tWlzbN76dSM0u58/uLtFtKclvlHod6PjcuPjyWPo4XeMqVR8rFbKxyW+X4GPWltVFUX/urZXcu0yJJRcFF5VReW/vMOu0l3Rlu/wnKtxzvhteOtqULZSfJW8F5Odyk/vxgrplancu71G5rv8AbqNrw6jFPt8ePjhI+dnfLK0xABtgAAgGAgAGIACgQAACYCZACAQVdeLvo3/q/iAOLro3/q/iAyKZU+cZEdX5xiKGhkUMokgEMIYCACQCGUAAADAQAMBABYeA107fXqcM7q8XD0869x1Gi1inu6LcvQzlnAq3trjWE7hy2qUeUpJPHlJ9Z0+jOLjzrmUfQ+c+f/14WZTKfXp4OSWXH/HpPoVIrc5vMfA0vCW8+S6XeV47nyeIvr37l7zdzl374vk//JoOEFC1vNNrwupyVOEdpbL3rZzg8/Fx3PkkdeTkxwwtrlgCA+w8JgIAGIAAAAAEAMRAxAIAAGIKBAIguvF10L/1fxAHF10L/wBX8QEVTKvzjIkqvzjIlQwAAGMQFDGRGEMeSIASyGRDSAMhkaiSUCptHIE9gagNG2XoV18j1a2rN4jt7MvB7jqVF7jkfJnT9Duvlen29Z9KUFteK3M7cf2PJ/0zrJsJvcVjhjdchpU4J4lWkoLw537izVXiJQuGVflr2lQXNSjl+L/+jeV1i48U3nFZA9eTE4Hm0+jt55Fkm4CcRo2jkMjcSOCKeRZAQDEAAACAKBABACGIC68XXQv/AFfxAHF10L/1fxARVMq/OMiSq/OMiVDAAAYCGUAANACRJIESRWdhImogkTRWQoE1AcUe0IoqPONLPUekaDZkQijIpwRU2wlbNls4IVHC3qUJfsSyvBmphSiZ+nVPklflIrOVhrJrG6rnyTyx0s9xLFNs55qEZXV5WrP9uTx4dRcNQ1GFSioUd7lHe3u2X2GgnRii5ZSz0xxYXG21pJW7R5yotdRt6lNGNUgjDttrXTIOBm1Io8JoNbYziQcT3kQaIrxaItHo0RZlqV5gSZEigAEFAABACGIC68XXQv8A1fxAHF10L/1fxARVMqfOMiSq/OMiVDAQwAAABgmICiaZJM80ySZdpp6pk0zwUiSkXbOmQpHrGpgxFMkpl2mmfCqe8K+Os1aqElU7xtNNxG5x1norvHWaXln2j5Z9oTTdfLO8hK6z1mo5d9oOs+0GmyncZ6zxnWRguq+0i6g2aZM6uTxlPJ5OZFzG109GyDZBzIuRNtaSbINg2RbJtdG2RyAiNAAAgAAAEAABdeLnoX/q/iAOLnoX/q/iAiqhfUnQu61KSacJuLT7ng8S48ZGhzsdWd9Si+QuvKylujPrX3+0ppUMAABgIAGAgAYCACWQ2iIAT2h7R5gXaaeu2PbPIMjZp67Y9s8chkbNPbbDbPHIZGzT12xbZ55DI2aem0R2iIhs0ltBtEQIp5AQAMBAAwEAAAAACAnSpyq1IwgnKUnhJLewL/xX2U69vf1FFtbUF9r8QLlwO0Z6JodG3msV5/lKvdJ9XoWEBm1WdqVhb6laVLW7pqpRqLeuzvT6mcu1/gDf2NSVSwTu7fO7Z6cV3r70AFZVWtZ3FCTjVozg1ualFr3nnyU/NYAVT5KfmsOSn5rACg5KfmsOSn5rAADkp+aw5KfmsAAOSn5rDkp+awAA5KfmsOSn5rAADkp+aw5KfmsAAOSn5rDkp+awAA5Kp5rDkqnmsAAOSn5rDkp+awAA5KfmsOSn5rAADkp+aw5KfmsAAOSn5rDkp+awAA5KfmsOSn5rAADkp+aw5KfmsAAXJT81gqVRvosAA2OncH9T1KajbWdWab6WzhL0vcdJ4IcCKOjzjd3rjWvFvgo9Gn3977wAzVi5pbgADKv/2Q==')" role="img" aria-label="Animación: dos tolvas de vidrio con mezcla de vainilla y de chocolate se combinan en un recipiente y sirven un cono mixto"></div>
     </div>
   </div>
 </header>
@@ -2933,7 +2939,19 @@ function initPouches(THREE, RoomEnvironment){
     el.classList.add('ready');
   }
 
-  ready.then(() => { requestAnimationFrame(tick); requestAnimationFrame(qtick); document.documentElement.classList.add('pouch3d'); });
+  /* ---------- fotos fijas de la bolsa 3D (tarjetas de líneas, más pedidos y Arma tu caja) ---------- */
+  let SR = null, SS = null;
+  function shot(i, w, h){
+    if(!SR){ SR = makeRenderer(); SR.setPixelRatio(1); SS = makeScene(SR); SS.shadow.material.opacity = .7; }
+    SR.setSize(w, h, false); frameCam(SS, w, h, .76);
+    const m = matsFor(i, Math.min(8, SR.capabilities.getMaxAnisotropy()), false);
+    SS.front.material = m.front; SS.back.material = m.back;
+    SS.bag.rotation.set(-.05, -.16, 0); SS.bag.position.y = 0;
+    SR.render(SS.scene, SS.camera);
+    return SR.domElement.toDataURL('image/webp', .9);
+  }
+
+  ready.then(() => { requestAnimationFrame(tick); requestAnimationFrame(qtick); document.documentElement.classList.add('pouch3d'); bagShotReady(shot); });
   return true;
 }
 
@@ -3804,7 +3822,20 @@ $$('.reveal').forEach(el => io.observe(el));
    IMÁGENES DE LAS BOLSAS — se dibuja la etiqueta real de cada referencia
    ===================================================== */
 const bagCache = new Map();
-let bagReady = null;
+let bagReady = null, bagShotReady;
+const bagShot = new Promise(r => { bagShotReady = r; setTimeout(() => r(null), 4000); });
+// Respaldo sin WebGL: la etiqueta con forma de almohada, brillo y sombra
+function flatBag(c, p){
+  const src = document.createElement('canvas'); src.width = 600; src.height = 704; paintFront(src, p, flatLogo);
+  const g = c.getContext('2d'), W = c.width, H = c.height, bw = W * .8, bh = H * .84, x = (W - bw) / 2, y = (H - bh) / 2 - H * .02;
+  g.save(); g.shadowColor = 'rgba(12,42,66,.3)'; g.shadowBlur = W * .06; g.shadowOffsetY = W * .04;
+  g.beginPath(); g.roundRect ? g.roundRect(x, y, bw, bh, W * .07) : g.rect(x, y, bw, bh); g.fillStyle = '#e9eef3'; g.fill(); g.restore();
+  g.save(); g.beginPath(); g.roundRect ? g.roundRect(x, y, bw, bh, W * .07) : g.rect(x, y, bw, bh); g.clip();
+  g.drawImage(src, x, y, bw, bh);
+  const sh = g.createRadialGradient(W * .42, H * .4, W * .05, W * .5, H * .5, W * .62);
+  sh.addColorStop(0, 'rgba(255,255,255,.22)'); sh.addColorStop(.6, 'rgba(255,255,255,0)'); sh.addColorStop(1, 'rgba(20,40,60,.28)');
+  g.fillStyle = sh; g.fillRect(x, y, bw, bh); g.restore();
+}
 function paintBagImgs(root){
   if(!bagReady){
     if(!flatLogo.getAttribute('src')) flatLogo.src = LOGOW;
@@ -3814,7 +3845,7 @@ function paintBagImgs(root){
       document.fonts ? document.fonts.load('600 20px Manrope').catch(() => {}) : null,
     ]);
   }
-  bagReady.then(() => {
+  Promise.all([bagReady, bagShot]).then(([, shoot]) => {
     const imgs = $$('img[data-bag]:not([src])', root || document);
     let k = 0;
     (function step(){
@@ -3823,9 +3854,10 @@ function paintBagImgs(root){
         const img = imgs[k++], i = +img.dataset.bag;
         if(!PRODUCTS[i]) continue;
         if(!bagCache.has(i)){
-          const c = document.createElement('canvas'); c.width = 300; c.height = 352;
-          paintFront(c, PRODUCTS[i], flatLogo);
-          bagCache.set(i, c.toDataURL('image/webp', .86));
+          let url = null;
+          try{ if(shoot) url = shoot(i, 340, 400); }catch(e){ url = null; }
+          if(!url){ const c = document.createElement('canvas'); c.width = 340; c.height = 400; flatBag(c, PRODUCTS[i]); url = c.toDataURL('image/webp', .88); }
+          bagCache.set(i, url);
         }
         img.src = bagCache.get(i);
       }
@@ -4656,13 +4688,12 @@ function init(){
 </script>
 <script type="module">
 /* =====================================================
-   HERO 3D — Cómo funciona una máquina de helado suave
-   2 tolvas (Vainilla y Chocolate) y 3 boquillas.
-   Las dos mezclas bajan por sus tuberías, se combinan y la boquilla del
-   centro sirve un solo cono mixto en espiral, que gira con destellos.
+   HERO 3D — Así se arma un cono mixto
+   Dos tolvas de vidrio (Vainilla y Chocolate) reciben la mezcla,
+   la sueltan a un recipiente de vidrio donde se combinan y la boquilla
+   sirve un solo cono mixto en espiral, que gira con destellos.
    ===================================================== */
 import * as THREE from 'three';
-import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 (function(){
@@ -4678,66 +4709,75 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.0;
+  renderer.toneMappingExposure = 1.12;
+  renderer.localClippingEnabled = true;
   const canvas = renderer.domElement;
   canvas.className = 'h3d';
   stage.prepend(canvas);
 
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(renderer), .04).texture;
-  scene.add(new THREE.HemisphereLight(0xffffff, 0xd6e8f3, .6));
-  const key = new THREE.DirectionalLight(0xffffff, 2.0); key.position.set(-2.5, 4, 4); scene.add(key);
-  const rim = new THREE.DirectionalLight(0x63c2ed, 1.2); rim.position.set(3, 2, -3); scene.add(rim);
+  scene.add(new THREE.HemisphereLight(0xdfefff, 0x1a2b3d, .9));
+  const key = new THREE.DirectionalLight(0xffffff, 2.3); key.position.set(-2, 4, 4); scene.add(key);
+  const fill = new THREE.DirectionalLight(0xffe9d2, .7); fill.position.set(3, 1, 3); scene.add(fill);
+  const rim = new THREE.DirectionalLight(0x9fd8f5, 1.4); rim.position.set(2, 3, -3); scene.add(rim);
   const camera = new THREE.PerspectiveCamera(26, 9/16, .1, 40);
   const root = new THREE.Group(); scene.add(root);
 
   /* ---------- texturas y materiales ---------- */
   const tex = (w, h, draw, color = true) => { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d'), w, h); const t = new THREE.CanvasTexture(c); t.colorSpace = color ? THREE.SRGBColorSpace : THREE.NoColorSpace; t.anisotropy = 4; return t; };
-  const brushed = tex(512, 512, (g, w, h) => { g.fillStyle = '#7a7a7a'; g.fillRect(0,0,w,h); for(let i = 0; i < 2400; i++){ const v = 100 + Math.random()*60; g.fillStyle = `rgba(${v},${v},${v},${.25 + Math.random()*.35})`; g.fillRect(Math.random()*w, Math.random()*h, 40 + Math.random()*260, .6 + Math.random()*.8); } }, false);
-  brushed.wrapS = brushed.wrapT = THREE.RepeatWrapping; brushed.repeat.set(2, 2);
+  const VAN = '#f6ead3', CHO = '#5e3622';
   const waffle = tex(256, 256, (g, w, h) => { g.fillStyle = '#d9a25a'; g.fillRect(0,0,w,h); g.strokeStyle = 'rgba(120,70,25,.55)'; g.lineWidth = 7; for(let i = -w; i < w*2; i += 42){ g.beginPath(); g.moveTo(i,0); g.lineTo(i+h,h); g.stroke(); g.beginPath(); g.moveTo(i,h); g.lineTo(i+h,0); g.stroke(); } });
   waffle.wrapS = waffle.wrapT = THREE.RepeatWrapping; waffle.repeat.set(3, 2);
-  const dash = tex(256, 16, (g, w, h) => { g.fillStyle = '#ffffff'; g.fillRect(0,0,w,h); g.fillStyle = 'rgba(255,255,255,.35)'; for(let x = 0; x < w; x += 64) g.fillRect(x, 0, 30, h); });
-  dash.wrapS = dash.wrapT = THREE.RepeatWrapping;
+  // mezcla marmoleada de vainilla y chocolate
+  const marble = tex(512, 512, (g, w, h) => {
+    g.fillStyle = VAN; g.fillRect(0,0,w,h);
+    for(let k = 0; k < 7; k++){
+      g.strokeStyle = k % 2 ? 'rgba(94,54,34,.95)' : 'rgba(120,74,48,.75)'; g.lineWidth = 26 + (k % 3) * 10; g.lineCap = 'round';
+      g.beginPath();
+      for(let x = -40; x <= w + 40; x += 8){ const y = (k / 7) * h * 1.15 - 30 + Math.sin(x / 70 + k) * 22 + x * .35; x === -40 ? g.moveTo(x, y % (h + 60)) : g.lineTo(x, y % (h + 60)); }
+      g.stroke();
+    }
+  });
+  marble.wrapS = marble.wrapT = THREE.RepeatWrapping;
   const star = tex(64, 64, (g) => { const gr = g.createRadialGradient(32,32,0,32,32,32); gr.addColorStop(0,'rgba(255,255,255,1)'); gr.addColorStop(.25,'rgba(255,240,200,.9)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = gr; g.beginPath(); for(let k = 0; k < 8; k++){ const a = k/8*Math.PI*2, r = k % 2 ? 7 : 31; g.lineTo(32 + Math.cos(a)*r, 32 + Math.sin(a)*r); } g.closePath(); g.fill(); });
-  const M = {
-    steel: new THREE.MeshPhysicalMaterial({color:0xdde2e9, metalness:1, roughness:.4, roughnessMap:brushed, anisotropy:.7, clearcoat:.15}),
-    steelSoft: new THREE.MeshPhysicalMaterial({color:0xc8d0da, metalness:1, roughness:.5, roughnessMap:brushed}),
-    chrome: new THREE.MeshPhysicalMaterial({color:0xf2f5fa, metalness:1, roughness:.08}),
-    glassBlack: new THREE.MeshPhysicalMaterial({color:0x0b2a3f, metalness:.2, roughness:.1, clearcoat:1, clearcoatRoughness:.04}),
-    knob: new THREE.MeshPhysicalMaterial({color:0x0b1622, roughness:.25, clearcoat:1}),
-    knobOn: new THREE.MeshPhysicalMaterial({color:0x0092ce, roughness:.2, clearcoat:1}),
-    glass: new THREE.MeshPhysicalMaterial({color:0xffffff, metalness:0, roughness:.04, transparent:true, opacity:.22, clearcoat:1, side:THREE.DoubleSide, depthWrite:false}),
-    rubber: new THREE.MeshStandardMaterial({color:0x1b1f2e, roughness:.9}),
-    led: new THREE.MeshBasicMaterial({color:0x63c2ed, toneMapped:false}),
-  };
-  const creamMat = new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:.4, clearcoat:.35, clearcoatRoughness:.35, sheen:.25, sheenRoughness:.5, sheenColor:new THREE.Color(0xffffff)});
-  const rbox = (w, h, d, r, m) => new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 4, r), m);
-  const cyl = (rt, rb, h, m, s = 40) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, s), m);
+  const glow = tex(128, 128, (g) => { const gr = g.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(120,200,240,.55)'); gr.addColorStop(.5,'rgba(60,140,200,.18)'); gr.addColorStop(1,'rgba(40,110,170,0)'); g.fillStyle = gr; g.fillRect(0,0,128,128); });
+  const shine = tex(64, 256, (g, w, h) => { const gr = g.createLinearGradient(0,0,w,0); gr.addColorStop(0,'rgba(255,255,255,0)'); gr.addColorStop(.5,'rgba(255,255,255,.85)'); gr.addColorStop(1,'rgba(255,255,255,0)'); g.fillStyle = gr; g.fillRect(0,0,w,h); const v = g.createLinearGradient(0,0,0,h); v.addColorStop(0,'rgba(0,0,0,1)'); v.addColorStop(.15,'rgba(0,0,0,0)'); v.addColorStop(.85,'rgba(0,0,0,0)'); v.addColorStop(1,'rgba(0,0,0,1)'); g.globalCompositeOperation = 'destination-out'; g.fillStyle = v; g.fillRect(0,0,w,h); });
 
-  const VAN = '#f8ecd6', CHO = '#6b3f26';
-  // Orden de servicio: Vainilla, Chocolate y al final el mixto por la boquilla central.
-  const SERVES = [
-    {x:-.36, a:VAN, b:null, name:'Vainilla'},
-    {x: .36, a:CHO, b:null, name:'Chocolate'},
-    {x:  0,  a:VAN, b:CHO,  name:'Mixto'},
-  ];
+  // vidrio: borde brillante (fresnel) + una capa reflejante muy tenue
+  const fresnel = (k = .9, p = 2.4) => new THREE.ShaderMaterial({
+    uniforms:{k:{value:k}, p:{value:p}},
+    vertexShader:'varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position, 1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }',
+    fragmentShader:'uniform float k; uniform float p; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), p); gl_FragColor = vec4(vec3(0.86, 0.94, 1.0), clamp(f * k + 0.035, 0.0, 1.0)); }',
+    transparent:true, depthWrite:false, side:THREE.DoubleSide, blending:THREE.AdditiveBlending,
+  });
+  const M = {
+    glassEdge: fresnel(),
+    glassBody: new THREE.MeshPhysicalMaterial({color:0xcfe6f5, metalness:0, roughness:.05, transparent:true, opacity:.07, clearcoat:1, envMapIntensity:2, side:THREE.FrontSide, depthWrite:false}),
+    chrome: new THREE.MeshPhysicalMaterial({color:0xdfe6ee, metalness:1, roughness:.16}),
+    knob: new THREE.MeshPhysicalMaterial({color:0x8e98a4, metalness:.85, roughness:.28, clearcoat:.6}),
+    knobOn: new THREE.MeshPhysicalMaterial({color:0x29a8e0, metalness:.3, roughness:.25, clearcoat:1, emissive:0x0a4f73, emissiveIntensity:.6}),
+    shine: new THREE.MeshBasicMaterial({map:shine, transparent:true, opacity:.5, depthWrite:false, blending:THREE.AdditiveBlending, side:THREE.DoubleSide}),
+  };
+  const creamMat = new THREE.MeshPhysicalMaterial({vertexColors:true, roughness:.42, clearcoat:.35, clearcoatRoughness:.35, sheen:.3, sheenRoughness:.5, sheenColor:new THREE.Color(0xffffff)});
+  const cream = col => new THREE.MeshPhysicalMaterial({color:col, roughness:.42, clearcoat:.35, clearcoatRoughness:.35, sheen:.3, sheenRoughness:.5, sheenColor:new THREE.Color(0xffffff)});
+  const cyl = (rt, rb, h, m, s = 40, open = false) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, s, 1, open), m);
 
   /* ---------- helado con boquilla de estrella ---------- */
   const LOBES = 8;
-  function makeSwirl(colA, colB){
-    const turns = 3.15, N = 300, R = 40, h = .205, r0 = .064;
+  function makeSwirl(colA, colB, o = {}){
+    const turns = o.turns || 3.15, N = o.N || 300, R = 40, h = o.h || .205, r0 = o.r0 || .064, th = o.th || .041;
     const pts = [];
     for(let i = 0; i <= N; i++){
       const t = i / N, a = t * turns * Math.PI * 2, rr = r0 * Math.pow(1 - t, .9) + .002;
-      let y = h * Math.pow(t, .88); if(t > .93) y += (t - .93) * .35;
+      let y = h * Math.pow(t, .88); if(t > .93) y += (t - .93) * .35 * (h / .205);
       pts.push(new THREE.Vector3(Math.cos(a) * rr, y, Math.sin(a) * rr));
     }
     const curve = new THREE.CatmullRomCurve3(pts), fr = curve.computeFrenetFrames(N, false);
     const pos = [], col = [], idx = [], cA = new THREE.Color(colA), cB = new THREE.Color(colB || colA), c = new THREE.Color();
     for(let i = 0; i <= N; i++){
       const t = i / N, p = curve.getPointAt(t);
-      let tr = .041 * (1 - t * .56); if(t < .02) tr *= t / .02 * .7 + .3; if(t > .9) tr *= Math.pow(Math.max(0, (1 - t) / .1), .7);
+      let tr = th * (1 - t * .56); if(t < .02) tr *= t / .02 * .7 + .3; if(t > .9) tr *= Math.pow(Math.max(0, (1 - t) / .1), .7);
       const tw = t * 26;
       for(let j = 0; j <= R; j++){
         const phi = j / R * Math.PI * 2, rad = tr * (1 + .13 * Math.cos(LOBES * phi + tw));
@@ -4751,22 +4791,37 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     for(let i = 0; i < N; i++) for(let j = 0; j < R; j++){ const a = i * (R + 1) + j, b = a + R + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(col, 3));
-    geo.setIndex(idx); geo.computeVertexNormals(); geo.setDrawRange(0, 0);
+    geo.setIndex(idx); geo.computeVertexNormals();
     const m = new THREE.Mesh(geo, creamMat); m.userData = {total: idx.length, curve};
     return m;
   }
-  function makeStream(colA, colB){
-    const geo = new THREE.CylinderGeometry(1, 1, 1, 40, 20, true), p = geo.attributes.position, cols = [];
+  // chorro con estrías que se recalcula cada cuadro (cae, ondula y se dobla)
+  function makeRibbon(colA, colB, N = 70, R = 22){
+    const geo = new THREE.BufferGeometry(), cnt = (N + 1) * (R + 1);
+    const pos = new Float32Array(cnt * 3), cols = [], idx = [];
     const cA = new THREE.Color(colA), cB = new THREE.Color(colB || colA);
-    for(let i = 0; i < p.count; i++){
-      const x = p.getX(i), z = p.getZ(i), y = p.getY(i), phi = Math.atan2(z, x), tw = (y + .5) * 5;
-      const r = .022 * (1 + .14 * Math.cos(LOBES * phi + tw));
-      p.setXYZ(i, Math.cos(phi) * r, y - .5, Math.sin(phi) * r);
-      const lobe = Math.floor(((phi * LOBES + tw) / (Math.PI * 2)) % LOBES + LOBES) % LOBES;
-      const c = cA.clone().lerp(cB, colB && lobe % 2 ? 1 : 0); cols.push(c.r, c.g, c.b);
+    for(let i = 0; i <= N; i++) for(let j = 0; j <= R; j++){
+      const phi = j / R * Math.PI * 2, lobe = Math.floor(phi / (Math.PI * 2) * 6) % 6;
+      const c = cA.clone().lerp(cB, colB && lobe % 2 ? 1 : 0), s = .93 + .07 * Math.cos(6 * phi); cols.push(c.r * s, c.g * s, c.b * s);
     }
-    geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.computeVertexNormals();
-    const m = new THREE.Mesh(geo, creamMat); m.visible = false; return m;
+    for(let i = 0; i < N; i++) for(let j = 0; j < R; j++){ const a = i * (R + 1) + j, b = a + R + 1; idx.push(a, b, a + 1, b, b + 1, a + 1); }
+    geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.Float32BufferAttribute(cols, 3)); geo.setIndex(idx);
+    const m = new THREE.Mesh(geo, creamMat); m.frustumCulled = false;
+    const n = new THREE.Vector3();
+    m.userData.set = (pts, rad, tw) => {
+      const curve = new THREE.CatmullRomCurve3(pts), fr = curve.computeFrenetFrames(N, false);
+      for(let i = 0; i <= N; i++){
+        const t = i / N, p = curve.getPointAt(t), r = rad(t);
+        for(let j = 0; j <= R; j++){
+          const phi = j / R * Math.PI * 2, rr = r * (1 + .12 * Math.cos(6 * phi + tw + t * 9));
+          n.set(0,0,0).addScaledVector(fr.normals[i], Math.cos(phi)).addScaledVector(fr.binormals[i], Math.sin(phi));
+          const k = (i * (R + 1) + j) * 3; pos[k] = p.x + n.x * rr; pos[k + 1] = p.y + n.y * rr; pos[k + 2] = p.z + n.z * rr;
+        }
+      }
+      geo.attributes.position.needsUpdate = true; geo.computeVertexNormals();
+    };
+    m.userData.total = idx.length;
+    return m;
   }
   function makeCone(){
     const g = new THREE.Group();
@@ -4776,153 +4831,183 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     const sl = new THREE.Mesh(new THREE.CylinderGeometry(.052, .018, .12, 40, 1, true), new THREE.MeshPhysicalMaterial({color:0x0092ce, roughness:.55, clearcoat:.3, side:THREE.DoubleSide})); sl.position.y = .07; g.add(sl);
     return g;
   }
-
-  /* ---------- máquina: tolvas, cabezal, tuberías y boquillas ---------- */
-  const S = 1.95;                 // escala del cono y el helado (protagonistas)
-  const headY = 1.32, headH = .5, front = .3;
-  const nozzleY = headY - headH/2 - .1;
-  // base y bandeja
-  const base = rbox(1.42, .07, .66, .03, M.steelSoft); base.position.y = -.035; root.add(base);
-  const rail = rbox(1.1, .02, .04, .01, M.chrome); rail.position.set(0, .01, .05); root.add(rail);
-  // cabezal
-  const head = rbox(1.42, headH, .62, .05, M.steel); head.position.y = headY; root.add(head);
-  const win = rbox(1.26, headH - .1, .02, .03, M.glassBlack); win.position.set(0, headY, front + .01); root.add(win);
-  const led = new THREE.Mesh(new THREE.BoxGeometry(1.26, .008, .008), M.led); led.position.set(0, headY - headH/2 + .02, front + .02); root.add(led);
-  // tolvas de vidrio con la mezcla adentro
-  const hoppers = [];
-  [[-.34, VAN], [.34, CHO]].forEach(([x, col]) => {
-    const g = new THREE.Group(); g.position.set(x, headY + headH/2, -.04); root.add(g);
-    const fill = cyl(.188, .188, 1, new THREE.MeshPhysicalMaterial({color:col, roughness:.5, sheen:.2, sheenColor:new THREE.Color(0xffffff)}), 48);
-    fill.scale.y = .36; fill.position.y = .18 + .01; g.add(fill);
-    const glass = cyl(.205, .205, .52, M.glass, 48); glass.position.y = .27; g.add(glass);
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(.206, .01, 8, 48), M.chrome); ring.rotation.x = Math.PI/2; ring.position.y = .01; g.add(ring);
-    const lid = cyl(.215, .215, .035, M.glassBlack, 48); lid.position.y = .545; g.add(lid);
-    const kn = cyl(.03, .035, .05, M.chrome, 20); kn.position.y = .585; g.add(kn);
-    hoppers.push({g, fill});
-  });
-  // tuberías visibles detrás del vidrio: cada tolva alimenta su boquilla y la del centro
-  const tubeY0 = headY + headH/2 - .06, tubeY1 = headY - headH/2 + .06, tz = front + .035;
-  function tube(x0, x1, col){
-    const c = new THREE.CatmullRomCurve3([new THREE.Vector3(x0, tubeY0, tz), new THREE.Vector3(x0, tubeY0 - .1, tz), new THREE.Vector3((x0 + x1) / 2, (tubeY0 + tubeY1) / 2, tz), new THREE.Vector3(x1, tubeY1 + .1, tz), new THREE.Vector3(x1, tubeY1, tz)]);
-    const t = dash.clone(); t.needsUpdate = true; t.repeat.set(4, 1);
-    const m = new THREE.Mesh(new THREE.TubeGeometry(c, 48, .022, 12, false), new THREE.MeshBasicMaterial({color:col, map:t, transparent:true, opacity:.35, toneMapped:false}));
-    root.add(m); return m;
+  function glass(geo, parent){
+    const a = new THREE.Mesh(geo, M.glassBody), b = new THREE.Mesh(geo, M.glassEdge);
+    a.renderOrder = 5; b.renderOrder = 6; parent.add(a, b); return a;
   }
-  const tubes = {
-    vL: tube(-.34, -.36, VAN), vC: tube(-.34, -.03, VAN),
-    cR: tube(.34, .36, CHO),   cC: tube(.34, .03, CHO),
-  };
-  const pane = rbox(1.26, headH - .1, .01, .03, new THREE.MeshPhysicalMaterial({color:0xffffff, roughness:.05, transparent:true, opacity:.12, clearcoat:1, depthWrite:false}));
-  pane.position.set(0, headY, front + .07); root.add(pane);
-  // boquillas y palancas
-  const levers = SERVES.map(s => {
-    const v = cyl(.05, .05, .1, M.chrome, 28); v.position.set(s.x, headY - headH/2 - .04, front - .08); root.add(v);
-    const nz = cyl(.036, .024, .06, M.chrome, LOBES); nz.position.set(s.x, nozzleY + .03, front - .08); root.add(nz);
-    const pivot = new THREE.Group(); pivot.position.set(s.x, headY - headH/2 + .02, front + .1);
-    const arm = rbox(.05, .2, .025, .012, M.chrome); arm.position.y = .1; pivot.add(arm);
-    const kb = new THREE.Mesh(new THREE.SphereGeometry(.045, 28, 18), M.knob); kb.position.y = .21; kb.scale.set(1, 1.15, 1); pivot.add(kb);
-    pivot.userData.knob = kb; root.add(pivot);
-    return pivot;
+
+  /* ---------- tolvas de vidrio ---------- */
+  const JX = .45, JR = .29, JH = .56, JY = 2.5;          // posición y tamaño de las tolvas
+  const jarProfile = [[0,0],[JR-.05,0],[JR-.01,.02],[JR,.07],[JR,JH-.02],[JR+.006,JH]].map(([x,y]) => new THREE.Vector2(x, y));
+  const jars = [[-JX, VAN, 'Vainilla'], [JX, CHO, 'Chocolate']].map(([x, col, name], k) => {
+    const g = new THREE.Group(); g.position.set(x, JY, 0); root.add(g);
+    // mezcla adentro: base y espiral encima
+    const bed = cyl(JR - .02, JR - .045, .12, cream(col), 48); bed.position.y = .075; g.add(bed);
+    const pile = makeSwirl(col, null, {turns:2.4, r0:.17, h:.17, th:.07, N:220}); pile.position.y = .13; g.add(pile);
+    glass(new THREE.LatheGeometry(jarProfile, 64), g);
+    const lip = new THREE.Mesh(new THREE.TorusGeometry(JR + .006, .008, 8, 64), M.glassEdge); lip.rotation.x = Math.PI/2; lip.position.y = JH; g.add(lip);
+    const sh = new THREE.Mesh(new THREE.PlaneGeometry(.07, JH * .9), M.shine); sh.position.set(-JR * .55, JH * .5, JR * .84); sh.rotation.y = -.55; g.add(sh);
+    // visor de nivel y perilla
+    const sight = new THREE.Mesh(new THREE.CapsuleGeometry(.026, .2, 6, 16), M.glassEdge); sight.position.set(JR * .62, .3, JR * .8); g.add(sight);
+    const knob = new THREE.Mesh(new THREE.SphereGeometry(.05, 32, 20), M.knob); knob.position.set(0, .11, JR + .02); g.add(knob);
+    const stem = cyl(.012, .012, .05, M.chrome, 12); stem.rotation.x = Math.PI/2; stem.position.set(0, .11, JR - .01); g.add(stem);
+    const outlet = cyl(.045, .035, .07, M.chrome, 24); outlet.position.set(-x * .3, -.035, 0); g.add(outlet);
+    // chorro que cae desde arriba
+    const pour = makeRibbon(col); root.add(pour);
+    // salida hacia el recipiente
+    const ox = x * .7, path = new THREE.CatmullRomCurve3([new THREE.Vector3(ox, JY - .07, 0), new THREE.Vector3(ox, JY - .18, 0), new THREE.Vector3(ox * .75, JY - .4, 0), new THREE.Vector3(x * .26, JY - .62, 0), new THREE.Vector3(x * .2, JY - .82, 0)]);
+    const sgeo = new THREE.TubeGeometry(path, 64, .03, 14, false);
+    const stream = new THREE.Mesh(sgeo, cream(col)); stream.geometry.setDrawRange(0, 0); root.add(stream);
+    return {g, x, col, name, pile, pour, knob, stream, seed:k * 1.7};
   });
-  // tres soportes fijos, uno bajo cada boquilla: cada cono servido se queda a la vista
-  const serveZ = front - .08;
-  const coneY = .3 - .2 * S;       // la punta del cono queda dentro del soporte
-  const MIX = SERVES[2];
-  const serves = [MIX].map(s => {
-    const st = new THREE.Group(); st.position.set(s.x, 0, serveZ); root.add(st);
-    const holder = new THREE.Mesh(new THREE.TorusGeometry(.065 * S, .007, 10, 48), M.chrome); holder.rotation.x = Math.PI/2; holder.position.y = .3; st.add(holder);
-    const post = cyl(.008, .008, .3, M.chrome, 10); post.position.set(0, .15, -.1 * S); st.add(post);
-    const foot = cyl(.05, .06, .03, M.steelSoft, 24); foot.position.set(0, .015, -.1 * S); st.add(foot);
-    const g = new THREE.Group(); g.position.y = coneY; g.scale.setScalar(.001); st.add(g);
-    g.add(makeCone());
-    const sw = makeSwirl(s.a, s.b); sw.position.y = .275; g.add(sw);
-    const stream = makeStream(s.a, s.b); stream.scale.x = stream.scale.z = S; root.add(stream);
-    return {s, g, sw, stream};
-  });
-  // destellos cuando queda listo el cono
+
+  /* ---------- recipiente de mezcla ---------- */
+  const BY = 1.98;                                           // borde superior del recipiente
+  const bowlPts = [[.055,-.7],[.06,-.6],[.085,-.53],[.17,-.45],[.3,-.34],[.4,-.21],[.45,-.08],[.46,0]];
+  const bowl = new THREE.Group(); bowl.position.y = BY; root.add(bowl);
+  glass(new THREE.LatheGeometry(bowlPts.map(([r,y]) => new THREE.Vector2(r, y)), 72), bowl);
+  const bowlLip = new THREE.Mesh(new THREE.TorusGeometry(.46, .009, 8, 72), M.glassEdge); bowlLip.rotation.x = Math.PI/2; bowl.add(bowlLip);
+  const bsh = new THREE.Mesh(new THREE.PlaneGeometry(.08, .5), M.shine); bsh.position.set(-.26, -.22, .3); bsh.rotation.set(0, -.6, -.5); bowl.add(bsh);
+  const nozzle = cyl(.05, .032, .09, M.chrome, LOBES); nozzle.position.y = -.74; bowl.add(nozzle);
+  const nozzleY = BY - .79;
+  // mezcla dentro del recipiente: cuerpo marmoleado con un plano de corte que sube y baja
+  const inner = bowlPts.slice(0, -1).map(([r,y]) => new THREE.Vector2(Math.max(.001, r - .018), y + .004));
+  const levelPlane = new THREE.Plane(new THREE.Vector3(0, -1, 0), 0);
+  const mixMat = new THREE.MeshPhysicalMaterial({map:marble, roughness:.45, clearcoat:.3, sheen:.25, sheenColor:new THREE.Color(0xffffff), clippingPlanes:[levelPlane], side:THREE.DoubleSide});
+  const mixBody = new THREE.Mesh(new THREE.LatheGeometry(inner, 64), mixMat); mixBody.position.y = BY; root.add(mixBody);
+  const capTex = marble.clone(); capTex.needsUpdate = true; capTex.center.set(.5, .5);
+  const cap = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshPhysicalMaterial({map:capTex, roughness:.4, clearcoat:.4, sheen:.3, sheenColor:new THREE.Color(0xffffff)}));
+  cap.rotation.x = -Math.PI/2; root.add(cap);
+  const levels = inner.map(v => v.y), radii = inner.map(v => v.x);
+  const radiusAt = y => { for(let i = 1; i < levels.length; i++) if(y <= levels[i]){ const k = (y - levels[i-1]) / (levels[i] - levels[i-1]); return radii[i-1] + (radii[i] - radii[i-1]) * k; } return radii[radii.length - 1]; };
+  const LMIN = -.6, LMAX = -.16;
+  function setLevel(f){
+    const y = LMIN + (LMAX - LMIN) * f;
+    levelPlane.constant = BY + y; cap.position.y = BY + y; cap.scale.setScalar(Math.max(.001, radiusAt(y)));
+    cap.visible = mixBody.visible = f > .01;
+  }
+
+  /* ---------- cono ---------- */
+  const S = 2.2;
+  const coneY = 0;
+  const coneG = new THREE.Group(); coneG.position.y = coneY; coneG.scale.setScalar(.001); root.add(coneG);
+  coneG.add(makeCone());
+  const sw = makeSwirl(VAN, CHO); sw.position.y = .275; sw.geometry.setDrawRange(0, 0); coneG.add(sw);
+  const drop = makeRibbon(VAN, CHO, 30, 28); drop.visible = false; root.add(drop);
+  // plataforma de luz y arcos tenues
+  const pad = new THREE.Mesh(new THREE.PlaneGeometry(1.3, 1.3), new THREE.MeshBasicMaterial({map:glow, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending})); pad.rotation.x = -Math.PI/2; pad.position.y = coneY - .005; root.add(pad);
+  const arcMat = new THREE.MeshBasicMaterial({color:0x9fd3f0, transparent:true, opacity:.1, depthWrite:false});
+  const arcs = [[.82, 1.28, .35], [1.05, .95, -.25]].map(([r, y, tilt]) => { const a = new THREE.Mesh(new THREE.TorusGeometry(r, .0035, 6, 160, Math.PI * 1.25), arcMat); a.position.y = y; a.rotation.set(Math.PI/2 - .55, 0, tilt); root.add(a); return a; });
   const sparks = Array.from({length:9}, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:star, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, color:0xfff3d6})); sp.visible = false; root.add(sp); return sp; });
-  // sombra de contacto
-  const sh = tex(128, 128, (g) => { const gr = g.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(12,52,82,.35)'); gr.addColorStop(1,'rgba(12,52,82,0)'); g.fillStyle = gr; g.fillRect(0,0,128,128); });
-  const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.2, .9), new THREE.MeshBasicMaterial({map:sh, transparent:true, depthWrite:false})); shadow.rotation.x = -Math.PI/2; shadow.position.y = -.071; root.add(shadow);
 
   /* ---------- etiquetas HTML sobre la escena ---------- */
   const ui = document.createElement('div'); ui.className = 'h3d-ui'; stage.appendChild(ui);
+  const gear = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>';
   ui.innerHTML = `
-    <span class="h3d-tag" data-a="hl"><i style="background:${VAN}"></i>Vainilla</span>
-    <span class="h3d-tag" data-a="hr"><i style="background:${CHO}"></i>Chocolate</span>
-    <div class="h3d-spouts">${SERVES.slice().sort((a,b) => a.x - b.x).map(s => `<span data-n="${s.name}"><i style="background:${s.b ? `linear-gradient(90deg,${s.a} 50%,${s.b} 50%)` : s.a}"></i>${s.name}</span>`).join('')}</div>
-    <p class="h3d-note" id="h3dNote">Vainilla + chocolate · la boquilla del centro los combina</p>`;
-  const anchors = {hl: new THREE.Vector3(-.34, headY + headH/2 + .66, -.04), hr: new THREE.Vector3(.34, headY + headH/2 + .66, -.04)};
+    <span class="h3d-tag" data-a="tl">Vainilla</span>
+    <span class="h3d-tag" data-a="tr">Chocolate</span>
+    <span class="h3d-name" data-a="nl">Vainilla</span>
+    <span class="h3d-name" data-a="nr">Chocolate</span>
+    <span class="h3d-step" data-a="st"><b id="h3dStep">Mezcla en proceso</b><i class="h3d-gear">${gear}</i></span>
+    <span class="h3d-spark" aria-hidden="true"></span>`;
+  const anchors = {
+    tl: new THREE.Vector3(-JX, JY + JH + .2, 0), tr: new THREE.Vector3(JX, JY + JH + .2, 0),
+    nl: new THREE.Vector3(-JX - .08, JY - .08, JR), nr: new THREE.Vector3(JX + .08, JY - .08, JR),
+    st: new THREE.Vector3(-.98, BY + .2, 0),
+  };
   const v3 = new THREE.Vector3();
   function placeUI(){
     const r = stage.getBoundingClientRect();
-    ui.querySelectorAll('.h3d-tag').forEach(el => {
+    ui.querySelectorAll('[data-a]').forEach(el => {
       v3.copy(anchors[el.dataset.a]).applyMatrix4(root.matrixWorld).project(camera);
       el.style.left = ((v3.x + 1) / 2 * r.width) + 'px'; el.style.top = ((1 - v3.y) / 2 * r.height) + 'px';
     });
   }
-  function setNow(s){
-    ui.querySelectorAll('.h3d-spouts span').forEach(el => el.classList.toggle('on', s === 'all' || (!!s && el.dataset.n === s.name)));
-    ui.querySelectorAll('.h3d-tag').forEach(el => el.classList.toggle('on', s === 'all'));
-  }
+  const stepEl = ui.querySelector('#h3dStep'), stepBox = ui.querySelector('.h3d-step');
 
   /* ---------- cámara y tamaño ---------- */
   function resize(){
     const w = Math.max(1, stage.clientWidth), h = Math.max(1, stage.clientHeight);
     renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
     const vf = THREE.MathUtils.degToRad(camera.fov) / 2, hf = Math.atan(Math.tan(vf) * camera.aspect);
-    const halfH = 1.38, halfW = .86;
-    const d = Math.max(halfH / Math.tan(vf), halfW / Math.tan(hf)) + .35;
-    camera.position.set(0, 1.05 + d * .16, d); camera.lookAt(0, 1.0, 0);
+    const halfH = 1.78, halfW = .9;
+    const d = Math.max(halfH / Math.tan(vf), halfW / Math.tan(hf)) + .3;
+    camera.position.set(0, 1.62 + d * .1, d); camera.lookAt(0, 1.6, 0);
   }
   new ResizeObserver(resize).observe(stage); resize();
 
-  /* ---------- secuencia: las dos mezclas bajan → se combinan → cono mixto ---------- */
+  /* ---------- secuencia ---------- */
   const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
   const easeOutBack = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
   const clamp01 = v => Math.min(1, Math.max(0, v));
-  const CYCLE = 7.4, T0 = .6, T1 = 3.9, OUT = .6;   // la palanca central baja en T0 y sube en T1
-  let phase = '', clock = new THREE.Clock(), T = 0, running = false;
-  const note = ui.querySelector('#h3dNote');
-  function setPhase(p){
-    if(p === phase) return; phase = p;
-    setNow(p === 'flow' ? 'all' : p === 'done' ? MIX : null);
-    if(note) note.textContent = p === 'done' ? 'Listo: un cono mixto perfecto' : 'Vainilla + chocolate · la boquilla del centro los combina';
+  // 0,5 s abren las tolvas · 3,4 s el recipiente sirve el cono · 6,6 s gira listo
+  const CYCLE = 9.2, A0 = .5, A1 = 3.4, B1 = 6.4, OUT = .6;
+  let clock = new THREE.Clock(), T = 0, running = false, step = '';
+  function setStep(s, on){
+    if(s !== step){ step = s; stepEl.textContent = s; }
+    stepBox.classList.toggle('on', on);
   }
+  const streamTotal = jars[0].stream.geometry.index.count;
   function update(dt){
     T += dt;
-    const t = T % CYCLE, o = serves[0], lever = levers[2];
+    const t = T % CYCLE;
     const out = t > CYCLE - OUT ? ease((t - (CYCLE - OUT)) / OUT) : 0;
-    // 1) aparece el cono bajo la boquilla central
+    // chorros que caen a las tolvas (siempre, con ondulación suave)
+    jars.forEach(j => {
+      const w = T * 1.3 + j.seed, x = j.x;
+      const top = JY + JH + 1.1, bot = JY + .33;
+      j.pour.userData.set([
+        new THREE.Vector3(x + .05, top, -.02),
+        new THREE.Vector3(x + .03 + Math.sin(w) * .03, JY + JH + .55, 0),
+        new THREE.Vector3(x - .01 + Math.sin(w * 1.3) * .035, JY + JH + .1, .01),
+        new THREE.Vector3(x + Math.sin(w * .9) * .03, bot + .14, .02),
+        new THREE.Vector3(x + .02, bot + .05, .03),
+        new THREE.Vector3(x, bot, .04),
+      ], k => .062 - k * .014, T * 3 + j.seed);
+      j.pile.rotation.y = T * .25 + j.seed;
+    });
+    // 1) las tolvas sueltan la mezcla al recipiente
+    const open = t > A0 && t < A1 - .2;
+    const grow = clamp01((t - A0) / .6), drain = clamp01((t - (A1 - .2)) / .5);
+    jars.forEach(j => {
+      const segs = streamTotal / 64;
+      const s0 = Math.floor(64 * ease(drain)), s1 = Math.floor(64 * ease(grow));
+      j.stream.geometry.setDrawRange(Math.floor(s0 * segs / 6) * 6, Math.max(0, Math.floor((s1 - s0) * segs / 6) * 6));
+      j.stream.visible = t > A0 && drain < 1 && !out;
+      j.knob.material = open ? M.knobOn : M.knob;
+      j.knob.rotation.z = open ? -.9 : 0;
+    });
+    // 2) nivel de la mezcla en el recipiente
+    const fillUp = ease(clamp01((t - A0 - .5) / (A1 - A0 - .3)));
+    const fillDown = ease(clamp01((t - A1) / (B1 - A1)));
+    setLevel(Math.max(0, fillUp * (1 - .8 * fillDown) * (1 - out)));
+    capTex.rotation = -T * .9; marble.offset.x = T * .05;
+    // 3) el cono aparece y la boquilla arma el helado mixto
     const pop = t < .4 ? easeOutBack(t / .4) : 1;
-    o.g.scale.setScalar(Math.max(.001, S * pop * (1 - out)));
-    // 2) palanca central
-    const pull = t < T0 ? 0 : t < T0 + .3 ? ease((t - T0) / .3) : t < T1 ? 1 : t < T1 + .3 ? 1 - ease((t - T1) / .3) : 0;
-    lever.rotation.x = .5 * pull; lever.userData.knob.material = pull > .05 ? M.knobOn : M.knob;
-    // 3) el helado mixto sale en espiral y arma el cono
-    const f = ease(clamp01((t - T0 - .2) / (T1 - T0 - .1)));
-    o.sw.geometry.setDrawRange(0, Math.floor(o.sw.userData.total * f / 6) * 6);
-    const on = t > T0 + .15 && t < T1 + .05 && !out;
-    o.stream.visible = on;
+    coneG.scale.setScalar(Math.max(.001, S * pop * (1 - out)));
+    const f = ease(clamp01((t - A1 - .1) / (B1 - A1 - .2)));
+    sw.geometry.setDrawRange(0, Math.floor(sw.userData.total * f / 6) * 6);
+    const on = t > A1 && t < B1 && !out;
+    drop.visible = on;
     if(on){
-      const p = o.sw.userData.curve.getPointAt(Math.min(1, f));
-      const topY = coneY + S * (.275 + p.y) + .03;
-      o.stream.scale.y = Math.max(.01, nozzleY - topY);
-      o.stream.position.set(MIX.x + p.x * S * .5, nozzleY, serveZ); o.stream.rotation.y += dt * 2;
+      const p = sw.userData.curve.getPointAt(Math.min(1, f));
+      const topY = coneY + S * (.275 + p.y) + .02;
+      drop.userData.set([new THREE.Vector3(0, nozzleY, 0), new THREE.Vector3(0, (nozzleY + topY) / 2, 0), new THREE.Vector3(p.x * S * .4, topY, p.z * S * .4)], () => .042, T * 6);
     }
-    // 4) una vuelta para mostrarlo, con destellos, y queda de frente
-    const sp = t > T1 + .3 ? clamp01((t - T1 - .3) / 1.4) : 0;
-    o.g.rotation.y = ease(sp) * Math.PI * 2;
-    setPhase(t < T0 ? 'start' : t < T1 + .1 ? 'flow' : 'done');
-    // tuberías: las dos tolvas alimentan la boquilla central
-    Object.entries(tubes).forEach(([id, m]) => { const a = on && (id === 'vC' || id === 'cC'); m.material.opacity += ((a ? 1 : .22) - m.material.opacity) * Math.min(1, dt * 6); if(a) m.material.map.offset.x -= dt * 1.6; });
-    hoppers.forEach(h => { h.fill.scale.y += ((on ? .32 : .36) - h.fill.scale.y) * Math.min(1, dt * (on ? .6 : 1.5)); h.fill.position.y = h.fill.scale.y / 2 + .01; });
+    // 4) una vuelta para mostrarlo, con destellos
+    const sp = t > B1 + .2 ? clamp01((t - B1 - .2) / 1.5) : 0;
+    coneG.rotation.y = ease(sp) * Math.PI * 2;
     sparks.forEach((spk, i) => {
       const life = sp > 0 && sp < 1 ? Math.sin(clamp01(sp * 1.3 - i * .05) * Math.PI) : 0;
       spk.visible = life > 0 && !out;
-      if(spk.visible){ const a = i / sparks.length * Math.PI * 2 + sp * 2, r = .3 + (i % 3) * .06; spk.position.set(MIX.x + Math.cos(a) * r, coneY + S * .38 + Math.sin(a * 1.3) * .24, serveZ + Math.sin(a) * .16); spk.scale.setScalar(.08 * life + .015); spk.material.opacity = life * .9; }
+      if(spk.visible){ const a = i / sparks.length * Math.PI * 2 + sp * 2, r = .32 + (i % 3) * .06; spk.position.set(Math.cos(a) * r, coneY + S * .4 + Math.sin(a * 1.3) * .24, Math.sin(a) * .16); spk.scale.setScalar(.08 * life + .015); spk.material.opacity = life * .9; }
     });
-    root.rotation.y = Math.sin(T * .25) * .08;
+    // texto de estado
+    if(t < A1) setStep('Mezcla en proceso', t > A0);
+    else if(t < B1 + .1) setStep('Sirviendo cono mixto', true);
+    else setStep('Listo: cono mixto', false);
+    arcs.forEach((a, i) => { a.rotation.z += dt * (i ? -.12 : .09); });
+    root.rotation.y = Math.sin(T * .22) * .06;
   }
   function tick(){
     const dt = Math.min(clock.getDelta(), .05);
@@ -4931,7 +5016,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     placeUI();
     renderer.render(scene, camera);
   }
-  if(reduce){ T = T1 + 2.2; }   // sin movimiento: el cono mixto listo
+  if(reduce){ T = B1 + 1.9; }   // sin movimiento: el cono mixto listo
   function loop(on){ if(on === running) return; running = on; renderer.setAnimationLoop(on ? tick : null); if(on) clock.getDelta(); }
   let vis = true;
   new IntersectionObserver(([en]) => { vis = en.isIntersecting; loop(vis && !document.hidden); }).observe(stage);
@@ -4939,7 +5024,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   update(0); root.updateMatrixWorld(); placeUI(); renderer.render(scene, camera);
   stage.classList.add('ready');
   loop(true);
-  window.GMHero = {at: t => { T = t; phase = ''; update(0); root.updateMatrixWorld(); placeUI(); renderer.render(scene, camera); }};
+  window.GMHero = {at: t => { T = t; update(0); root.updateMatrixWorld(); placeUI(); renderer.render(scene, camera); }};
 })();
 </script>
 </body>

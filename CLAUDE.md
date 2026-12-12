@@ -32,9 +32,9 @@ Guía de trabajo para Claude Code en este repositorio. Léela completa antes de 
 
 Dentro de `index.html` hay tres bloques de script:
 
-1. **Script clásico**: datos (`PRODUCTS`, `LINES`, `PROMO`, `SHOW_MACHINES`, `FAQS`, `ACADEMIA`, `MACHINES`, `PREP`), catálogo con filtros, buscador y carrusel, carrito (`cart`, `localStorage` `gm_cart`, validado con `cleanItems`), promoción 20 + 1 (`promoGifts`, `promoState`), constructor **Arma tu caja** (`box`, `localStorage` `gm_box`, `renderBoxGrid`, `renderBoxSummary`, `boxToCart`), WhatsApp (`orderMessage`, `openWhatsApp`, `sendToWhatsApp`), calculadora de rentabilidad y dibujo de etiquetas de las bolsas (`paintLabel`, `paintFront`, `paintBack`; `paintBagImgs` las usa como fotos en las tarjetas).
+1. **Script clásico**: datos (`PRODUCTS`, `LINES`, `PROMO`, `SHOW_MACHINES`, `FAQS`, `ACADEMIA`, `MACHINES`, `PREP`), catálogo con filtros, buscador y carrusel, carrito (`cart`, `localStorage` `gm_cart`, validado con `cleanItems`), promoción 20 + 1 (`promoGifts`, `promoState`), constructor **Arma tu caja** (`box`, `localStorage` `gm_box`, `renderBoxGrid`, `renderBoxSummary`, `boxToCart`), WhatsApp (`orderMessage`, `openWhatsApp`, `sendToWhatsApp`), calculadora de rentabilidad y dibujo de etiquetas de las bolsas (`paintLabel`, `paintFront`, `paintBack`; `paintBagImgs` toma una foto fija del modelo 3D almohada para las tarjetas de líneas, más pedidos y Arma tu caja; sin WebGL usa `flatBag`).
 2. **Módulo three.js** (`importmap` → `./vendor/`): máquinas 3D de `#maquinas` (`GM3D`) y bolsas 3D del catálogo (`initPouches`, con respaldo plano `flatPouches`).
-3. **Módulo three.js del hero** (`#heroStage`, `GMHero`): máquina con dos tolvas (Vainilla y Chocolate) y tres boquillas: las dos mezclas bajan y la boquilla central sirve **un solo cono mixto**.
+3. **Módulo three.js del hero** (`#heroStage`, `GMHero`): dos tolvas de vidrio (Vainilla y Chocolate) reciben la mezcla y la sueltan a un recipiente de vidrio donde se combina; su boquilla sirve **un solo cono mixto**. Fondo azul noche dentro de la tarjeta, como la referencia que entregó el dueño.
 
 No hay backend, compilación ni `package.json`. Los logos van en base64 dentro de `index.html` (`LOGO`, `LOGOW`).
 
