@@ -1278,6 +1278,60 @@ html{scroll-padding-top:122px}
   .promo-bar .pb-st{display:none}
 }
 
+/* instagram: sección completa y galería pequeña */
+.ig-full{padding-top:40px}
+.ig-profile{display:flex;align-items:center;gap:16px;max-width:760px;margin:26px auto 28px;padding:14px 14px 14px 18px;border-radius:999px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.ig-profile img{width:56px;height:56px;border-radius:50%;flex-shrink:0;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--brand)}
+.ig-profile div{display:flex;flex-direction:column;flex:1;min-width:0}
+.ig-profile b{font-size:17px;font-weight:800;overflow-wrap:anywhere}
+.ig-profile span{font-size:13px;color:var(--soft)}
+.ig-follow{flex-shrink:0;letter-spacing:.04em}
+.ig-gallery{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px;max-width:1040px;margin:0 auto}
+.ig-gallery.topics{grid-template-columns:repeat(4,minmax(0,1fr))}
+.igp{position:relative;display:block;overflow:hidden;border-radius:24px;aspect-ratio:9/16;max-height:560px;background:radial-gradient(120% 80% at 20% 0%,#63c2ed,transparent 60%),linear-gradient(160deg,#0092ce,#0b2a3f);color:#fff;box-shadow:0 24px 50px -30px rgba(11,42,63,.55);transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.igp.post{aspect-ratio:4/5}
+.igp:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(0,119,171,.6)}
+.igp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.igp::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(180deg,transparent,rgba(5,20,34,.78));pointer-events:none}
+.igp-brand{position:absolute;inset:0;display:grid;place-items:center}
+.igp-brand svg{width:64px;height:64px;opacity:.85}
+.igp-type{position:absolute;left:12px;top:12px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:6px 11px;border-radius:999px;background:rgba(255,255,255,.18);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.3);font-size:12px;font-weight:800}
+.igp-type svg{width:13px;height:13px}
+.igp-title{position:absolute;left:14px;right:14px;bottom:14px;z-index:2;font-size:14.5px;font-weight:800;line-height:1.3}
+.igt{display:flex;flex-direction:column;gap:6px;padding:22px;border-radius:24px;background:linear-gradient(170deg,#ffffff,#eaf6fc);border:1px solid var(--line);box-shadow:var(--shadow);color:var(--text);transition:transform .3s var(--ease),border-color .3s}
+.igt:hover{transform:translateY(-3px);border-color:var(--brand)}
+.igt-ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;background:var(--brand);color:#fff;margin-bottom:6px}
+.igt-ic svg{width:26px;height:26px}
+.igt b{font-size:17px;font-weight:800}
+.igt span{font-size:13.5px;color:var(--muted)}
+.igt small{display:inline-flex;align-items:center;gap:6px;margin-top:auto;padding-top:8px;font-size:13px;font-weight:800;color:var(--brand-ink)}
+.igt small svg{width:14px;height:14px}
+.ig-mini{margin-top:16px;padding:16px 20px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.igm-head{display:flex;align-items:center;gap:14px}
+.igm-ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex-shrink:0;background:linear-gradient(150deg,#63c2ed,#0077ab);color:#fff}
+.igm-ic svg{width:24px;height:24px}
+.igm-head > div{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.igm-head b{font-size:15px}
+.igm-head span{font-size:13.5px;color:var(--soft)}
+.igm-head span a{color:var(--brand-ink);font-weight:800}
+.igm-go{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:14px;color:var(--brand-ink);white-space:nowrap}
+.igm-go svg{width:16px;height:16px}
+.igm-row{display:flex;gap:12px;margin-top:14px}
+.igm-row .igp{flex:0 0 170px;max-height:none;border-radius:18px}
+@media (max-width:900px){.ig-gallery.topics{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){
+  .ig-profile{flex-wrap:wrap;border-radius:26px;justify-content:center;text-align:center}
+  .ig-profile div{flex-basis:calc(100% - 72px);text-align:left}
+  .ig-follow{width:100%;justify-content:center}
+  .ig-gallery:not(.topics){display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;padding-bottom:6px;scrollbar-width:none}
+  .ig-gallery:not(.topics)::-webkit-scrollbar{display:none}
+  .ig-gallery:not(.topics) .igp{flex:0 0 64%;scroll-snap-align:start}
+  .igm-head{flex-wrap:wrap}
+  .igm-go{width:100%;justify-content:center;padding:10px;border-radius:12px;background:var(--panel-2)}
+  .igm-row{overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+  .igm-row .igp{flex:0 0 46%;scroll-snap-align:start}
+}
+@media (max-width:420px){.ig-gallery.topics{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -1470,6 +1524,7 @@ html{scroll-padding-top:122px}
       <span class="cl-txt"><b>Cada cono te cuesta $600 a $700 con todo incluido.</b><span>Calcula cuánto te queda al mes con tus propios números.</span></span>
       <span class="cl-go">Calcular mi ganancia<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
     </a>
+    <div class="ig-mini reveal" id="igMini"></div>
   </div>
 </section>
 
@@ -1712,17 +1767,19 @@ html{scroll-padding-top:122px}
 </section>
 
 <!-- ============ INSTAGRAM ============ -->
-<section class="section ig-sec" id="instagram">
+<section class="section ig-full" id="instagram">
   <div class="wrap">
-    <a class="ig reveal" href="https://www.instagram.com/gelato.mix.distribuidora/" target="_blank" rel="noopener">
-      <span class="ig-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg></span>
-      <span class="ig-text">
-        <small>Síguenos en Instagram</small>
-        <b>@gelato.mix.distribuidora</b>
-        <span>Preparación, sabores, novedades y promociones de Gelato Mix. Escríbenos también por mensaje directo.</span>
-      </span>
-      <span class="btn btn-primary ig-btn">Seguir en Instagram<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-    </a>
+    <div class="center reveal">
+      <span class="eyebrow">Instagram</span>
+      <h2 class="h2">Gelato Mix en <em>Instagram</em>.</h2>
+      <p class="lead">Descubre nuestros sabores, preparaciones, novedades y todo lo que puedes crear con Gelato Mix.</p>
+    </div>
+    <div class="ig-profile reveal">
+      <img data-logo alt="" width="56" height="56">
+      <div><b>@gelato.mix.distribuidora</b><span>Gelato Mix Distribuidora · Medellín</span></div>
+      <a class="btn btn-primary ig-follow" href="https://www.instagram.com/gelato.mix.distribuidora/" target="_blank" rel="noopener">SEGUIR EN INSTAGRAM<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    </div>
+    <div class="ig-gallery reveal" id="igGallery"></div>
   </div>
 </section>
 
@@ -1977,6 +2034,23 @@ const LINES = {
      se le dice "bolsa adicional".
    Las bolsas adicionales nunca cuentan para nuevas bolsas adicionales.
    ===================================================== */
+/* =====================================================
+   INSTAGRAM — configuración central (se edita a mano)
+   Pega de 3 a 6 enlaces de Reels o publicaciones reales, en el orden en que quieres mostrarlos.
+   - url:   enlace copiado de Instagram (https://www.instagram.com/reel/... o /p/...).
+   - img:   portada opcional. Sube la imagen a media/ig/ (por ejemplo media/ig/reel-1.jpg).
+            Si queda vacía, se muestra una tarjeta azul de Gelato Mix con el título.
+   - title: texto corto que describe el contenido.
+   Mientras no haya enlaces, la sección muestra el perfil y temas que abren la cuenta.
+   ===================================================== */
+const INSTAGRAM = {
+  user: 'gelato.mix.distribuidora',
+  url: 'https://www.instagram.com/gelato.mix.distribuidora/',
+  posts: [
+    // {url:'https://www.instagram.com/reel/CODIGO/', img:'media/ig/reel-1.jpg', title:'Preparación de la mezcla de vainilla'},
+  ],
+};
+
 const PROMO = {
   every: 20,
   eligible: ['Tradicionales', 'Premium'],
@@ -3943,6 +4017,48 @@ function renderBest(){
     </article>`;
   }).join('');
 }
+/* Instagram: galería con enlaces reales configurados en INSTAGRAM.posts */
+const IG_URL_RE = /^https:\/\/(www\.)?instagram\.com\/(reel|reels|p|tv)\/[A-Za-z0-9_-]+\/?(\?[^\s"'<>]*)?$/;
+const IG_IMG_RE = /^media\/ig\/[A-Za-z0-9._-]+\.(jpe?g|png|webp)$/i;
+const igIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>';
+const igPlay = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+function igPosts(){
+  return (Array.isArray(INSTAGRAM.posts) ? INSTAGRAM.posts : [])
+    .filter(p => p && typeof p.url === 'string' && IG_URL_RE.test(p.url.trim()))
+    .slice(0, 6)
+    .map(p => { const url = p.url.trim().split('?')[0].replace(/\/?$/, '/'); return {url, img: IG_IMG_RE.test(p.img || '') ? p.img : '', title: String(p.title || '').slice(0, 90), reel: /\/(reel|reels|tv)\//.test(url)}; });
+}
+function igTile(p){
+  const label = (p.reel ? 'Ver el Reel' : 'Ver la publicación') + (p.title ? ': ' + p.title : '') + ' en Instagram';
+  return `<a class="igp ${p.reel ? 'reel' : 'post'} ${p.img ? '' : 'noimg'}" href="${esc(p.url)}" target="_blank" rel="noopener" aria-label="${esc(label)}">
+    ${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy" decoding="async">` : `<span class="igp-brand">${igIcon}</span>`}
+    <span class="igp-type">${p.reel ? igPlay + 'Reel' : igIcon + 'Publicación'}</span>
+    ${p.title ? `<span class="igp-title">${esc(p.title)}</span>` : ''}
+  </a>`;
+}
+const IG_TOPICS = [
+  ['Preparaciones', 'Cómo se prepara cada mezcla.'],
+  ['Sabores', 'Las líneas y sus sabores.'],
+  ['Lo que puedes crear', 'Ideas para tu punto de venta.'],
+  ['Novedades', 'Promociones y avisos.'],
+];
+function renderInstagram(){
+  const posts = igPosts(), full = $('#igGallery'), mini = $('#igMini');
+  const prof = esc(INSTAGRAM.url), user = esc(INSTAGRAM.user);
+  if(full){
+    full.classList.toggle('topics', !posts.length);
+    full.style.setProperty('--n', posts.length === 4 ? 4 : Math.min(3, Math.max(1, posts.length)));
+    full.innerHTML = posts.length ? posts.map(igTile).join('')
+      : IG_TOPICS.map(([t, d]) => `<a class="igt" href="${prof}" target="_blank" rel="noopener"><span class="igt-ic">${igIcon}</span><b>${esc(t)}</b><span>${esc(d)}</span><small>Ver en Instagram ${arrowSm}</small></a>`).join('');
+  }
+  if(mini){
+    const few = posts.slice(0, 3);
+    mini.classList.toggle('has', few.length > 0);
+    mini.innerHTML = `<div class="igm-head"><span class="igm-ic">${igIcon}</span><div><b>Mira Gelato Mix en acción</b><span>Preparaciones y sabores en <a href="${prof}" target="_blank" rel="noopener">@${user}</a></span></div><a class="igm-go" href="${prof}" target="_blank" rel="noopener">Seguir en Instagram ${arrowSm}</a></div>`
+      + (few.length ? `<div class="igm-row">${few.map(igTile).join('')}</div>` : '');
+  }
+}
+
 /* Insumos de limpieza: tarjetas y kit con los precios normales de cada producto */
 const INS_USE = [
   [/jabón/i, 'Para lavar las piezas de la máquina, utensilios y superficies.'],
@@ -4181,6 +4297,7 @@ $$('[data-feature="machines"]').forEach(el => el.hidden = !SHOW_MACHINES);
 renderCats();
 renderBest();
 renderInsumos();
+renderInstagram();
 renderCompare();
 initBuilder();
 renderCart();

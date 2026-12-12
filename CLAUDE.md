@@ -67,6 +67,7 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 - Un llamado a la acción principal por sección; WhatsApp siempre accesible.
 - Las máquinas 3D muestran el funcionamiento real: **2 sabores y la boquilla central combinada**.
 - Orden de la página: barra 20 + 1, menú (Inicio, Mezclas, Sabores, Promoción 20 + 1, Calculadora, Kits, Aprende, Contacto), héroe, categorías y más pedidos (`#mezclas`), promoción (`#promo`), diferencias Tradicional/Premium, catálogo, Arma tu caja (`#kits`), insumos de limpieza (`#insumos`, con kit básico a precio normal), calculadora, academia, preparación, preguntas, Instagram (`#instagram`), contacto.
+- **Instagram**: los Reels y publicaciones se administran a mano en la constante `INSTAGRAM.posts` (de 3 a 6, con `url`, `img` opcional en `media/ig/` y `title`). Solo se aceptan enlaces `instagram.com/reel|p|tv/...`. No hay API ni tokens: no inventes publicaciones ni seguidores, y no uses imágenes genéricas como portadas. Sin enlaces, la galería muestra temas que abren el perfil. Hay una galería pequeña al final del catálogo (`#igMini`) y la sección completa antes del contacto (`#instagram`); el pie mantiene el enlace.
 - La preparación de Tradicional y Yogurt es con **leche líquida entera** (no "leche fría").
 - **Promoción 20 + 1** (configurable en `PROMO`): por cada 20 bolsas de Tradicional o Premium (cualquier sabor) va 1 bolsa adicional sin costo (`Math.floor(n/20)`). Limpieza, Yogurt, Sin Azúcar y Vending no cuentan. Internamente el regalo es Tradicional, pero al cliente solo se le dice "bolsa adicional"; el regalo nunca cuenta para más regalos.
 - No hay testimonios porque no hay reseñas reales; no los inventes.
@@ -95,7 +96,7 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 ## 8. Pruebas
 
 ```bash
-python3 tests/smoke_test.py            # 18 verificaciones: secciones y menú, insumos, Instagram, conteos, buscador, promoción 20 + 1 (19, 20, 21, 39, 40, 41 y 60 bolsas), Arma tu caja, carrito, WhatsApp, calculadora, 390 px, errores JS
+python3 tests/smoke_test.py            # 19 verificaciones: secciones y menú, insumos, Instagram, conteos, buscador, promoción 20 + 1 (19, 20, 21, 39, 40, 41 y 60 bolsas), Arma tu caja, carrito, WhatsApp, calculadora, 390 px, errores JS
 python3 tests/smoke_test.py --shots    # además guarda capturas en tests/screenshots/ (ignoradas por git)
 ```
 
