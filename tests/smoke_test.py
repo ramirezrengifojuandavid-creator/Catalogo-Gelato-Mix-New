@@ -23,9 +23,11 @@ CHROME = '/opt/pw-browsers/chromium'  # navegador del entorno en la nube
 
 # Valores esperados: actualízalos si cambian los productos a propósito.
 TOTAL_PRODUCTS = 58
-LINE_COUNTS = {'Tradicionales': 13, 'Sin Azúcar': 13}
-SECTIONS = ['#catalogo', '#kits', '#rentabilidad', '#preparacion', '#maquinas',
-            '#ruta', '#academia', '#preguntas']
+LINE_COUNTS = {'Tradicionales': 13, 'Premium': 13, 'Sin Azúcar': 13, 'Limpieza': 4}
+SECTIONS = ['#inicio', '#mezclas', '#promo', '#diferencias', '#catalogo', '#kits', '#rentabilidad',
+            '#academia', '#preparacion', '#preguntas', '#contacto']
+NAV = ['Inicio', 'Mezclas', 'Sabores', 'Promoción 20 + 1', 'Calculadora', 'Kits', 'Aprende', 'Contacto']
+PROMO_CASES = {0: 0, 5: 0, 15: 0, 19: 0, 20: 1, 21: 1, 39: 1, 40: 2, 41: 2, 60: 3}
 WA = 'https://wa.me/573017615114'
 
 results = []
@@ -36,16 +38,15 @@ def check(name, ok, detail=''):
     print(('  OK   ' if ok else '  FALLA') + f' {name}' + (f' — {detail}' if detail and not ok else ''))
 
 
-def serve():
-    handler = functools.partial(QuietHandler, directory=ROOT)
-    httpd = socketserver.TCPServer(('127.0.0.1', 0), handler)
-    threading.Thread(target=httpd.serve_forever, daemon=True).start()
-    return httpd
-
-
 class QuietHandler(http.server.SimpleHTTPRequestHandler):
     def log_message(self, *a):
         pass
+
+
+def serve():
+    httpd = socketserver.TCPServer(('127.0.0.1', 0), functools.partial(QuietHandler, directory=ROOT))
+    threading.Thread(target=httpd.serve_forever, daemon=True).start()
+    return httpd
 
 
 def launch(p):
@@ -58,6 +59,10 @@ def launch(p):
 
 # Reemplaza window.open para leer la URL de WhatsApp sin abrirla.
 SPY = "window.__opened = []; window.open = (u) => { window.__opened.push(u); return {}; };"
+
+# Pone n bolsas de una línea en el carrito (repartidas entre sabores) usando las funciones del sitio.
+FILL = """([cat, n]) => { const ids = PRODUCTS.map((p, i) => i).filter(i => PRODUCTS[i].cat === cat);
+  for(let k = 0; k < n; k++) addToCart(ids[k % ids.length]); }"""
 
 
 def main():
@@ -81,49 +86,138 @@ def main():
 
         check('1. Carga sin errores de JavaScript', not errors, '; '.join(errors[:3]))
 
-        missing = [s for s in SECTIONS if not page.query_selector(s)]
-        check('2. Secciones clave presentes', not missing, 'faltan ' + ', '.join(missing))
+        order = page.evaluate(f"{SECTIONS}.map(s => document.querySelector(s)).map(el => el ? el.getBoundingClientRect().top + scrollY : -1)")
+        ok = all(v >= 0 for v in order) and order == sorted(order)
+        check('2. Secciones en el orden pedido', ok, f'posiciones={order}')
+
+        nav = page.eval_on_selector_all('#navLinks a:not([hidden])', 'els => els.map(e => e.textContent.trim())')
+        maq = page.evaluate("[document.getElementById('maquinas').hidden, getComputedStyle(document.getElementById('maquinas')).display]")
+        check('3. Menú nuevo y máquinas ocultas (sin borrar)', nav == NAV and maq[0] and maq[1] == 'none', f'menú={nav}, máquinas={maq}')
 
         n = page.evaluate('PRODUCTS.length')
         counts = page.evaluate('PRODUCTS.reduce((o,p)=>(o[p.cat]=(o[p.cat]||0)+1,o),{})')
         bad = {k: counts.get(k) for k, v in LINE_COUNTS.items() if counts.get(k) != v}
-        check(f'3. {TOTAL_PRODUCTS} productos y conteo por línea', n == TOTAL_PRODUCTS and not bad,
-              f'productos={n}, diferencias={bad}')
+        check(f'4. {TOTAL_PRODUCTS} productos y conteo por línea', n == TOTAL_PRODUCTS and not bad, f'productos={n}, diferencias={bad}')
 
         page.fill('#searchInput', 'sin azucar fresa')
-        page.wait_for_timeout(500)
+        page.wait_for_timeout(400)
         names = page.eval_on_selector_all('#productGrid .card h3', 'els => els.map(e => e.textContent.trim())')
-        check('4. Buscador por palabras', 'Fresa Sin Azúcar' in names, f'resultados={names[:5]}')
         page.evaluate('clearFilters()')
+        page.click('#catGrid .cat[data-cat="Premium"]')
+        page.wait_for_timeout(500)
+        prem = page.eval_on_selector_all('#productGrid .card', 'els => els.length')
+        page.evaluate("setCategory('Todos')")
+        check('5. Buscador y filtro por línea', 'Fresa Sin Azúcar' in names and prem == 13, f'búsqueda={names[:3]}, premium={prem}')
 
         page.evaluate('localStorage.clear(); cart = {}; renderCart();')
         page.click('#fabWa')
         opened = page.evaluate('window.__opened')
-        check('5. WhatsApp flotante con carrito vacío', opened and opened[-1] == WA, f'abrió {opened}')
+        check('6. WhatsApp flotante con carrito vacío', opened and opened[-1] == WA, f'abrió {opened}')
 
+        # ---------- Promoción 20 + 1 ----------
+        got = page.evaluate(f"{list(PROMO_CASES)}.map(n => promoGifts(n))")
+        exp = list(PROMO_CASES.values())
+        miss = page.evaluate('[promoState(5).missing, promoState(15).missing, promoState(20).missing]')
+        check('7. Matemática 20 + 1 (0,5,15,19,20,21,39,40,41,60)', got == exp and miss == [15, 5, 20], f'obtenido={got}, faltan={miss}')
+
+        res = {}
+        for label, plan in {
+            '19 Trad': [('Tradicionales', 19)],
+            '19 Trad + limpieza, yogurt, vending': [('Tradicionales', 19), ('Limpieza', 3), ('Yogurt', 2), ('Vending', 2), ('Sin Azúcar', 2)],
+            '19 Trad + 1 Premium': [('Tradicionales', 19), ('Premium', 1)],
+            '39 mixtas': [('Tradicionales', 20), ('Premium', 19)],
+            '40 mixtas': [('Tradicionales', 20), ('Premium', 20)],
+            '41 mixtas': [('Tradicionales', 21), ('Premium', 20)],
+        }.items():
+            page.evaluate('cart = {}; renderCart();')
+            for cat, k in plan:
+                page.evaluate(FILL, [cat, k])
+            res[label] = page.evaluate('cartTotals().promo.gifts')
+        exp = {'19 Trad': 0, '19 Trad + limpieza, yogurt, vending': 0, '19 Trad + 1 Premium': 1, '39 mixtas': 1, '40 mixtas': 2, '41 mixtas': 2}
+        check('8. Solo cuentan Tradicional y Premium (no limpieza ni otras)', res == exp, f'{res}')
+
+        # Las bolsas de regalo no se cobran ni cuentan para más regalos
+        page.evaluate('cart = {}; renderCart();')
+        page.evaluate(FILL, ['Tradicionales', 20])
+        t = page.evaluate('[cartTotals().total, cartTotals().qty, cartTotals().promo.eligible]')
+        exp_total = page.evaluate("PRODUCTS.filter(p=>p.cat==='Tradicionales').reduce((s,p,k,a)=>s,0)")
+        manual = page.evaluate("""() => { const ids = PRODUCTS.map((p,i)=>i).filter(i=>PRODUCTS[i].cat==='Tradicionales'); let s=0; for(let k=0;k<20;k++) s+=PRODUCTS[ids[k%ids.length]].price; return s; }""")
+        check('9. El regalo no se cobra ni genera más regalos', t == [manual, 20, 20], f'total/unidades/elegibles={t}, esperado total={manual}')
+
+        # ---------- Arma tu caja ----------
+        page.evaluate("cart = {}; renderCart(); box = {}; saveBox(); renderBoxGrid(); renderBoxSummary();")
+        page.click('[data-start="personal"]')
+        page.wait_for_timeout(300)
         page.evaluate("""() => {
-            const i = PRODUCTS.findIndex(p => p.name === 'Vainilla' && p.cat === 'Tradicionales');
-            const j = PRODUCTS.findIndex(p => p.cat === 'Sin Azúcar');
-            addToCart(i); addToCart(i); addToCart(j);
+          const T = n => PRODUCTS.findIndex(p => p.cat === 'Tradicionales' && p.name === n);
+          const P = n => PRODUCTS.findIndex(p => p.cat === 'Premium' && p.name === n);
+          boxStep(T('Vainilla'), 1); boxStep(T('Vainilla'), 1); boxStep(T('Chocolate'), 1); boxStep(T('Limón'), 1);
+          document.querySelector('#bTabs [data-tab=Premium]').click();
+          boxStep(P('Chocolate Premium'), 1); boxStep(P('Fresa Premium'), 1); boxStep(P('Fresa Premium'), 1); boxStep(P('Fresa Premium'), -1);
+          document.querySelector('#bTabs [data-tab=Tradicionales]').click();
+          boxStep(T('Limón'), 1); boxRemove(T('Limón'));
         }""")
-        badge = page.text_content('#cartCount').strip()
-        check('6. Contador del carrito', badge == '3', f'contador={badge}')
+        bt = page.evaluate('[boxTotals().bags, boxTotals().sub, document.querySelectorAll("#bSum .bs-row").length]')
+        exp_sub = 2 * 21000 + 30000 + 38000 + 29000
+        check('10. Caja: sabores de ambas líneas, precios por sabor, quitar y subtotal', bt == [5, exp_sub, 4], f'bolsas/subtotal/filas={bt}, esperado subtotal={exp_sub}')
 
-        page.evaluate("toggleCart(true)")
+        page.click('#boxAdd')
         page.wait_for_timeout(400)
+        lines = page.evaluate("Object.values(cart).map(x => x.name + '×' + x.qty).sort()")
+        empty_box = page.evaluate('boxTotals().bags')
+        check('11. La caja pasa al carrito con cada referencia', lines == sorted(['Vainilla×2', 'Chocolate×1', 'Chocolate Premium×1', 'Fresa Premium×1']) and empty_box == 0, f'{lines}, caja={empty_box}')
+        page.evaluate('toggleCart(false)')
+
+        # ---------- Persistencia y protección del carrito ----------
+        page.evaluate("""() => { const c = JSON.parse(localStorage.getItem('gm_cart'));
+          const k = Object.keys(c), v = k.find(x => x.startsWith('Vainilla|')), ch = k.find(x => x.startsWith('Chocolate|'));
+          c[v].price = 1; c[v].qty = 2.7; c[ch].qty = -4; c['Falso|1 kg'] = {name:'Falso', price:1, qty:50};
+          localStorage.setItem('gm_cart', JSON.stringify(c)); }""")
+        page.reload(wait_until='load')
+        page.wait_for_timeout(1500)
+        kept = page.evaluate("(() => { const v = Object.values(cart).find(x => x.name === 'Vainilla'); return [Object.values(cart).map(x => x.name).sort(), v && v.price, v && v.qty]; })()")
+        check('12. El carrito se conserva y se valida al recargar', kept[0] == sorted(['Vainilla', 'Chocolate Premium', 'Fresa Premium']) and kept[1] == 21000 and kept[2] == 2, f'{kept}')
+
+        # ---------- Mensaje de WhatsApp ----------
+        page.evaluate('cart = {}; renderCart();')
+        page.evaluate(FILL, ['Tradicionales', 15])
+        page.evaluate(FILL, ['Premium', 6])
+        page.evaluate("addToCart(PRODUCTS.findIndex(p => p.name === 'Sanitizante')); addToCart(PRODUCTS.findIndex(p => p.cat === 'Sin Azúcar'));")
+        page.evaluate('toggleCart(true)')
+        page.wait_for_timeout(400)
+        page.fill('#cName', 'Cliente de prueba')
         page.fill('#cCity', 'Cali')
+        page.fill('#cObs', 'Entregar en la mañana')
         page.evaluate('sendToWhatsApp()')
         opened = page.evaluate('window.__opened')
         msg = unquote(opened[-1]) if opened else ''
-        need = ['equipo de Gelato Mix', 'Vainilla', 'Total estimado', 'por cotizar', 'Cali']
+        need = ['equipo de Gelato Mix', '*Cliente*', 'Nombre: Cliente de prueba', 'Ciudad de entrega: Cali', 'Vainilla* · Tradicional · 1000\u00a0g',
+                '· Premium · 1000\u00a0g', '2 × $21.000 = $42.000', 'Bolsas que cuentan: 21', 'Bolsas adicionales de regalo: 1 (sin costo)',
+                'Total estimado', 'Sin Azúcar por cotizar', 'Envío: por cotizar a Cali', 'Entregar en la mañana']
         miss = [w for w in need if w not in msg]
-        check('7. Mensaje de pedido por WhatsApp', msg.startswith(WA) and not miss, f'falta {miss}')
+        gift_line = next((l for l in msg.split('\n') if 'regalo' in l), '')
+        check('13. Mensaje de WhatsApp completo', msg.startswith(WA) and not miss, f'falta {miss}')
+        check('14. El regalo no revela su referencia interna', gift_line and 'Tradicional' not in gift_line, gift_line)
         if shots:
             page.screenshot(path=os.path.join(SHOTS, 'carrito-1440.png'))
-        page.evaluate('toggleCart(false); clearCart();')
+        page.evaluate('toggleCart(false)')
 
-        txt = page.text_content('#maquinas') or ''
-        check('8. Máquinas: llegada en enero', 'enero' in txt.lower(), 'no menciona enero')
+        # ---------- Ficha y calculadora ----------
+        page.evaluate("openQuick(PRODUCTS.findIndex(p => p.name === 'Vainilla Premium'))")
+        page.wait_for_timeout(400)
+        qv = page.evaluate("[!!document.querySelector('#qvInfo .qv-promo'), document.querySelectorAll('#qvInfo .qv-rel button').length, !!document.querySelector('#qvInfo .qv-desc')]")
+        page.evaluate('closeQuick()')
+        check('15. Ficha con descripción, promoción y relacionadas', qv[0] and qv[1] > 0 and qv[2], f'{qv}')
+
+        page.select_option('#calcProd', str(page.evaluate("PRODUCTS.findIndex(p => p.name === 'Chocolate Premium')")))
+        page.wait_for_timeout(200)
+        c1 = page.evaluate("[calc.rinde, document.getElementById('tileMezcla').textContent, document.querySelector('#calcHero .val').textContent]")
+        page.fill('#calcFijos', '1000000')
+        page.wait_for_timeout(200)
+        neta2 = page.evaluate('calcMath().neta')
+        neta1 = page.evaluate('calc.fijos = 0; calcMath().neta')
+        check('16. Calculadora: rendimiento, mezcla por cono y gastos fijos', c1[0] == 50 and c1[1] == '$760' and neta1 - neta2 == 1000000 and 'NaN' not in c1[2], f'{c1}, diferencia={neta1 - neta2}')
+        page.evaluate('cart = {}; renderCart();')
 
         if shots:
             page.evaluate('window.scrollTo(0,0)')
@@ -133,23 +227,30 @@ def main():
         ctx.close()
 
         # ---------- Celular ----------
-        ctx = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=True, has_touch=True)
-        page = ctx.new_page()
-        merr = []
-        page.on('pageerror', lambda e: merr.append(str(e)))
-        page.goto(url, wait_until='load')
-        page.wait_for_timeout(2000)
-        page.evaluate("""async () => { for(let y=0; y<document.body.scrollHeight; y+=700){ scrollTo(0,y); await new Promise(r=>setTimeout(r,60)); } }""")
-        page.wait_for_timeout(500)
-        sw = page.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
-        check('9. Sin scroll horizontal en 390 px (y sin errores)', sw[0] <= sw[1] and not merr,
-              f'ancho={sw}, errores={merr[:2]}')
+        def phone(mobile):
+            c = browser.new_context(viewport={'width': 390, 'height': 844}, is_mobile=mobile, has_touch=True)
+            c.add_init_script(SPY)
+            pg = c.new_page()
+            err = []
+            pg.on('pageerror', lambda e: err.append(str(e)))
+            pg.goto(url, wait_until='load')
+            pg.wait_for_timeout(2000)
+            pg.evaluate(FILL, ['Tradicionales', 21])
+            pg.evaluate("""async () => { for(let y = 0; y < document.body.scrollHeight; y += 700){ scrollTo(0, y); await new Promise(r => setTimeout(r, 40)); } }""")
+            pg.wait_for_timeout(400)
+            return c, pg, err, pg.evaluate('[document.documentElement.scrollWidth, window.innerWidth]')
+
+        c, pg, merr, sw = phone(False)
+        c2, pg2, merr2, sw2 = phone(True)
+        ok = sw == [390, 390] and sw2[1] == 390 and not merr and not merr2
+        check('17. Sin scroll horizontal en 390 px (y sin errores)', ok, f'ancho={sw} / modo celular={sw2}, errores={(merr + merr2)[:2]}')
         if shots:
-            page.evaluate('window.scrollTo(0,0)')
-            page.wait_for_timeout(600)
-            page.screenshot(path=os.path.join(SHOTS, 'inicio-390.png'))
-            page.screenshot(path=os.path.join(SHOTS, 'completo-390.png'), full_page=True)
-        ctx.close()
+            pg2.evaluate('window.scrollTo(0,0)')
+            pg2.wait_for_timeout(600)
+            pg2.screenshot(path=os.path.join(SHOTS, 'inicio-390.png'))
+            pg2.screenshot(path=os.path.join(SHOTS, 'completo-390.png'), full_page=True)
+        c.close()
+        c2.close()
         browser.close()
 
     httpd.shutdown()

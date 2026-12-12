@@ -12,7 +12,7 @@ Lee primero `CLAUDE.md` en la raíz: tiene la arquitectura actual, las reglas de
 - **Sitio estático de un solo archivo**: `index.html` contiene HTML, CSS y JavaScript. No hay paso de compilación ni `package.json`.
 - **Recursos**: `media/` (video e imagen de preparación) y `vendor/` (three.js r160, addons y la fuente Lilita One). Se cargan con rutas relativas `./vendor/...`.
 - **Tres bloques de script** dentro de `index.html`:
-  1. Script clásico: datos (`PRODUCTS`, `LINES`, `KITS`, `FAQS`, `ACADEMIA`), catálogo, carrito, WhatsApp, calculadora y etiquetas de las bolsas (`paintFront`, `paintBack`).
+  1. Script clásico: datos (`PRODUCTS`, `LINES`, `PROMO`, `FAQS`, `ACADEMIA`), catálogo, carrito, promoción 20 + 1, Arma tu caja, WhatsApp, calculadora y etiquetas de las bolsas (`paintFront`, `paintBack`).
   2. Módulo three.js de las máquinas (sección `#maquinas`) y de las bolsas 3D (`initPouches`).
   3. Módulo three.js del hero (`#heroStage`, animación con dos sabores y la boquilla central combinada).
 - **Despliegue**: GitHub (`Catalogo-Gelato-Mix-New`, rama `main`) → Vercel, que publica solo en cada commit.

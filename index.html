@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Gelato Mix Distribuidora | Mezclas para helado suave</title>
-<meta name="description" content="Distribuidora de mezclas para helado suave, yogurt y vending en Medellín, Colombia. Arma tu pedido y confírmalo por WhatsApp.">
+<title>Mezclas para helado suave en Colombia | Gelato Mix Distribuidora</title>
+<meta name="description" content="Distribuidor de mezclas para helado suave en Colombia: Tradicional, Premium para heladería, yogurt helado, sin azúcar y vending, más insumos para heladerías. Promoción 20 + 1 y envíos desde Medellín a todo el país.">
 <meta name="theme-color" content="#f3f8fb">
 <link rel="canonical" href="https://gelatomixprojectnew.vercel.app/">
 <link rel="icon" type="image/png" sizes="192x192" href="media/icon-192.png">
@@ -13,8 +13,8 @@
 <meta property="og:locale" content="es_CO">
 <meta property="og:site_name" content="Gelato Mix Distribuidora">
 <meta property="og:url" content="https://gelatomixprojectnew.vercel.app/">
-<meta property="og:title" content="Gelato Mix Distribuidora | Mezclas para helado suave">
-<meta property="og:description" content="58 referencias de mezclas para helado suave, yogurt, sin azúcar y vending. Cada cono te cuesta $600 a $700. Envíos a toda Colombia, pedido por WhatsApp.">
+<meta property="og:title" content="Mezclas para helado suave en Colombia | Gelato Mix">
+<meta property="og:description" content="58 referencias de mezclas para helado suave, yogurt, sin azúcar y vending. Por cada 20 bolsas recibes 1 adicional. Envíos a toda Colombia, pedido por WhatsApp.">
 <meta property="og:image" content="https://gelatomixprojectnew.vercel.app/media/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -215,6 +215,7 @@ input{font:inherit;color:inherit}
 .hero3d canvas.h3d{position:absolute;inset:0;width:100%;height:100%;display:block}
 .h3d-ui{position:absolute;inset:0;pointer-events:none;z-index:3}
 .h3d-tag{position:absolute;transform:translate(-50%,-100%);display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:999px;background:rgba(255,255,255,.92);border:1px solid var(--line-2);font-size:12.5px;font-weight:800;color:var(--text);box-shadow:0 8px 20px -10px rgba(12,52,82,.35);white-space:nowrap}
+.h3d-tag.on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,146,206,.15)}
 .h3d-tag i,.h3d-spouts i{width:11px;height:11px;border-radius:50%;flex-shrink:0;box-shadow:inset 0 0 0 1px rgba(12,52,82,.18)}
 .h3d-spouts{position:absolute;left:12px;right:12px;bottom:44px;display:flex;justify-content:center;gap:6px}
 .h3d-spouts span{display:inline-flex;align-items:center;gap:6px;padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.75);border:1px solid var(--line);font-size:12px;font-weight:800;color:var(--muted);transition:.35s var(--ease)}
@@ -917,6 +918,8 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
 /* ---------- Campos ---------- */
 .field{display:block;margin-bottom:12px}
 .field span{display:block;font-size:12px;font-weight:700;color:var(--soft);margin:0 0 6px 4px}
+.field textarea{width:100%;border-radius:14px;padding:12px 16px;background:rgba(12,52,82,.05);border:1px solid var(--line-2);resize:vertical;font:inherit;color:inherit}
+.field textarea:focus{outline:none;border-color:rgba(99,194,237,.7)}
 .field input{width:100%;height:50px;border-radius:14px;padding:0 16px;background:rgba(12,52,82,.05);border:1px solid var(--line-2);transition:border-color .25s}
 .field input:focus{outline:none;border-color:rgba(99,194,237,.7)}
 
@@ -1026,6 +1029,256 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   .final{padding:64px 22px}
   .fab{width:52px;height:52px;right:16px;bottom:16px}
 }
+
+/* =====================================================
+   TIENDA DE MEZCLAS — barra 20 + 1, líneas, promoción, comparación,
+   constructor de cajas, contacto
+   ===================================================== */
+.promo-bar{position:fixed;top:0;left:0;right:0;z-index:51;height:36px;display:flex;align-items:center;justify-content:center;gap:10px;padding:0 14px;
+  background:linear-gradient(90deg,#0077ab,#0092ce 55%,#22a9dd);color:#fff;font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden}
+.promo-bar b{padding:3px 9px;border-radius:999px;background:#fff;color:var(--brand-ink);font-size:12px;font-weight:800;letter-spacing:.02em}
+.promo-bar .pb-s{display:none}
+.promo-bar .pb-st{padding-left:10px;border-left:1px solid rgba(255,255,255,.4);font-weight:800}
+.promo-bar .pb-st:empty{display:none}
+.promo-bar:hover{background:linear-gradient(90deg,#006a99,#0089c2 55%,#1d9fd1)}
+.nav{top:36px}
+html{scroll-padding-top:122px}
+.hero{padding-top:150px}
+.mobile-menu{inset:110px 0 auto 0}
+.nav-links a{padding:8px 11px;font-size:13.5px}
+@media (max-width:1240px){.nav-links{display:none}.burger{display:grid}}
+
+.tag20{display:inline-flex;align-items:center;align-self:flex-start;gap:5px;padding:4px 9px;border-radius:999px;font-size:11px;font-weight:800;letter-spacing:.04em;
+  color:var(--brand-ink);background:rgba(0,146,206,.1);border:1px solid rgba(0,146,206,.28);white-space:nowrap}
+.card .card20{margin:-6px 0 12px}
+
+/* medidor de la promoción */
+.pmeter{padding:14px 16px;border-radius:16px;background:linear-gradient(135deg,rgba(0,146,206,.08),rgba(99,194,237,.12));border:1px solid rgba(0,146,206,.22)}
+.pm-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pm-top > b{font-size:14px;font-weight:800}
+.pm-badge{padding:3px 9px;border-radius:999px;background:var(--brand-ink);color:#fff;font-size:11.5px;font-weight:800}
+.pm-gift{display:inline-flex;align-items:center;gap:5px;margin-left:auto;padding:4px 10px;border-radius:999px;background:#168a5e;color:#fff;font-size:12px;font-weight:800}
+.pm-gift svg{width:14px;height:14px}
+.pm-bar{height:10px;border-radius:99px;background:rgba(12,52,82,.1);overflow:hidden;margin:10px 0 8px}
+.pm-bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,#63c2ed,#0092ce);transition:width .5s var(--ease)}
+.pm-txt{font-size:13px;color:var(--muted);font-weight:600}
+.pmeter.sm{padding:12px 14px}
+.pmeter.sm .pm-top > b{font-size:13px}
+
+/* líneas de mezcla */
+.cats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
+.cat{display:flex;gap:16px;align-items:stretch;text-align:left;padding:16px;border-radius:var(--radius);background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);
+  transition:transform .3s var(--ease),border-color .3s}
+.cat:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 45%,transparent)}
+.cat-img{flex:0 0 92px;border-radius:16px;display:grid;place-items:center;overflow:hidden;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 14%,#fff),#fff)}
+.cat-img img{width:100%;height:auto;display:block}
+.cat-img svg{width:44px;height:44px;color:var(--c)}
+.cat-body{display:flex;flex-direction:column;gap:6px;min-width:0}
+.cat-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cat-top b{font-family:var(--serif);font-size:22px;font-weight:600;color:var(--c)}
+.cat-intro{font-size:13px;color:var(--muted);line-height:1.45}
+.cat-meta{font-size:12.5px;font-weight:800;color:var(--text)}
+.cat-go{display:inline-flex;align-items:center;gap:5px;margin-top:auto;font-size:13px;font-weight:800;color:var(--brand-ink)}
+.cat-go svg{width:14px;height:14px}
+
+/* más pedidos */
+.best{margin-top:44px;padding:26px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.best-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.best-head h3{font-family:var(--serif);font-size:26px;font-weight:600}
+.best-head p{font-size:13.5px;color:var(--soft)}
+.best-row{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.bcard{display:flex;flex-direction:column;border-radius:20px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 22%,#fff),#fff 55%);overflow:hidden}
+.bc-img{display:block;padding:10px 18px 0}
+.bc-img img{width:100%;max-width:160px;margin:0 auto;display:block;transition:transform .4s var(--ease)}
+.bc-img:hover img{transform:translateY(-4px) rotate(-2deg)}
+.bc-body{display:flex;flex-direction:column;gap:4px;padding:12px 16px 16px}
+.bc-body > small{font-size:11px;font-weight:800;letter-spacing:.1em;text-transform:uppercase}
+.bc-body > b{font-size:16px;font-weight:800}
+.bc-price{font-family:var(--serif);font-size:22px;font-weight:600}
+.bc-price small{font-family:var(--sans);font-size:11px;color:var(--soft);font-weight:700}
+.bc-body .card-cta{margin-top:10px}
+
+/* promoción */
+.promo-card{display:grid;grid-template-columns:1.25fr 1fr;gap:36px;padding:44px;border-radius:32px;color:var(--text);
+  background:radial-gradient(120% 120% at 100% 0%,rgba(99,194,237,.35),transparent 55%),linear-gradient(160deg,#ffffff,#e6f4fb);border:1px solid rgba(0,146,206,.25);box-shadow:0 40px 80px -50px rgba(0,119,171,.6)}
+.pc-big{display:block;font-family:var(--sans);font-weight:800;font-size:clamp(56px,8vw,96px);line-height:.95;letter-spacing:-.04em;color:var(--brand-ink);margin-bottom:8px}
+.pc-steps{list-style:none;counter-reset:st;display:grid;gap:12px;margin:24px 0}
+.pc-steps li{counter-increment:st;display:grid;grid-template-columns:34px 1fr;column-gap:12px;align-items:center}
+.pc-steps li::before{content:counter(st);grid-row:span 2;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--brand-ink);color:#fff;font-weight:800}
+.pc-steps b{font-size:15px}
+.pc-steps span{font-size:13.5px;color:var(--muted)}
+.pc-ctas{display:flex;flex-wrap:wrap;gap:10px}
+.pc-side{display:flex;flex-direction:column;gap:16px;justify-content:center}
+.pc-table{border-radius:20px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.pc-table > div{display:grid;grid-template-columns:1fr 1fr;padding:14px 18px;border-top:1px solid var(--line);font-size:16px}
+.pc-table > div:first-child{border-top:0}
+.pc-table .th{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);background:var(--panel-2)}
+.pc-table > div b:last-child{color:#168a5e}
+.pc-live{padding:16px;border-radius:20px;background:#fff;border:1px solid var(--line)}
+.pc-live > small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--soft);margin-bottom:10px}
+
+/* Tradicional o Premium */
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.cmp-card{display:flex;flex-direction:column;gap:18px;padding:26px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);border-top:4px solid var(--c)}
+.cmp-card.prem{background:linear-gradient(180deg,#fffaf0,#fff 40%)}
+.cmp-head{display:flex;gap:18px;align-items:center}
+.cmp-head img{width:96px;flex-shrink:0}
+.cmp-head h3{font-family:var(--serif);font-size:30px;font-weight:600;color:var(--c);margin:6px 0 4px}
+.cmp-head p{font-size:13.5px;color:var(--muted)}
+.cmp-card dl{display:grid;border-radius:16px;border:1px solid var(--line);overflow:hidden}
+.cmp-card dl div{display:flex;justify-content:space-between;gap:14px;padding:12px 16px;border-top:1px solid var(--line);font-size:14px}
+.cmp-card dl div:first-child{border-top:0}
+.cmp-card dt{color:var(--soft);font-weight:700}
+.cmp-card dd{font-weight:800;text-align:right}
+.cmp-card .btn{margin-top:auto;align-self:flex-start}
+
+/* arma tu caja */
+.starts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:40px}
+.start{display:flex;flex-direction:column;gap:6px;text-align:left;padding:18px 20px;border-radius:20px;background:#fff;border:1px solid var(--line);transition:border-color .25s,box-shadow .25s,transform .25s}
+.start b{font-size:16px}
+.start span{font-size:13px;color:var(--muted)}
+.start:hover{transform:translateY(-2px);border-color:rgba(0,146,206,.4)}
+.start.on{border-color:var(--brand);box-shadow:0 0 0 3px rgba(0,146,206,.15)}
+.builder{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:22px;margin-top:22px;align-items:start;scroll-margin-top:130px}
+.b-main{min-width:0;padding:20px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow)}
+.b-tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:6px;border-radius:20px;background:var(--panel-2)}
+.b-tabs button{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-radius:15px;text-align:left;color:var(--muted);transition:background .25s,color .25s,box-shadow .25s}
+.b-tabs button b{display:block;font-size:16px;font-weight:800}
+.b-tabs button small{font-size:12px;font-weight:600}
+.b-tabs button.on{background:#fff;color:var(--text);box-shadow:0 8px 20px -12px rgba(12,52,82,.35)}
+.b-tabs button[data-tab="Premium"].on b{color:#8a5f0a}
+.b-tabs button[data-tab="Tradicionales"].on b{color:var(--brand-ink)}
+.bt-n{min-width:26px;height:26px;padding:0 8px;border-radius:999px;display:grid;place-items:center;background:var(--brand-ink);color:#fff;font-style:normal;font-size:12.5px;font-weight:800}
+.bt-n:empty{display:none}
+.b-info{font-size:13.5px;color:var(--muted);margin:14px 4px}
+.b-info b{color:var(--text)}
+.b-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.b-item{position:relative;display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:18px;border:1px solid var(--line);background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 20%,#fff),#fff 60%);transition:border-color .25s,box-shadow .25s}
+.b-item.picked{border-color:color-mix(in srgb,var(--c2) 70%,transparent);box-shadow:0 0 0 2px color-mix(in srgb,var(--c2) 35%,transparent)}
+.b-item.hl{background:linear-gradient(180deg,color-mix(in srgb,var(--c1) 35%,#fff),#fff 60%)}
+.b-item img{width:70%;max-width:120px;margin:4px auto 0;display:block;min-height:60px}
+.b-best{position:absolute;top:10px;left:10px;padding:3px 8px;border-radius:999px;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;background:#ffe3ee;color:#a5285d}
+.b-txt{display:flex;flex-direction:column;gap:1px}
+.b-txt b{font-size:14.5px;font-weight:800}
+.b-txt span{font-family:var(--serif);font-size:19px;font-weight:600}
+.b-txt small{font-size:11.5px;color:var(--mint);font-weight:700}
+.b-step{height:40px}
+.b-step button{width:32px;height:32px}
+.b-step button:disabled{opacity:.3;cursor:default}
+.b-sum{position:sticky;top:126px;display:grid;gap:12px;padding:20px;border-radius:28px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);max-height:calc(100vh - 146px);overflow:auto;outline:none}
+.builder.goal .b-sum .pmeter{box-shadow:0 0 0 3px rgba(0,146,206,.2)}
+.bs-head{display:flex;align-items:baseline;justify-content:space-between}
+.bs-head h3{font-family:var(--serif);font-size:24px;font-weight:600}
+.bs-head span{font-size:13px;font-weight:800;color:var(--soft)}
+.bs-empty{font-size:13.5px;color:var(--muted);padding:14px;border-radius:14px;background:var(--panel-2)}
+.bs-group h4{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.bs-group h4 small{font-weight:600;letter-spacing:0;text-transform:none;color:var(--soft)}
+.bs-row{display:grid;grid-template-columns:1fr auto 28px;gap:8px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.bs-row b{display:block;font-size:13.5px}
+.bs-row small{font-size:12px;color:var(--soft);font-weight:600}
+.bs-row > span{font-size:13.5px;font-weight:800}
+.bs-x{width:28px;height:28px;border-radius:50%;font-size:18px;color:var(--soft)}
+.bs-x:hover{background:var(--panel-2);color:#c7353b}
+.bs-tot{display:flex;justify-content:space-between;align-items:baseline;font-size:14px;font-weight:700;color:var(--muted)}
+.bs-tot b{color:var(--text)}
+.bs-tot.big b{font-family:var(--serif);font-size:26px;font-weight:600}
+.bs-tot.big small{font-family:var(--sans);font-size:11px;color:var(--soft)}
+.bs-note{font-size:12px;color:var(--soft)}
+.b-sum .btn{width:100%}
+.b-sum .btn:disabled{opacity:.45;pointer-events:none}
+.b-sum .link-btn{justify-self:center}
+.b-bar{display:none}
+
+/* carrito */
+.line-item.gift{background:linear-gradient(135deg,rgba(25,158,112,.08),rgba(25,158,112,.02));border-color:rgba(25,158,112,.35)}
+.line-item.gift .sw{display:grid;place-items:center;background:#168a5e;color:#fff}
+.line-item.gift .sw svg{width:22px;height:22px}
+.gift-q{font-weight:800;color:#168a5e;padding-right:6px}
+.suggest{margin-top:6px;padding:14px;border-radius:16px;border:1px dashed var(--line-2)}
+.suggest h4{font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:6px}
+.sg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:6px 0}
+.sg-row b{display:block;font-size:13.5px}
+.sg-row small{font-size:12px;color:var(--soft);font-weight:600}
+.add.sm{width:auto;height:34px;padding:0 12px;font-size:12.5px}
+
+/* ficha de producto */
+.qv-desc{font-size:14px;color:var(--muted);margin:-4px 0 12px}
+.qv-promo{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border-radius:14px;background:rgba(0,146,206,.08);border:1px solid rgba(0,146,206,.25);font-size:13px;color:var(--text);margin-bottom:12px}
+.qv-promo svg{width:20px;height:20px;flex-shrink:0;color:var(--brand-ink)}
+.qv-nopromo{font-size:12.5px;color:var(--soft);margin-bottom:12px}
+.qv-rel{margin-top:16px}
+.qv-rel small{display:block;font-size:11.5px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);margin-bottom:8px}
+.qv-rel div{display:flex;flex-wrap:wrap;gap:6px}
+.qv-rel button{display:inline-flex;flex-direction:column;align-items:flex-start;padding:8px 12px;border-radius:12px;border:1px solid var(--line-2);background:#fff;font-size:13px;font-weight:700;text-align:left}
+.qv-rel button span{font-size:11px;color:var(--soft);font-weight:700}
+.qv-rel button:hover{border-color:var(--brand)}
+
+/* calculadora */
+.field-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+.tile b{overflow-wrap:anywhere}
+@media (max-width:640px){.tiles{grid-template-columns:1fr}}
+
+/* academia */
+.aca-tabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.aca-tabs button{height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line-2);background:#fff;font-size:13px;font-weight:700;color:var(--muted)}
+.aca-tabs button.on{background:var(--text);border-color:var(--text);color:#fff}
+
+/* contacto */
+.contact{display:grid;grid-template-columns:1.1fr 1fr;gap:36px;padding:44px;border-radius:32px;background:#fff;border:1px solid var(--line);box-shadow:var(--shadow);align-items:center}
+.ct-main .lead{margin:6px 0 24px}
+.ct-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.ct{display:flex;flex-direction:column;gap:2px;padding:16px;border-radius:18px;background:var(--panel-2);border:1px solid var(--line)}
+.ct.wide{grid-column:span 2}
+.ct small{font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--brand-ink)}
+.ct a,.ct span{font-size:15px;font-weight:700;color:var(--text)}
+.ct a:hover{color:var(--brand-ink)}
+
+@media (max-width:1100px){
+  .b-grid{grid-template-columns:repeat(3,1fr)}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .best-row{grid-template-columns:repeat(2,1fr)}
+  .promo-card,.contact{grid-template-columns:1fr}
+  .builder{grid-template-columns:1fr}
+  .b-sum{position:static;max-height:none}
+  .b-bar{display:flex;position:sticky;bottom:12px;z-index:5;align-items:center;gap:10px;width:100%;padding:12px 16px;border-radius:18px;
+    background:var(--text);color:#fff;font-size:13.5px;box-shadow:0 18px 40px -16px rgba(11,42,63,.6)}
+  .b-bar[hidden]{display:none}
+  .b-bar .bb-t{flex:1;min-width:0;display:flex;flex-direction:column;text-align:left;line-height:1.3}
+  .b-bar .bb-t small{font-size:12px;font-weight:800;color:#9fdcf7}
+  .b-bar .bb-go{padding:7px 12px;border-radius:999px;background:#fff;color:var(--text);font-weight:800;font-size:12.5px}
+  body.has-cart .b-bar{bottom:84px}
+}
+@media (max-width:700px){
+  .promo-bar .pb-l{display:none}
+  .promo-bar .pb-s{display:inline}
+  .promo-bar{font-size:12.5px;gap:8px}
+  .hero{padding-top:128px}
+  .cats{grid-template-columns:1fr;gap:12px}
+  .cat-img{flex-basis:78px}
+  .best{padding:18px;border-radius:22px}
+  .best-row{gap:10px}
+  .bc-body{padding:10px 12px 12px}
+  .bc-price{font-size:19px}
+  .promo-card,.contact{padding:24px 20px;border-radius:24px}
+  .cmp{grid-template-columns:1fr}
+  .cmp-card{padding:20px}
+  .cmp-head img{width:76px}
+  .starts{grid-template-columns:1fr;gap:10px}
+  .b-main{padding:12px;border-radius:22px}
+  .b-tabs button{padding:10px 12px}
+  .b-tabs button small{display:none}
+  .b-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .ct-grid{grid-template-columns:1fr}
+  .ct.wide{grid-column:auto}
+  .b-bar{width:calc(100% - 64px)}
+  .hero-stats b{font-size:22px}
+  .field-two{gap:10px}
+}
+@media (max-width:420px){
+  .promo-bar .pb-st{display:none}
+}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important;scroll-behavior:auto!important}
   .reveal{opacity:1;transform:none}
@@ -1033,6 +1286,9 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
 </style>
 </head>
 <body>
+
+<!-- ============ BARRA PROMOCIONAL 20 + 1 ============ -->
+<a class="promo-bar" id="promoBar" href="#promo"><b>20 + 1</b><span class="pb-l">Por cada 20 bolsas de mezcla, recibes 1 bolsa adicional</span><span class="pb-s">Por cada 20 bolsas, 1 adicional</span><span class="pb-st" id="pbStatus"></span></a>
 
 <!-- ============ NAVEGACIÓN ============ -->
 <nav class="nav" id="nav">
@@ -1042,12 +1298,15 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       <span><b>Gelato Mix</b><small>DISTRIBUIDORA</small></span>
     </a>
     <div class="nav-links" id="navLinks">
-      <a href="#catalogo">Catálogo</a>
-      <a href="#kits">Kits</a>
+      <a href="#inicio">Inicio</a>
+      <a href="#mezclas">Mezclas</a>
+      <a href="#catalogo">Sabores</a>
+      <a href="#promo">Promoción 20 + 1</a>
       <a href="#rentabilidad">Calculadora</a>
-      <a href="#maquinas">Máquinas</a>
-      <a href="#ruta">Cómo empezar</a>
-      <a href="#academia">Academia</a>
+      <a href="#kits">Kits</a>
+      <a href="#academia">Aprende</a>
+      <a href="#contacto">Contacto</a>
+      <a href="#maquinas" data-feature="machines" hidden>Máquinas</a>
     </div>
     <div class="nav-actions">
       <button class="icon-btn" onclick="toggleCart(true)" aria-label="Abrir carrito">
@@ -1061,37 +1320,39 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   </div>
 </nav>
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#catalogo" onclick="toggleMenu(false)">Catálogo</a>
-  <a href="#kits" onclick="toggleMenu(false)">Kits para arrancar</a>
+  <a href="#inicio" onclick="toggleMenu(false)">Inicio</a>
+  <a href="#mezclas" onclick="toggleMenu(false)">Mezclas</a>
+  <a href="#catalogo" onclick="toggleMenu(false)">Sabores</a>
+  <a href="#promo" onclick="toggleMenu(false)">Promoción 20 + 1</a>
   <a href="#rentabilidad" onclick="toggleMenu(false)">Calculadora de rentabilidad</a>
-  <a href="#preparacion" onclick="toggleMenu(false)">Preparación</a>
-  <a href="#maquinas" onclick="toggleMenu(false)">Máquinas</a>
-  <a href="#ruta" onclick="toggleMenu(false)">Cómo empezar</a>
-  <a href="#academia" onclick="toggleMenu(false)">Academia</a>
+  <a href="#kits" onclick="toggleMenu(false)">Kits · Arma tu caja</a>
+  <a href="#academia" onclick="toggleMenu(false)">Aprende</a>
   <a href="#preguntas" onclick="toggleMenu(false)">Preguntas frecuentes</a>
+  <a href="#contacto" onclick="toggleMenu(false)">Contacto</a>
+  <a href="#maquinas" onclick="toggleMenu(false)" data-feature="machines" hidden>Máquinas</a>
 </div>
 
 <!-- ============ HERO ============ -->
 <header class="hero" id="inicio">
   <div class="wrap hero-grid">
     <div>
-      <div class="hero-pills reveal"><span class="pill"><span class="dot"></span>Distribución a toda Colombia</span><a class="pill pill-new" href="#maquinas"><b>Nuevo</b><span>Máquinas<span class="pn-lg"> de helado suave</span>: llegan en enero</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
-      <h1 class="h1 reveal d1">La <em>mezcla perfecta</em> detrás de cada heladería.</h1>
-      <p class="lead reveal d2">Mezclas para helado suave, yogurt, sin azúcar y vending, con los insumos de limpieza que tu máquina necesita. Arma tu pedido en minutos y confírmalo por WhatsApp.</p>
+      <span class="pill reveal"><span class="dot"></span>Distribuidores de mezclas · Envíos a toda Colombia</span>
+      <h1 class="h1 reveal d1">Mezclas para helado suave que <em>se venden solas</em>.</h1>
+      <p class="lead reveal d2">Tradicional, Premium, Yogurt, Sin Azúcar y Vending, con precio por bolsa y envío a toda Colombia. Cada cono te cuesta <b>$600 a $700</b> con todo incluido y por cada <b>20 bolsas</b> recibes <b>1 adicional</b>.</p>
       <div class="hero-ctas reveal d3">
-        <a href="#catalogo" class="btn btn-primary">Comprar mezclas e insumos
+        <a href="#catalogo" class="btn btn-primary">Ver mezclas y precios
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a href="#rentabilidad" class="btn btn-ghost"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 18h8"/></svg>Calcular mi ganancia</a>
+        <a href="#kits" class="btn btn-ghost">Arma tu caja</a>
       </div>
       <div class="hero-stats reveal d3">
         <div><b data-count="58">0</b><span>referencias disponibles</span></div>
         <div><b>$600–700</b><span>te cuesta cada cono</span></div>
-        <div><b>4</b><span>líneas de helado</span></div>
+        <div><b>20 + 1</b><span>bolsa adicional por cada 20</span></div>
       </div>
     </div>
 
     <div class="hero-media reveal d2">
-      <div class="vframe hero-frame hero3d" id="heroStage" style="--poster:url('data:image/jpeg;base64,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yw09ffQQAAAAFffcwwz/AOi6b/sMN3mAAAAQwAAADH0sNP8A/d/7DH9xAAM888888sIAQ1tDT/oXDD9gAE8888ww0888sIA1tDX8DDdpAc884gAAAAAw088IA1LD0DV5AU88sAAEMMMAAA088IQ9DQL9gE7/AK2R2N/PPMTLIU+rAFaQP+QHKMFDDx+www19yHcNPCAPQPYBPKA199/5/wD+9f8Aj/PA8sA1I9AU8s6mHjLd/wD/ANOjm19nTwBWj0BzwSNVUGnkMFOmv/8A8gU8oUo1A88ADVVBppFMBpr/AN9PFPKAKFQPPEBlVQaQVPAYa+10NFPKAKHQNODHlVQaTTTTaa6wwEHPKBKPQEAU8w8z33zzz7jugs896CFKPQHERoTdTQRTXbCEMccssriFaPaSMJmn7zcYTTTTQU4wQUYoPQK/WEp0zc1kpSDnMO398MIGpOQA9XOp8QBjBuTDXA37EsMMPlYwAwxGRUX4DMIIiowAA0gABBsQ1Bw2Og50cgzz5gs884Js890ox/H645faU1Pf/wA7v/MV0t33nQN/z/8ALDx9YpAwwklwwgQxd5jDf/jq3/LDT1tNAAAAAAEN9xDDf/qDAC3/ALww0cffbTffecQwx/8A/IAtQgDb/wDPFDDDDIDDDDEf/wD4gDP+PCAEt4IbzzzwRzz50P8AIIBzjelHywAQaHT/APpxX/8A8A4QBPOAQhQQdPH3QdgsGNT4kX3NHPIQRau7SQUdMkbjkFW7T29/JugQTe1Iwt7SUYdE6DhVs2PHLuKTfYwmF7iks+XQ0wAyF7QEqnBPMwhvqWvvjigkOVbXV1dDfNhaQjnvugagsu8IMOwwCBnywAEd5ffcognULDAYhFgKoNPMeOMB7gjgrjNNaTzBstobUrjvmVvruMPust//AOpnXcIYJLoIZ57rKIoIwBDDH/H5H23mHFW21300w03021EGF33nakHHX000EHHDDDDGEEU133GEELU0EEHHH3320013333nGEEEV25b7600EEEEEHHGEEEEEEU37771b77777400000000013777777x777777777777777777777776TjrHHHHHHHHHHHHHHHHHHHHWlD/xAAlEQADAAICAQUAAgMAAAAAAAAAAREgMRAhQDBBUWHwcaGx0fH/2gAIAQMBAT8Q8eeU/JfkvyX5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')" role="img" aria-label="Animación: máquina de helado suave con dos sabores, vainilla y fresa; la boquilla del centro los combina"></div>
+      <div class="vframe hero-frame hero3d" id="heroStage" style="--poster:url('data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAwICQsJCAwLCgsODQwOEh4UEhEREiUbHBYeLCcuLisnKyoxN0Y7MTRCNCorPVM+QkhKTk9OLztWXFVMW0ZNTkv/2wBDAQ0ODhIQEiQUFCRLMisyS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0tLS0v/wAARCAIIASUDASIAAhEBAxEB/8QAGwABAQACAwEAAAAAAAAAAAAAAAECBAMFBgf/xABKEAACAQECCAoFCAgGAwEAAAAAAQIDBBEFEhMxMnGRkgYUFSEzQVFTcrEiUmGBkxY1QkNUodHhBxc0RFVzgqIjJCVig8FFo7Lx/8QAGAEBAQEBAQAAAAAAAAAAAAAAAAECAwT/xAAjEQEBAQACAgICAwEBAAAAAAAAARECMRJREyEDYSJB8JHh/9oADAMBAAIRAxEAPwD6ZKSir2Y4rlpO5diEfSk5dnMjM2wxycPUi9avGSp93DdRkAMclT7uG6hkqfdw3UZFAwyVPu4bqGSp93DdRmCDDJU+7huouSp93DdRkAMclT7uG6hkqfdw3UZgKwyVPu4bqGSp93DdRmAMMlT7uG6hkqfdw3UZgDDJU+7huoZKn3cN1GZQOPJU+7huoZKn3cN1HIAOPJU+7huoZKn3cN1GYAwyVPu4bqGSp93DdRmAMMlT7uG6hkqfdw3UZgDDJU+7huoZKn3cN1GZAjDJU+7huoZKn3cN1GYAwyVPu4bqGSp93DdRmCjDJU+7huoZKn3cN1GQAwdKPUsXUYNODulzp5mcxGk008zBjjBFem4vOgVlyU+jjqvMjGn0cPCvIyI0FAIoAAABQAAAAoAAAAAAAAAAAAAAAAAgKAIAABCgCAAAQoAgACOGs8Wd/agY2nSWoGozXNT6OHhXkZmNPo4eFeRkZaAAFCkKAAAAoAAAAAAQAUAQFAEBQBAUAQAAAAUAABAUgAhQBAAAIUgGvadKOoC1aUdQNRi9uen0cPCvIyMafRw8K8jIy0AFCgBQIUAAAAABSAAAoAAAAAAAAAAAAAEKAiAAAACiApABCkAAADWtWlHUBatKOoGoxe3PT6OHhXkZGNPo4eFeRkZaCgBQoAAEk1GLk8yV7PPz4c8Hqc3CWEEpRdzWTl+AHoQee+XHB7+IJf8AHL8B8ueDv8RjuS/AZU2O+rVqdCm6lWWLFZ2cXH7N6H+KvT0eZ855rDHDHAlosmToW+MpOSb9Frm2HWz4S4KydC62QvppX8zHjV2PoAPPrhvwfav5QjuS/AxfDrg6s+EY+6EvwGU2PRA858u+Dv8AEF8OX4G7grhNgnDFodCwWpVqqi5OOI1ze9DDXbAoIqAoAgNfCFvs+DbM7Ra6mTpJpOVzfkdJ8vODl93KC+HL8C4mvRg86+HXB5K94QXw5fgT5ecHH/5BfDl+A8b6NjvK9roWecYVaijKWZdpadqo1arpQmnNK9o8Xhfhbge022lOlbFKEEufEl23vqM7FwuwNSwk6s7YlTcWr8SX4F8b6Nnt7YHn/lxwf+3r4cvwMfl3wd/iC+HL8CZU2PRA878u+Dv8QXw5fgdtgvClkwvZnaLDVytJSxcbFa5/eFbhCgCAACAADWtelHUBa9KOoGoxe3PT6OHhRkY0+jh4UZmWwAoAAAY1I49OUL7saLV585tH6MctaJ1I4UuTlfc6P5n0g4Y55a35iWzos189f6L5ON3Ki+D+ZxfqrrX82Fad3tpP8T6SjJGvPkz4ca+b/qur/wAUpfCf4j9V1f8AilL4T/E+kgfJyPDi+br9F9dK7lOl8J/iT9Vc273hWN/8n8z6SQnnyXwj5u/0WS/iq+D+Z3nBDgWuD2EZWp23Lt03DFyeKud6/YerYpactRPK1ckcoKCKgKAOt4QYLWGMGVLI6rpYzUsZRvzHhl+iyF96wrK/+T+Z9JlovUcUSy2dJZL2+dy/RdKUbuVF8H8zFfoqkv8Ayq+D+Z9IKa8+SeHF85/VdL+KL4P5h/oul/FF8H8z6MB8nJPDi+d/qwld86L4X5nF+qyV/wA6r4P5n0kxZPOr4R85X6LvWwpzeyj+Z7HgrgRYAwXxRV3Xvm54zjdn/wDw7NmdLQRLbVzGQAAEKQAQpANW2aUdQFs0o6gajF7bNPo4eFeRkY0+jh4V5GRlsKQoAAADi63rOY4H6Mne+sis0VGKa7S4yAyBMZDGRFUExkRzj2gGWlpS1GDqQ9ZGdF3ttdgRygAoAACS0XqOGJzT0XqOtrYUslnqulVq4s451cTVk1vFOvWGbE81VGSwvZPX+9E2L4303gaXK1l9f70R4Vsq+n96LsPGt4xZpcsWRZ6i2oxeGrCnz14obDxvpus5IaC1HX0cK2O0VY0qVZSnLMrmdhDQjqKzZigAIAAogAA1LZpR1AW3SjqBqdMXts0+jh4V5GRjT6OHhRkZbUAAAAQU1q2k9ZsmvW0nrFWJEyRjEyRlpSFIBGccjkZxyA4nnN2zaPuRpPObtm0fchErmKAaQABBjN3Qk/YeJw7851ta8j2tXo5ajxWHfnOtrXkY59Ov4+2jE5YnFE5YnB6XIiMqIwOCoa8zYma8xCt/g9z4Vo635M9zDQjqPDcHfnWj7/JnuYaEdR6eHTyfk7UFIacwAFEAAGpbNKOoC26UdQNTpi9tmn0cPCjIxp9HDwryMjLagAAUgIKa9bSes2DXq6T1irEiZIxRkjLSkKQCMwkZswkBwyzm7ZdH3I0pZzdsuj7kIlc4AKAAAxq9HLUeJw7851ta8j21Xo5HicO/OdbWvIxz6dPx9tGJyxOKJyxOD0uRGLMkYyA4ahrzNioa0xCux4OfOlPU/JnuKehHUeI4N/OlPU/Jnt6fRxv7D08Onk/J2yIUhpzAAUQFIBqW3SjqAtulHUDUYvbZp9HDwryMjGn0cPCvIyMtqAABSAgprVdKXiNk1quk9YqwRkjBGaMtKQpAIzCRmzCQHDLObtl0fcjSlnN2y6PuQiVzgAopAAMavRyPE4d+c62teR7apoS1Hh8N/OdfxGOfTp+PtpxOWJxROWJwelyGLMjFgcNQ1pmzUNaYhXZ8GfnOPhl5Ht4aEdR4jgz85R8MvI9vFXRS9h6eHTyfk7UhSGnMABQIUgGpbNKOoC2aUdQNRm9tmn0cPCjIxp9HDwryMjLSgADGc401fOSiu1u44uPWX7RT3jqMIqta7XNU4uUYeiuw0eTrV3L2oivS8esq/eKe8YSqwq3unJSTfM0ed5OtXcvajYo0sIUldGnza0B3cTNHVQq4QjnoJ/1I5Vabcs9lW8iYuuxIaMbVbOuyLeReM2v7Ktow1uMwkajtFtf7sl70YOpb3moLeGGtiWc56dqpUKblVliJXK9o66Twm80Ir3mrWseEK/SK9axIO85VsX2iP3jlaw/aI7Gee5KtfqLaVYJtfqraVHfcsWHv1uscsWHv1us6Hki1+rHaOSLX6q2sDvuVLJVvjCspSfVc0eXwxQrVLdVqRpTcJO9NRbNuOCbZF3pJPtvZz07JhGnotGbx2NceXjdefVOcdKElrRnE9HGGE11Qeu8zXKXd09n5HP4v26/N+nnDGR6dK3ddGi/6fyI425/UUdn5D4v2vzfp5OpnOGUJyfowk9SPYOFv6oU17mR0sIPNiR2l+P8AafN+nTcHKNanbcpOjUUcVq9xZ6Sphey0puE3NSjzP0TQqWXCNRXOqrvea7wPaW724ts6SZHHlduu3hhmxzkllHG/rlG5G7GUZxUotST60ebWBbR1yibFmsNussr6VZJdaeZlR3oOCjVqOKVaCUutxzHOVEAAGpbNKOoC2aUdQNRm9tmn0cPCvIyMafRw8K8jIy0phVliU5S7FeZHHaf2ep4WBq0LZZslFztKjJq9qKzGUrfYYK+VsuXtZ55aLOj4S1J06FFwk4vGfOvcJNpbke75Twf9uW8OU8H/AG37z5Jxq0d9U3icZr99U3mb+NnzfXOUrB9se0cp4P8Atj3j5Hxmv31TeY4xX76pvsfGeb65yng/7W9rJyng/wC1S2s+R8Yr99U32dtYcaajlJSfo388mS8MJz19F5Vwd9qn95OVsG/aZ/3Hym0V6qr1FGrUSxnclN9px5et31TfZfA831rlbBv2if3mLwzgxO516u7I+T5et31TfYy1bvam+x8Z5vrCwzgx/XVNkhyzgzvan3nybLVe9qbzGVq95PeY+NPN9XeHMFp9LU2SHLmC+8qbJHyfHn68tpMaXrPaX44edfWuW8GevU2Mjw5gtfTqbsj5Ne+17Sc4+OHnX1pYcwW/pVN2Q5bwZ21N1nyUXD44edfWZYcwYuqo9UWY8u4M7urus+UXFSJeEizla+rcu4N7urusj4QYMS6Kq/6D5VJc+Yl3sE4Sl5WV9U+UWDO4rbg+UeC+6qbh8ru9gu9hfCJ519SfCbBS+rnuinwlwXUmoRpSxpO5Jpc58tuNzA6/1OzeNEvCE519OjhixvnVnlzG9YKmWssZq+5t3X57rzytNeiz02CeawU/eYdG2AAjUtmlHUBbNKOoGozWzT6OHhXkZGFPo4eFGZloMLQr6FTwszMK3Q1PC/IDyqzM6LhR0FDxP/o75LmZ0XCnoKHif/RePacunmgUHZyQFAEO8sN3Nd6vMdIdzYruLJxd1RR+4zya4uprr/GqeJnGdhaLMqsnOLuk+d+0050p036UWiypY4wUFRAUAQFAEBQBAUAQqLcUzyrfGMZZyGTIWdM8u0BQVEN3AyvwpZvGaZvYFX+qWfxf9EvSzt6+nos9Ngv9gpHmoL0WemwZ+w0tRxdmyQpAjVtmlHUBbNKOoGozWxT6OHhRkY0+jh4UZGWlMavRT8LMjGp0ctTA8sus6PhQv8tR8b8jvetnScKF/laL7JvyLx7Tl08wCg7OSAoARi5O6KbZ2lP0KdLnuco3xXW12nR1rTUstopzjTx4pO+LzM27dhqnC12e04Ks0rPONPFqRfOm3nuMW/bcn05qdsad1RXrtRtRnCqvRafsOppTlUpqc1dKXOzkTad65maxnW5UskJc8fRf3GrUozpv0lzdqOWla5x5p+ku3rNuFWFTRafsJ9w7dWDsallhPMsV+w1KtnnS52r12oumJRoOrKKvUcd3JvtFWhKEcdXypN4qmlzX9hwYHwrLB9okrVY6dpoybxoyXP7n1HFSttpm+Lq+NldRzVO/mjeZ8vtq8fpzgyuBq8knFLhcUhMtNkAle0utu5A17cqmTi6fVK9izIS7XYQs0KkYKNROpOeTjBXc7OGtSnQqypVI4s4O5o47Vhm02vB1GzVKNJVqU8ZV4q6XsRjQnWqwc67xpt3tvrJxv9Lyn9swUG2EN/AavwrZ9b8maJ2PB9J4Vo39kv8A5ZL0s7esjos9Lg7msVLUebWielsHNY6XhOLq2CAAats0o6gLZpR1A1Ga2KfRw8K8jIxp9HDwryMjKhJ6EtTKSWjLUFeY+k9Z03Cdf5CD7Ki8md19KWs6fhP83R/mLyZePZenlQAdnEAAHJZ7JK31oWandlJv0W3zXnN8mrdSjVq2imoUqMXKTxlzpdhzcH/nmyeP/o9lhRf6bbf5Ujny7dOPT56ADo5gzZgAOanapw5pekvablKrCqvRz9aZ1pyUG1Whd2ksWVvPg7Wt9J2iyOHNLFlGTu95r23BFTBKpKtKMqlVN+j1I9dwd/Yav8z/AKOq4Z9NZf5b8zl/br/TzgAOsmOVugAKgZ0Kaq1oUnmqSUdpgc1i/bLP/Mj5kvSzt2vyLqxrtStNPJLnvSd+w6R5+ZXLsPpdfNV8L8j5oY4N8wAHRzDseD3ztS1S/wDlnXHZcHvnal4Zf/LJelnb1i0T0ti5rJS8J5v6J6Sx/stLwo4urmAAGrbNKOoC2aUdQNRitin0cPCvIyMafRw8K8jIy0B5mAFeYenLWdRwo+bofzV5M9DWs2SqyjNdd6fajWtdksteliWmONC+/nfWWdl6fPQe15GwT3X98hyRglfUJ63I6/fpy3j7jxQPbLBGCV+7R2yKsFYI+yw/uH8vSbx9x5jAHzzZPGeywp8223+VI4bNg/BtGvCpRs0Y1Iv0ZJS5mdhVpxlCrGrHGhJNSTWdHPlu9OnGzPqvmdzuzMXew91ydgtfucN1l4lg37HT+GdP5enPePt4S4Hu3g/B32GHwyqw4Peaww+ET79LvH28GctlSdeO09vxCwL9wh8Iy4rYlzuwU1/wIffo3j7cPB39hq/zP+jquGfT2X+W/M9LZqdONOUaFKNJX6KioktFKlUlFVLPGtJLrgpXHP7102eL5xcNh9CVmoJ3rB8fgoy4vB/uP/qR02+nPePt875vYS9dqPovF4p81h/9aM1RedWN7iG03j/o+b3rtRz2Jrjtn510kfNH0HJyjz8Ua9uKkYwqptXUldfdfzC2/wCpLP8ASuW0aNXwvyPmyi28zPps+ZuV6u1mGRtH2Sewxx1vnn9vmypyeaLepDJz9SWw+kqlavssi5G1fZZG9v8AqxvH9/8AK+aqnN5oSfuZ2fB2jU5UhJ05pRhJtuLuXNce3VC1P92a95lGz2q+50GlrvJbcWWb/wCNC53Zj0ll5rNS8KNCjYqk5LKRxY9d52cUoxSWZK5HN0UAgGtbNKOoEtmlHUDUZrYp9HDwryMjGn0cPCvIyMqoIUKkoxmrpRTXtRhxej3UN1HIAMFQorNShuoZCl3UN1GZQMMlT7uOwuSp93HYZADoLYrsJ1UuZKKuQTbgr23zHLbaNTlCpUycsRx0ruYwhCUopKLbuzJEV2WCknYo3pP0peZt4sfVWw1sHU5UrJGM4uMr27nrNoqJcuxbC3LsWwABcuxHV8IEuJx5vpo7Q0cMWepabKo0o40lJO68g6yOm9Rt4M/bf+N+aOHIVVN305Zrsxt2CzVadoyk44scRrn1oK7EAFQAAHHaOgqeF+R5qyr/AAv+R+Z6arHHpzis8k0dLTwbaKMMVxUvSbvi/aFcc/o+JeZ6E6hWCvO7mUbmnzv2nbAACBAAAAAAIAEats0o6gLZpR1A1Ga2KfRw8K8jIxp9HDwryMiNAAIKCFCgAAFIAKM3UQoAAAUEAFBABQQAUEAFIAAAAAEAAAAACAUgAQABRq2zSjqAtelHUCxmuen0cPCvIyMafRw8K8jIjSghQAAIBSAKoAAAAAUgAoIAKCACggAoIAKQAAAAAAAAEAAAIAAoEAA1rXpR1AWvSjqBqM1z0+jh4V5GRjT6OPhXkZGWgAAUEKAAAApAQUEAVQQoAAAAAAAAAAAAAAAIAAAAABAAhRSAAACAa9r0o6gS16UdQNRmuen0cfCvIyMafRx8K8jIyoUgCqAABSACghQAAAAAgAAAAAAAAAAAAAAAKABAKQAAAAABAAACNa1aUdQFq0o6gaiVz0+jj4V5GRhT6OPhXkZGVUEKAAAFBAFUAAAAAKQAUEAFBABQQAUEAFBABSAAAAAAIBSABAAACAAa9q0o6gS1aUdQNRK54aEPCvIyMYaEfCvIpFUEKBQQEFAAAAAUEAVQQAUAAAAAAAAAAAQAUEAAABAAAACAUgAAgBRr2rSjqAtWlHUCxHNDQj4V5GRjDQj4V5GRFAABQQAUAAUEBBQQAUAAACNXprtAxdRX3RTk/YL5t6KS1mMVOmrrsaPb1mamuu9a0RWNPPK6KTv5+cyvl6q2mEGk5PGjzvtMspHXqQVHVxdOLS7c5yJpq9HHjTlzKF3tZnFYsbr7yooACABAKCACkAKAIAAAAAADXtWlHUBadKOoFiOaGhHwryKYw0I+FeRkQUEAVQQoAAACkAFBCgAQAUEvDklna2kFBjjxWeS2jKQ9eO0CUtKes5DghUhFycpxSeZtmXGKPew3kFrkBxcZo97DeJxqh30NoRzA4OOWfvobScds3fRA2Aa3HrN3qHH7N3q2Mo2QavKFm7z7mY8pWa/Te6wNsGpylZvWlukeE7P2y3QY3Aa9C2Uq7ug3f7UbAAAgAABHBadKOoEtOlHUCjmhoR8K8jIxhoR8K8i3kFBjjImOgODCFolZ6UXC7GlK699R1k7baVN3VZZzawtNSyEV6zZ1stJ6yVqObjtp76ZON2h/XT2nEZ0aNSvJxpxcmlfcgrLjVfvZ7SO0Vn9bPeOVYPtXdSKsHWrumTRwOtVeepPeZMrUeepLeZs8m2rrp3e9BYMtPXBL+pDRrZSbzzltI5SeeT2m2sF2jrUV/Ui8l1+tw3ho0r31tg3eS63XOnvF5MqddWlvDRog3uTZddalvHFUsMqTTdelKLaWKnzgS1dFZ/Aa5uYUs8rJSpSdRzTVyTV1yLTsNNwUpWqnzq/mvA0gb/EqCz2uGwcTsyz2uOwarQBvcVsi/e/7fzLxexLPaW/6QNAG/kLCv3iT/pJkrCvrp7AjSBu4lgX1lVjFwevpVWFaQN18QSdyqt3cxpBGdCo6VRS6us76jUVSmnfz9Z543bDXaWK+ryLErtwayqe0yVQrLnBxKoVTA47TpR1Ald3uOoFGSn6MdS8jFzJ1LUvIxYFczFzIzFoI1bdLGrUVrNR52bdeE52qmoxbuV/MYKw2ju2Zrc6a5lCcqbvhJxfajY5PtPd/eXk60eqtpFcXGa3ey2k4xWf1k9pz8nWjsjvBYNr/AO3eA18tV7yW0mVqP6ctptcmVvWhtLyZV9aG0DTx5+tLaMaXrPabvJdX14lWCqnrrYBo4z7XtF77WdhyTPvFusvJEu8/tYHW3jrvOz5Il673SrBD65y3QOtnUnUSU5yklmvd5idryQvXnul5IXrT2DR1IO25Ij60/uMlgmn1uW1DR04O45Lo9blvIvJlBdf96Gq6cHb8nWdda98y8RsqzuHxBqOnB2/FLIuun8QcWsa+lS3wOoB2+RsS+nS2jEsK+lS2AdQWEnCSkuo7b/Ir6VLdYxrD60N1gcVOeNFNZjNMwrWihGUIUljY3NeldccqiblYswTMkwomSiEYVOrUC1VddqAGajfGOpeRHA5IaEfCvIoVwuBi4GwLkEddUq1LLa1OKTi43NPrOTlSfc0zclTjNXSimvaYcWpd3HYSxqVq8q1O6pbCcqVuqFPYbnF6fqR2DIQ9WOwmL5NPlSv2U1/STlS0dsN03chD1VsGRj2LYMPJovCdo9eO6TlG1d5/ajfySGRGHk0HhC1d490nHbW/rJ7DsMiMiMPJ1/G7W/rKmwnGLU/rKh2OSGRLia63LWp/Tq7RlLS/pVdp2WRGRGGusvtD66m0l1d9dTadpkkXJIYa6rErP1toyNZ9T3jtckhkkMNdVxeq+r7xxar2LadtkkMmhhtdVxWr2LaXilX/AG7TtcRDEQw2ur4nU/2jiVTtidrirsFy7BhtdYrDP1lsKrBL11sOyuRRhtdasHy9dbCrBz7z7jsSDDWnSsEYTUpSxms3MbWIjIFRMVC4pAOG0Z46gLRnjqARyw0I+FeRTGGhHwryMgoAAiggAoIUKFIAKCACggAoAAAAgAAAAQCggKKCACggAAAACAIpAAAAA4a+eOoCvnWoAckNCPhXkZGMNCPhXkUCggAoAAAAAAAKCACggAoIAqggAoACAIAqggCKCAAAAAAAAAAAQCkAA4q+dagK2dagFckNCPhXkUkNCPhXkUIAAAAABSACggAoAAAAAAAAAAAAAAAAAAAAACACggAAAAAAAAKOKtnWoFq51qBFZw0I6imMHc3Ht50ZBAAFAAAAAAAAAAEAAAAAAAAAAAAAAAAAAAAAAABQAAAAAAA2km3mQGMo40tSBnBO5t53zgy1jCSvIptaS96AKyyUovNJbRevWW1ADVL16y2ot67VtQBNML12raheu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bReu1bQBpheu1bUS9dq2oAaYXrtW1C9estoA0wxl1c79gUXJpy6syAFI5AARp//Z')" role="img" aria-label="Animación: máquina de helado suave con dos sabores, vainilla y fresa; la boquilla del centro los combina"></div>
     </div>
   </div>
 </header>
@@ -1106,17 +1367,72 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   </div>
 </section>
 
-<!-- Cinta de sabores -->
-<div class="ribbon" aria-hidden="true"><div class="ribbon-track" id="ribbon"></div></div>
+
+<!-- ============ LÍNEAS DE MEZCLA ============ -->
+<section class="section" id="mezclas">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Nuestras mezclas</span>
+      <h2 class="h2">Una línea para cada <em>tipo de negocio</em>.</h2>
+      <p class="lead">Elige una línea para ver todos sus sabores con el precio de cada bolsa.</p>
+    </div>
+    <div class="cats" id="catGrid"></div>
+    <div class="best reveal">
+      <div class="best-head"><h3>Los más pedidos</h3><p>Los sabores que más piden nuestros clientes.</p></div>
+      <div class="best-row" id="bestRow"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROMOCIÓN 20 + 1 ============ -->
+<section class="section promo-sec" id="promo">
+  <div class="wrap">
+    <div class="promo-card reveal">
+      <div class="pc-main">
+        <span class="eyebrow">Promoción</span>
+        <h2 class="h2"><span class="pc-big">20 + 1</span>Por cada 20 bolsas, <em>una adicional</em>.</h2>
+        <p class="lead">Compra 20 bolsas de mezcla Tradicional o Premium, con los sabores que quieras, y recibe 1 bolsa adicional sin costo. Con 40 recibes 2 y con 60 recibes 3.</p>
+        <ol class="pc-steps">
+          <li><b>Elige tus sabores</b><span>Tradicional, Premium o las dos.</span></li>
+          <li><b>Llega a 20 bolsas</b><span>El contador te dice cuántas te faltan.</span></li>
+          <li><b>Recibe tu bolsa adicional</b><span>Queda incluida en tu pedido por WhatsApp.</span></li>
+        </ol>
+        <div class="pc-ctas"><a class="btn btn-primary" href="#kits">Arma tu caja <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="btn btn-ghost" href="#catalogo">Ver sabores</a></div>
+        <p class="src">Aplica a bolsas de mezcla Tradicional y Premium. No aplica a productos de limpieza ni a otros insumos.</p>
+      </div>
+      <div class="pc-side">
+        <div class="pc-table" role="table" aria-label="Bolsas adicionales según tu compra">
+          <div role="row" class="th"><span role="columnheader">Compras</span><span role="columnheader">Recibes</span></div>
+          <div role="row"><b role="cell">20 bolsas</b><b role="cell">+1 adicional</b></div>
+          <div role="row"><b role="cell">40 bolsas</b><b role="cell">+2 adicionales</b></div>
+          <div role="row"><b role="cell">60 bolsas</b><b role="cell">+3 adicionales</b></div>
+        </div>
+        <div class="pc-live"><small>Tu pedido ahora</small><div id="promoLive"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TRADICIONAL O PREMIUM ============ -->
+<section class="section" id="diferencias">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Tradicional o Premium</span>
+      <h2 class="h2">¿Cuál mezcla te <em>conviene</em>?</h2>
+      <p class="lead">Cambian el líquido con que se preparan, cuántos conos rinden y la textura. Puedes combinarlas en el mismo pedido.</p>
+    </div>
+    <div class="cmp" id="cmpGrid"></div>
+  </div>
+</section>
 
 <!-- ============ CATÁLOGO ============ -->
-<section class="section" id="catalogo" style="padding-top:40px">
+<section class="section" id="catalogo">
   <div class="wrap">
     <div class="cat-head reveal">
       <div>
-        <span class="eyebrow">Catálogo</span>
+        <span class="eyebrow">Catálogo de sabores</span>
         <h2 class="h2">Mezclas e <em>insumos</em> para tu heladería.</h2>
-        <p class="lead">Precios por bolsa. Filtra por línea o sabor, gira cada bolsa en 3D y envía tu pedido por WhatsApp.</p>
+        <p class="lead">Precio real por bolsa. Filtra por línea o sabor, toca una bolsa para ver su ficha y suma bolsas para la promoción 20 + 1.</p>
       </div>
     </div>
     <div class="filters reveal">
@@ -1152,16 +1468,31 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   </div>
 </section>
 
-<!-- ============ KITS ============ -->
-<section class="section" id="kits" style="padding-top:20px">
+<!-- ============ ARMA TU CAJA (KITS) ============ -->
+<section class="section" id="kits">
   <div class="wrap">
     <div class="center reveal">
-      <span class="eyebrow">Kits para arrancar</span>
-      <h2 class="h2">Empieza con todo <em>lo necesario</em>.</h2>
-      <p class="lead">Combinaciones armadas para que no te falte nada el primer mes. Agrégalas completas a tu pedido y ajústalas si quieres.</p>
+      <span class="eyebrow">Arma tu caja Gelato Mix</span>
+      <h2 class="h2">Tu caja, con los <em>sabores que quieras</em>.</h2>
+      <p class="lead">Combina Tradicional y Premium bolsa por bolsa, con el precio real de cada sabor. Por cada 20 bolsas recibes 1 adicional.</p>
     </div>
-    <div class="kits" id="kitGrid"></div>
-    <p class="src reveal">¿Vas a pedir por volumen? Escríbenos por WhatsApp y te cotizamos tu precio mayorista.</p>
+    <div class="starts reveal" id="boxStarts">
+      <button class="start" data-start="comenzar"><b>Caja para comenzar</b><span>Empieza por los sabores Tradicionales más pedidos. Tú decides cuántas bolsas.</span></button>
+      <button class="start" data-start="personal"><b>Caja personalizada</b><span>Combina Tradicional y Premium a tu gusto.</span></button>
+      <button class="start" data-start="surtir"><b>Caja para surtir mi heladería</b><span>Llega a 20, 40 o 60 bolsas y recibe bolsas adicionales.</span></button>
+    </div>
+    <div class="builder" id="builder">
+      <div class="b-main">
+        <div class="b-tabs" id="bTabs" role="tablist" aria-label="Línea de mezcla">
+          <button role="tab" data-tab="Tradicionales"><span><b>Tradicional</b><small>Se prepara con leche</small></span><i class="bt-n"></i></button>
+          <button role="tab" data-tab="Premium"><span><b>Premium</b><small>Con agua o agua con leche</small></span><i class="bt-n"></i></button>
+        </div>
+        <p class="b-info" id="bInfo"></p>
+        <div class="b-grid" id="bGrid"></div>
+      </div>
+      <aside class="b-sum" id="bSum" aria-label="Resumen de tu caja" tabindex="-1"></aside>
+      <button class="b-bar" id="bBar" hidden></button>
+    </div>
   </div>
 </section>
 
@@ -1209,6 +1540,9 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
           <div class="field-lbl"><label for="calcConos">Conos que vendes al día</label><b id="calcConosVal">60 conos</b></div>
           <input type="range" id="calcConos" min="10" max="300" step="5" value="60">
           <div class="range-ends"><span>10</span><span>300</span></div>
+          <div class="quick" id="conosQuick" role="group" aria-label="Escenarios de ejemplo">
+            <button type="button" data-v="30">30 al día</button><button type="button" data-v="60">60 al día</button><button type="button" data-v="100">100 al día</button><button type="button" data-v="150">150 al día</button>
+          </div>
         </div>
         <div class="field-row">
           <label for="calcPrecio">Precio al que vendes el cono</label>
@@ -1223,9 +1557,21 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
           <div class="range-ends"><span>$400</span><span class="typ">Lo normal: $600 a $700</span><span>$1.200</span></div>
           <p class="incl" id="costoIncl"><b>Con todo incluido:</b> mezcla, leche o agua, cono, servilleta, luz, agua y mano de obra.</p>
         </div>
+        <div class="field-two">
+          <div class="field-row">
+            <label for="calcDias">Días que abres al mes</label>
+            <div class="num plain"><input type="number" id="calcDias" min="1" max="31" step="1" value="26" inputmode="numeric"></div>
+          </div>
+          <div class="field-row">
+            <label for="calcRinde">Conos por bolsa</label>
+            <div class="num plain"><input type="number" id="calcRinde" min="10" max="200" step="1" inputmode="numeric"></div>
+          </div>
+        </div>
+        <p class="incl" style="margin:-8px 0 18px">El rendimiento depende del gramaje que sirvas. Con conos de 70 g: Tradicional y Yogurt ≈ 80, Premium ≈ 50.</p>
         <div class="field-row" style="margin-bottom:0">
-          <label for="calcDias">Días que abres al mes</label>
-          <div class="num plain"><input type="number" id="calcDias" min="1" max="31" step="1" value="26" inputmode="numeric"></div>
+          <label for="calcFijos">Arriendo y otros gastos fijos al mes</label>
+          <div class="num"><input type="text" id="calcFijos" value="0" inputmode="numeric" autocomplete="off"></div>
+          <p class="incl">Opcional. Si ya los incluiste en el costo por cono, déjalo en $0.</p>
         </div>
       </div>
 
@@ -1244,6 +1590,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
           <div class="tile"><small>Te cuesta el cono</small><b id="tileCosto">$0</b><span>con todo incluido</span></div>
           <div class="tile"><small>Ganas por cono</small><b id="tileUtil">$0</b><span id="tileUtilSub"></span></div>
           <div class="tile"><small>Vendes al mes</small><b id="tileVentas">$0</b><span id="tileVentasSub"></span></div>
+          <div class="tile"><small>Mezcla por cono</small><b id="tileMezcla">$0</b><span id="tileMezclaSub"></span></div>
         </div>
 
         <div class="viz">
@@ -1263,12 +1610,40 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
           </div>
           <button class="btn btn-primary" id="orderBtn">Agregar al pedido</button>
         </div>
-        <p class="calc-note">Es una estimación con los valores que tú ingresas. Si tu arriendo u otros gastos son altos, sube el costo por cono. El rendimiento real depende del gramaje que sirvas.</p>
+        <p class="calc-note">Es una estimación con los valores que tú ingresas, no un resultado garantizado. El precio de la bolsa es el de nuestro catálogo; el rendimiento real depende del gramaje que sirvas.</p>
       </div>
     </div>
   </div>
 </section>
 <div class="viz-tip" id="vizTip" role="status" aria-live="polite"></div>
+
+<!-- ============ ACADEMIA ============ -->
+<section class="section" id="academia">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Aprende · Academia Gelato Mix</span>
+      <h2 class="h2">Aprende a vender <em>como un profesional</em>.</h2>
+      <p class="lead">Todo lo que necesitas saber para emprender, preparar y vender helado suave.</p>
+    </div>
+    <div class="aca">
+      <div class="reveal"><div class="aca-tabs" id="acaTabs" role="tablist" aria-label="Temas de la Academia"></div><div id="academiaList"></div></div>
+      <div class="videos reveal d1">
+        <!-- Cuando tengas los reels de Instagram, puedes reemplazar estas tarjetas por el código "Insertar" de cada uno. -->
+        <a class="video" href="#preparacion" style="--vbg:url('media/prep.jpg') center 30%/cover no-repeat">
+          <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l12-7z"/></svg></div>
+          <small>Preparación</small>
+          <h4>Mira la preparación paso a paso</h4>
+        </a>
+        <div class="video aca-help" style="--vbg:radial-gradient(circle at 80% 10%,rgba(99,194,237,.45),transparent 60%),linear-gradient(160deg,#e6f4fb,#ffffff)">
+          <small>Asesoría</small>
+          <h4>¿Vas a montar tu heladería?</h4>
+          <p>Te ayudamos a elegir la máquina, las mezclas y las cantidades para tu primer mes.</p>
+          <a class="btn btn-wa btn-sm" id="acaWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.88L4 20l4.24-1.11a7.9 7.9 0 0 0 3.8.97 7.94 7.94 0 0 0 5.56-13.54zM12.05 18.4a6.57 6.57 0 0 1-3.36-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.6 6.6 0 1 1 5.59 3.09z"/></svg>Escríbenos</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 <!-- ============ PREPARACIÓN ============ -->
 <section class="section prep-band" id="preparacion">
@@ -1305,8 +1680,43 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   </div>
 </section>
 
+<!-- ============ PREGUNTAS ============ -->
+<section class="section" id="preguntas">
+  <div class="wrap">
+    <div class="center reveal">
+      <span class="eyebrow">Preguntas frecuentes</span>
+      <h2 class="h2">Antes de hacer tu <em>pedido</em>.</h2>
+    </div>
+    <div class="faq reveal" id="faqList"></div>
+  </div>
+</section>
+
+<!-- ============ CONTACTO ============ -->
+<section class="section" id="contacto">
+  <div class="wrap">
+    <div class="contact reveal">
+      <div class="ct-main">
+        <span class="eyebrow">Contacto</span>
+        <h2 class="h2">Haz tu pedido o resuelve tus <em>dudas</em>.</h2>
+        <p class="lead">Te asesoramos para elegir las mezclas y las cantidades para tu negocio. Enviamos a toda Colombia y el flete se cotiza según tu ciudad.</p>
+        <a class="btn btn-wa" target="_blank" rel="noopener" id="finalWa">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.88L4 20l4.24-1.11a7.9 7.9 0 0 0 3.8.97 7.94 7.94 0 0 0 5.56-13.54zM12.05 18.4a6.57 6.57 0 0 1-3.36-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.6 6.6 0 1 1 5.59 3.09zm3.6-4.94c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.63-.61.76-.23.15-.42.05a5.4 5.4 0 0 1-1.59-.98 5.96 5.96 0 0 1-1.1-1.37c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.3 1.3 0 0 0 .2-.34.37.37 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.33h-.38a.72.72 0 0 0-.53.25 2.2 2.2 0 0 0-.68 1.63 3.8 3.8 0 0 0 .8 2.02 8.7 8.7 0 0 0 3.33 2.95c.47.2.83.32 1.11.41a2.68 2.68 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.65 1.65 0 0 0 .11-.93c-.05-.08-.18-.13-.38-.23z"/></svg>
+      Hablar por WhatsApp
+    </a>
+      </div>
+      <div class="ct-grid">
+        <div class="ct"><small>WhatsApp</small><a href="https://wa.me/573017615114" target="_blank" rel="noopener">301 761 5114</a></div>
+        <div class="ct"><small>Teléfonos</small><a href="tel:+573017615114">301 761 5114</a><a href="tel:+573052400668">305 240 0668</a></div>
+        <div class="ct wide"><small>Tienda en Medellín</small><a href="https://www.google.com/maps/search/?api=1&query=Calle+44+%2380-237+C.C.+La+Gran+Esquina+Medell%C3%ADn" target="_blank" rel="noopener">Calle 44 # 80-237, C.C. La Gran Esquina, local 1146</a></div>
+        <div class="ct"><small>Envíos</small><span>A toda Colombia</span></div>
+        <div class="ct"><small>Instagram</small><a href="https://www.instagram.com/gelato.mix.distribuidora/" target="_blank" rel="noopener">@gelato.mix.distribuidora</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <!-- ============ MÁQUINAS ============ -->
-<section class="section" id="maquinas">
+<section class="section" id="maquinas" data-feature="machines" hidden>
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">Máquinas · Llegan en enero</span>
@@ -1324,7 +1734,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
 </section>
 
 <!-- ============ RUTA DEL EMPRENDEDOR ============ -->
-<section class="section" id="ruta">
+<section class="section" id="ruta" data-feature="machines" hidden>
   <div class="wrap">
     <div class="center reveal">
       <span class="eyebrow">De la idea al primer cono</span>
@@ -1342,61 +1752,6 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
   </div>
 </section>
 
-<!-- ============ ACADEMIA ============ -->
-<section class="section" id="academia">
-  <div class="wrap">
-    <div class="center reveal">
-      <span class="eyebrow">Academia Gelato Mix</span>
-      <h2 class="h2">Aprende a vender <em>como un profesional</em>.</h2>
-      <p class="lead">Todo lo que necesitas saber para emprender, preparar y vender helado suave.</p>
-    </div>
-    <div class="aca">
-      <div class="reveal" id="academiaList"></div>
-      <div class="videos reveal d1">
-        <!-- Cuando tengas los reels de Instagram, puedes reemplazar estas tarjetas por el código "Insertar" de cada uno. -->
-        <a class="video" href="#preparacion" style="--vbg:url('media/prep.jpg') center 30%/cover no-repeat">
-          <div class="play"><svg viewBox="0 0 24 24" fill="#fff"><path d="M7 5v14l12-7z"/></svg></div>
-          <small>Preparación</small>
-          <h4>Mira la preparación paso a paso</h4>
-        </a>
-        <div class="video aca-help" style="--vbg:radial-gradient(circle at 80% 10%,rgba(99,194,237,.45),transparent 60%),linear-gradient(160deg,#e6f4fb,#ffffff)">
-          <small>Asesoría</small>
-          <h4>¿Vas a montar tu heladería?</h4>
-          <p>Te ayudamos a elegir la máquina, las mezclas y las cantidades para tu primer mes.</p>
-          <a class="btn btn-wa btn-sm" id="acaWa" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.88L4 20l4.24-1.11a7.9 7.9 0 0 0 3.8.97 7.94 7.94 0 0 0 5.56-13.54zM12.05 18.4a6.57 6.57 0 0 1-3.36-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.6 6.6 0 1 1 5.59 3.09z"/></svg>Escríbenos</a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ PREGUNTAS ============ -->
-<section class="section" id="preguntas">
-  <div class="wrap">
-    <div class="center reveal">
-      <span class="eyebrow">Preguntas frecuentes</span>
-      <h2 class="h2">Antes de hacer tu <em>pedido</em>.</h2>
-    </div>
-    <div class="faq reveal" id="faqList"></div>
-  </div>
-</section>
-
-<!-- ============ CTA FINAL ============ -->
-<section class="wrap">
-  <div class="final reveal">
-    <span class="orb" style="width:90px;height:90px;left:8%;top:18%;background:radial-gradient(circle at 30% 30%,#fff6e8,#f3cf9a)"></span>
-    <span class="orb" style="width:60px;height:60px;right:10%;top:24%;background:radial-gradient(circle at 30% 30%,#ffd6e4,#d4609a);animation-delay:-3s"></span>
-    <span class="orb" style="width:44px;height:44px;right:22%;bottom:16%;background:radial-gradient(circle at 30% 30%,#d9b095,#7a4a2e);animation-delay:-5s"></span>
-    <span class="eyebrow">Hablemos</span>
-    <h2 class="h2">¿Listo para abrir o renovar tu <em>heladería</em>?</h2>
-    <p class="lead">Escríbenos y te asesoramos para elegir las mezclas ideales para tu negocio.</p>
-    <a class="btn btn-wa" target="_blank" rel="noopener" id="finalWa">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 6.32A7.85 7.85 0 0 0 12.05 4a7.94 7.94 0 0 0-6.9 11.88L4 20l4.24-1.11a7.9 7.9 0 0 0 3.8.97 7.94 7.94 0 0 0 5.56-13.54zM12.05 18.4a6.57 6.57 0 0 1-3.36-.92l-.24-.14-2.5.66.67-2.44-.16-.25a6.6 6.6 0 1 1 5.59 3.09zm3.6-4.94c-.2-.1-1.17-.58-1.35-.64s-.31-.1-.44.1-.5.63-.61.76-.23.15-.42.05a5.4 5.4 0 0 1-1.59-.98 5.96 5.96 0 0 1-1.1-1.37c-.11-.2 0-.3.09-.4s.2-.23.3-.35a1.3 1.3 0 0 0 .2-.34.37.37 0 0 0 0-.35c0-.1-.44-1.06-.6-1.45s-.32-.33-.44-.33h-.38a.72.72 0 0 0-.53.25 2.2 2.2 0 0 0-.68 1.63 3.8 3.8 0 0 0 .8 2.02 8.7 8.7 0 0 0 3.33 2.95c.47.2.83.32 1.11.41a2.68 2.68 0 0 0 1.23.08 2 2 0 0 0 1.32-.93 1.65 1.65 0 0 0 .11-.93c-.05-.08-.18-.13-.38-.23z"/></svg>
-      Hablar por WhatsApp
-    </a>
-  </div>
-</section>
-
 <!-- ============ FOOTER ============ -->
 <footer>
   <div class="wrap">
@@ -1407,13 +1762,13 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       </div>
       <div>
         <h5>Explora</h5>
-        <a href="#catalogo">Catálogo</a>
-        <a href="#kits">Kits para arrancar</a>
+        <a href="#mezclas">Mezclas</a>
+        <a href="#catalogo">Sabores</a>
+        <a href="#promo">Promoción 20 + 1</a>
+        <a href="#kits">Arma tu caja</a>
         <a href="#rentabilidad">Calculadora de rentabilidad</a>
-        <a href="#ruta">Cómo empezar</a>
-        <a href="#preparacion">Preparación</a>
-        <a href="#maquinas">Máquinas</a>
-        <a href="#academia">Academia</a>
+        <a href="#academia">Aprende</a>
+        <a href="#preguntas">Preguntas frecuentes</a>
       </div>
       <div>
         <h5>Ubicación</h5>
@@ -1461,6 +1816,7 @@ footer{padding:80px 0 40px;border-top:1px solid var(--line);margin-top:110px}
       <h4>Datos para tu pedido</h4>
       <label class="field"><span>Tu nombre</span><input id="cName" type="text" autocomplete="name" placeholder="Opcional"></label>
       <label class="field"><span>Ciudad de entrega</span><input id="cCity" type="text" autocomplete="address-level2" placeholder="Ejemplo: Medellín"></label>
+      <label class="field"><span>Observaciones</span><textarea id="cObs" rows="2" maxlength="400" placeholder="Opcional: horario de entrega, dirección, NIT…"></textarea></label>
     </div>
   </div>
   <div class="drawer-foot">
@@ -1577,6 +1933,23 @@ const LINES = {
   "Limpieza":     {label:"Limpieza",     color:"#3d7fa3", intro:"Insumos para lavar, sanitizar y lubricar tu máquina y mantener tu punto impecable.", tag:"Higiene y mantenimiento"},
 };
 
+/* =====================================================
+   PROMOCIÓN 20 + 1 — reglas configurables
+   - every: cuántas bolsas elegibles dan 1 bolsa adicional.
+   - eligible: líneas que cuentan. Limpieza e insumos nunca cuentan.
+   - giftLine: uso interno; la bolsa adicional es de esta línea. Al cliente solo
+     se le dice "bolsa adicional".
+   Las bolsas adicionales nunca cuentan para nuevas bolsas adicionales.
+   ===================================================== */
+const PROMO = {
+  every: 20,
+  eligible: ['Tradicionales', 'Premium'],
+  giftLine: 'Tradicionales',
+};
+
+/* Máquinas: ocultas hasta que llegue la importación. Cambia a true para mostrarlas. */
+const SHOW_MACHINES = false;
+
 const MACHINES = [
   {id:"mesa",  type:"counter", name:"Máquina soft de mesa", short:"2 sabores + mixto", status:"jan",
    desc:"Compacta y lista para trabajar en mostrador. Pensada para puntos pequeños, islas y locales que empiezan.",
@@ -1622,13 +1995,13 @@ const FAQS = [
 ];
 
 const ACADEMIA = [
-  {tag:"Emprender", q:"¿Cuánto dinero necesito para emprender con helados?", a:`<p>Si ya cuentas con una máquina de helado suave, la inversión inicial baja considerablemente y puedes empezar con un local pequeño o un punto tipo isla. Necesitarás:</p><ul><li>Local pequeño y adecuaciones eléctricas.</li><li>Insumos y empaques.</li><li>Capital operativo inicial.</li></ul><p style="margin-top:10px">En mezclas puedes iniciar con una caja de 20 bolsas: la línea <strong>Tradicional</strong> rinde aprox. 1.600 conos de 70 g (ideal para volumen) y la línea <strong>Premium</strong> rinde aprox. 1.000 conos de 70 g (mayor cremosidad y percepción premium).</p>`},
-  {tag:"Emprender", q:"¿Por qué es rentable el negocio del helado suave?", a:`<p>Tiene alta rotación y consumo diario. La rentabilidad depende de:</p><ul><li>Una buena ubicación.</li><li>Un alto volumen de ventas.</li><li>Poco desperdicio.</li><li>El control del gramaje.</li><li>El margen en toppings y adicionales.</li></ul>`},
-  {tag:"Errores comunes", q:"¿Cuáles son los 5 errores más comunes al iniciar?", a:`<ul><li><strong>Mala ubicación del punto:</strong> reduce el flujo de clientes.</li><li><strong>No controlar el gramaje:</strong> los conos más grandes de lo establecido generan pérdidas silenciosas.</li><li><strong>Subestimar el consumo eléctrico:</strong> puede generar sobrecostos y fallas técnicas.</li><li><strong>Manejar mal la mezcla:</strong> los errores de refrigeración o dilución afectan la textura, la cremosidad y el rendimiento.</li><li><strong>Competir solo por precio:</strong> reduce las ganancias y dificulta crecer como marca.</li></ul><p style="margin-top:10px">El éxito está en la presentación, la rapidez, los toppings, la experiencia del cliente y la imagen visual.</p>`},
-  {tag:"Preparación", q:"¿Cuál es la diferencia entre la mezcla Tradicional y la Premium?", a:`<ul><li><strong>Tradicional:</strong> se mezcla con 5 litros de leche y rinde aprox. 80 conos de 70 g. Ideal para volumen.</li><li><strong>Premium:</strong> se mezcla con 2,5 litros de agua o de agua con leche y rinde aprox. 50 conos de 70 g, con mayor cremosidad y textura.</li></ul><p style="margin-top:10px">Ambas líneas se preparan en licuadora, con batidora de mano o directamente en la máquina.</p>`},
+  {tag:"Rentabilidad", q:"¿Cuánto dinero necesito para emprender con helados?", a:`<p>Si ya cuentas con una máquina de helado suave, la inversión inicial baja considerablemente y puedes empezar con un local pequeño o un punto tipo isla. Necesitarás:</p><ul><li>Local pequeño y adecuaciones eléctricas.</li><li>Insumos y empaques.</li><li>Capital operativo inicial.</li></ul><p style="margin-top:10px">En mezclas puedes iniciar con una caja de 20 bolsas: la línea <strong>Tradicional</strong> rinde aprox. 1.600 conos de 70 g (ideal para volumen) y la línea <strong>Premium</strong> rinde aprox. 1.000 conos de 70 g (mayor cremosidad y percepción premium).</p>`},
+  {tag:"Rentabilidad", q:"¿Por qué es rentable el negocio del helado suave?", a:`<p>Tiene alta rotación y consumo diario. La rentabilidad depende de:</p><ul><li>Una buena ubicación.</li><li>Un alto volumen de ventas.</li><li>Poco desperdicio.</li><li>El control del gramaje.</li><li>El margen en toppings y adicionales.</li></ul>`},
+  {tag:"Operación", q:"¿Cuáles son los 5 errores más comunes al iniciar?", a:`<ul><li><strong>Mala ubicación del punto:</strong> reduce el flujo de clientes.</li><li><strong>No controlar el gramaje:</strong> los conos más grandes de lo establecido generan pérdidas silenciosas.</li><li><strong>Subestimar el consumo eléctrico:</strong> puede generar sobrecostos y fallas técnicas.</li><li><strong>Manejar mal la mezcla:</strong> los errores de refrigeración o dilución afectan la textura, la cremosidad y el rendimiento.</li><li><strong>Competir solo por precio:</strong> reduce las ganancias y dificulta crecer como marca.</li></ul><p style="margin-top:10px">El éxito está en la presentación, la rapidez, los toppings, la experiencia del cliente y la imagen visual.</p>`},
+  {tag:"Mezclas", q:"¿Cuál es la diferencia entre la mezcla Tradicional y la Premium?", a:`<ul><li><strong>Tradicional:</strong> se mezcla con 5 litros de leche y rinde aprox. 80 conos de 70 g. Ideal para volumen.</li><li><strong>Premium:</strong> se mezcla con 2,5 litros de agua o de agua con leche y rinde aprox. 50 conos de 70 g, con mayor cremosidad y textura.</li></ul><p style="margin-top:10px">Ambas líneas se preparan en licuadora, con batidora de mano o directamente en la máquina.</p>`},
   {tag:"Preparación", q:"¿Cuál es el secreto de un helado realmente cremoso?", a:`<p>La temperatura es clave: el helado suave debe servirse aproximadamente entre −5 °C y −7 °C. Si la temperatura es inestable, el producto puede cristalizarse, perder suavidad o derretirse más rápido.</p><p style="margin-top:10px">Además, la mezcla debe mantenerse refrigerada y prepararse correctamente: una mala dilución o los cambios de temperatura afectan la viscosidad, el rendimiento, la estabilidad, la textura y la cremosidad.</p>`},
-  {tag:"Imagen de marca", q:"¿Cómo hago que mi negocio se vea premium?", a:`<ul><li><strong>Invierte primero en imagen:</strong> un local pequeño pero limpio, iluminado y bien diseñado transmite más valor.</li><li><strong>Mejora la presentación:</strong> vasos personalizados, cucharas resistentes, conos de buena calidad y toppings llamativos.</li><li><strong>Trabaja tu marca:</strong> logo, uniformes y redes sociales.</li><li><strong>Vende una experiencia, no solo un helado:</strong> atención, rapidez, presentación y ambiente.</li></ul>`},
-  {tag:"Sabores", q:"¿Cuáles son los sabores más vendidos?", a:`<p>Todos nuestros sabores tienen excelente aceptación, pero los más pedidos por nuestros clientes son <strong>Vainilla, Yogurt Natural, Arequipe y Chocolate</strong>.</p>`},
+  {tag:"Ventas", q:"¿Cómo hago que mi negocio se vea premium?", a:`<ul><li><strong>Invierte primero en imagen:</strong> un local pequeño pero limpio, iluminado y bien diseñado transmite más valor.</li><li><strong>Mejora la presentación:</strong> vasos personalizados, cucharas resistentes, conos de buena calidad y toppings llamativos.</li><li><strong>Trabaja tu marca:</strong> logo, uniformes y redes sociales.</li><li><strong>Vende una experiencia, no solo un helado:</strong> atención, rapidez, presentación y ambiente.</li></ul>`},
+  {tag:"Ventas", q:"¿Cuáles son los sabores más vendidos?", a:`<p>Todos nuestros sabores tienen excelente aceptación, pero los más pedidos por nuestros clientes son <strong>Vainilla, Yogurt Natural, Arequipe y Chocolate</strong>.</p>`},
 ];
 
 /* =====================================================
@@ -1650,6 +2023,49 @@ const money = n => '$' + n.toLocaleString('es-CO');
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const keyOf = p => p.name + '|' + p.unit;
 const waLink = text => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`;
+const prodByKey = k => PRODUCTS.find(p => keyOf(p) === k);
+
+// El carrito guardado se valida contra el catálogo: solo referencias que existen,
+// cantidades enteras entre 1 y 999 y el precio vigente (no el guardado).
+function cleanItems(raw, asQty){
+  const out = {};
+  Object.entries(raw && typeof raw === 'object' ? raw : {}).forEach(([k, x]) => {
+    const i = PRODUCTS.findIndex(p => keyOf(p) === k);
+    const q = Math.floor(Number(asQty ? x : x && x.qty));
+    if(i < 0 || !(q > 0)) return;
+    const p = PRODUCTS[i], qty = Math.min(q, 999);
+    out[k] = asQty ? qty : {name:p.name, unit:p.unit, price:p.price, qty, i};
+  });
+  return out;
+}
+cart = cleanItems(cart, false);
+
+/* Promoción 20 + 1 */
+const isEligible = p => !!p && PROMO.eligible.includes(p.cat) && p.price != null;
+const promoGifts = n => Math.floor(Math.max(0, Math.floor(n) || 0) / PROMO.every);
+function promoState(n){
+  n = Math.max(0, Math.floor(n) || 0);
+  const r = n % PROMO.every;
+  return {eligible:n, gifts:promoGifts(n), missing:PROMO.every - r, pct:r / PROMO.every * 100};
+}
+// Suma solo bolsas compradas de líneas elegibles (map: clave → {qty} o clave → número).
+function eligibleIn(map){
+  return Object.entries(map).reduce((s, [k, x]) => s + (isEligible(prodByKey(k)) ? (typeof x === 'number' ? x : x.qty) : 0), 0);
+}
+const bagsWord = n => n === 1 ? 'bolsa' : 'bolsas';
+function promoLine(st){
+  if(!st.eligible) return `Por cada ${PROMO.every} bolsas de mezcla, recibes 1 bolsa adicional.`;
+  const g = st.gifts ? `Ya tienes ${st.gifts} ${st.gifts === 1 ? 'bolsa adicional' : 'bolsas adicionales'}. ` : '';
+  return `${g}Te ${st.missing === 1 ? 'falta' : 'faltan'} ${st.missing} ${bagsWord(st.missing)} para ${st.gifts ? 'la siguiente' : 'tu bolsa adicional'}.`;
+}
+function promoMeterHTML(st, compact){
+  return `<div class="pmeter${compact ? ' sm' : ''}">
+    <div class="pm-top"><span class="pm-badge">20 + 1</span><b>${st.eligible} ${bagsWord(st.eligible)} ${compact ? 'que cuentan' : 'de mezcla que cuentan'}</b>${st.gifts ? `<span class="pm-gift">${giftIcon}+${st.gifts} ${st.gifts === 1 ? 'adicional' : 'adicionales'}</span>` : ''}</div>
+    <div class="pm-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${PROMO.every}" aria-valuenow="${st.eligible % PROMO.every}" aria-label="Progreso hacia la siguiente bolsa adicional"><i style="width:${st.pct}%"></i></div>
+    <p class="pm-txt">${promoLine(st)}</p>
+  </div>`;
+}
+const giftIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"/><path d="M7.5 8a2.5 2.5 0 0 1 0-5C10 3 12 8 12 8s2-5 4.5-5a2.5 2.5 0 0 1 0 5"/></svg>';
 
 /* =====================================================
    COLORES POR SABOR
@@ -2624,6 +3040,7 @@ function renderProducts(resetScroll){
         <div class="meta">${esc(meta)}</div>
         ${p.quote ? '<div class="price quote">Precio por WhatsApp</div>' : `<div class="price">${money(p.price)}<small>COP</small></div>`}
         ${unitLine ? `<div class="unit">${esc(unitLine)}</div>` : ''}
+        ${isEligible(p) ? '<span class="tag20 card20">Cuenta para 20 + 1</span>' : ''}
         <div class="card-cta">${ctaHTML(i, qty)}</div>
       </div>
     </article>`;
@@ -2638,8 +3055,7 @@ function ctaHTML(i, qty){
 }
 function refreshCard(i){
   const p = PRODUCTS[i];
-  const card = $(`.card[data-key="${CSS.escape(keyOf(p))}"]`);
-  if(card) $('.card-cta', card).innerHTML = ctaHTML(i, cart[keyOf(p)]?.qty || 0);
+  $$(`[data-key="${CSS.escape(keyOf(p))}"] .card-cta`).forEach(el => el.innerHTML = ctaHTML(i, cart[keyOf(p)]?.qty || 0));
   if(qvIndex === i) renderQuickBuy();
 }
 
@@ -2734,7 +3150,12 @@ function openQuick(i){
   else if(p.cat === 'Vending') specs += `<div><small>Uso</small><b>Máquinas vending</b></div><div class="wide"><small>Descripción</small><b>Bebida en polvo para máquinas dispensadoras.</b></div>`;
   else specs += `<div><small>Línea</small><b>Limpieza</b></div><div class="wide"><small>Uso</small><b>Para lavar, sanitizar y mantener tu máquina y tu punto de venta.</b></div>`;
   if(LB && LB.yield && LINE_MATH[p.cat]) specs += `<div class="wide"><small>Te cuesta cada cono</small><b>Entre $600 y $700 con todo incluido: mezcla, leche o agua, cono, servilleta, luz, agua y mano de obra.</b></div>`;
-  $('#qvInfo').innerHTML = `${tag}<h3 id="qvTitle">${esc(p.name)}</h3>${p.quote ? '<div class="price quote">Precio por WhatsApp</div>' : `<div class="price">${money(p.price)}<small>COP</small></div>`}<div class="qv-specs">${specs}</div><div class="qv-buy" id="qvBuy"></div>`;
+  const fl = productFlavors(p);
+  const rel = PRODUCTS.map((q, j) => ({q, j})).filter(({q, j}) => j !== i && q.cat !== 'Limpieza' && (fl.length ? productFlavors(q).some(x => fl.includes(x)) : q.cat === p.cat)).slice(0, 4);
+  const promoTxt = isEligible(p)
+    ? `<div class="qv-promo">${giftIcon}<span><b>Cuenta para la promoción 20 + 1.</b> Por cada 20 bolsas de mezcla recibes 1 adicional.</span></div>`
+    : p.cat === 'Limpieza' ? '<p class="qv-nopromo">Los productos de limpieza no cuentan para la promoción 20 + 1.</p>' : '';
+  $('#qvInfo').innerHTML = `${tag}<h3 id="qvTitle">${esc(p.name)}</h3>${p.quote ? '<div class="price quote">Precio por WhatsApp</div>' : `<div class="price">${money(p.price)}<small>COP</small></div>`}<p class="qv-desc">${esc(L.intro)}</p>${promoTxt}<div class="qv-specs">${specs}</div><div class="qv-buy" id="qvBuy"></div>${rel.length ? `<div class="qv-rel"><small>Referencias relacionadas</small><div>${rel.map(({q, j}) => `<button onclick="openQuick(${j})">${esc(q.name)}<span>${esc(LINES[q.cat].label)}</span></button>`).join('')}</div></div>` : ''}`;
   renderQuickBuy();
   $('#qvOverlay').classList.add('on'); modal.classList.add('on');
   document.body.style.overflow = 'hidden';
@@ -2793,6 +3214,8 @@ const calc = {
   precio: 4000,
   dias: 26,
   costo: 650,
+  rinde: 80,
+  fijos: 0,
 };
 const COST_MIN = 400, COST_MAX = 1200, COST_TYP = [600, 700];
 
@@ -2802,15 +3225,18 @@ function calcMath(){
   const costo = calc.costo;
   const util = calc.precio - costo;
   const conosMes = calc.conosDia * calc.dias;
-  const bolsasMes = Math.ceil(conosMes / L.conos);
+  const rinde = Math.max(1, calc.rinde || L.conos);
+  const bolsasMes = Math.ceil(conosMes / rinde);
   return {
-    p, L, costo, util,
+    p, L, costo, util, rinde,
     margen: calc.precio > 0 ? util / calc.precio : 0,
     conosMes,
     ingresos: conosMes * calc.precio,
-    neta: conosMes * util,
+    neta: conosMes * util - calc.fijos,
     bolsasMes,
     costoBolsas: bolsasMes * p.price,
+    mezclaCono: p.price / rinde,
+    regalos: isEligible(p) ? promoGifts(bolsasMes) : 0,
   };
 }
 
@@ -2823,6 +3249,8 @@ function renderCalcControls(){
   $('#calcPrecio').value = calc.precio.toLocaleString('es-CO');
   $('#calcCosto').value = calc.costo;
   $('#calcDias').value = calc.dias;
+  $('#calcRinde').value = calc.rinde;
+  $('#calcFijos').value = calc.fijos.toLocaleString('es-CO');
   const r = $('#calcCosto');
   const a = (COST_TYP[0] - COST_MIN) / (COST_MAX - COST_MIN) * 100, b = (COST_TYP[1] - COST_MIN) / (COST_MAX - COST_MIN) * 100;
   r.style.setProperty('--ba', a + '%'); r.style.setProperty('--bb', b + '%');
@@ -2841,7 +3269,10 @@ function renderCalc(){
   const hero = $('#calcHero');
   hero.querySelector('.val').textContent = money(Math.round(m.neta));
   hero.querySelector('.val').classList.toggle('neg', m.neta < 0);
-  hero.querySelector('.sub').textContent = `Con ${calc.conosDia} conos al día durante ${calc.dias} días, ya descontado todo lo que te cuesta cada cono.`;
+  hero.querySelector('.sub').textContent = `Con ${calc.conosDia} conos al día durante ${calc.dias} días, ya descontado lo que te cuesta cada cono${calc.fijos ? ` y ${money(calc.fijos)} de gastos fijos` : ''}.`;
+  $$('#conosQuick button').forEach(b => b.classList.toggle('on', +b.dataset.v === calc.conosDia));
+  $('#tileMezcla').textContent = money(Math.round(m.mezclaCono));
+  $('#tileMezclaSub').textContent = `bolsa de ${money(m.p.price)} ÷ ${m.rinde} conos`;
   const badge = $('#calcBadge');
   badge.className = 'pill-good' + (pos ? '' : ' pill-bad');
   badge.innerHTML = pos
@@ -2878,10 +3309,9 @@ function renderCalc(){
 
   /* Pedido sugerido */
   $('#orderQty').textContent = `${m.bolsasMes} ${m.bolsasMes === 1 ? 'bolsa' : 'bolsas'} de ${m.p.name} al mes`;
-  $('#orderSub').textContent = `${money(m.costoBolsas)} · rinde ${(m.bolsasMes * m.L.conos).toLocaleString('es-CO')} conos, suficiente para ${calc.conosDia} al día.`;
+  $('#orderSub').textContent = `${money(m.costoBolsas)} · rinde ${(m.bolsasMes * m.rinde).toLocaleString('es-CO')} conos, suficiente para ${calc.conosDia} al día.${m.regalos ? ` Con la promoción 20 + 1 recibes ${m.regalos} ${m.regalos === 1 ? 'bolsa adicional' : 'bolsas adicionales'}.` : ''}`;
   $('#orderBtn').onclick = ev => { addMany([{i:calc.prod, qty:m.bolsasMes}], ev); };
 
-  renderKits(m);
 }
 
 /* Tooltip de la barra */
@@ -2904,58 +3334,10 @@ function renderCalc(){
 })();
 
 /* =====================================================
-   KITS PARA ARRANCAR
+   UTILIDADES DE PEDIDO
    ===================================================== */
 const findP = (name, unit) => PRODUCTS.findIndex(p => p.name === name && (!unit || p.unit === unit));
 const LIMPIEZA = [[findP('Jabón Líquido Neutro Biodegradable', '1 L'), 1], [findP('Sanitizante'), 1]];
-const KITS = [
-  {id:'arranque', name:'Kit Arranque', c:'#63c2ed', feat:true,
-   for:'Para tu primer punto de helado suave: una caja completa de la línea Tradicional.',
-   items:[[findP('Vainilla'),5],[findP('Arequipe'),5],[findP('Chocolate'),5],[findP('Fresa'),5], ...LIMPIEZA],
-   bullets:['20 bolsas de 1000 g, 4 sabores de alta rotación','Jabón neutro y sanitizante para tu máquina','La línea de mejor rendimiento por bolsa']},
-  {id:'premium', name:'Kit Premium', c:'#f3cf7a',
-   for:'Para posicionarte con un producto más cremoso y venderlo más caro.',
-   items:[[findP('Vainilla Premium'),3],[findP('Arequipe Premium'),3],[findP('Chocolate Premium'),2],[findP('Fresa Premium'),2], ...LIMPIEZA],
-   bullets:['10 bolsas de 1000 g de la línea Premium','Se prepara con agua: no gastas en leche','Jabón neutro y sanitizante incluidos']},
-  {id:'yogurt', name:'Kit Yogurt', c:'#a3c152',
-   for:'Para sumar yogurt helado y atraer al público que busca algo más liviano.',
-   items:[[findP('Yogurt Natural'),4],[findP('Yogurt Fresa'),2],[findP('Yogurt Mora'),2],[findP('Yogurt Maracuyá'),2], ...LIMPIEZA],
-   bullets:['10 bolsas de 1000 g de la línea Yogurt','Natural más tres sabores de fruta','Jabón neutro y sanitizante incluidos']},
-];
-function kitMath(kit){
-  let inv = 0, mezcla = 0, conos = 0, bolsas = 0;
-  kit.items.forEach(([i, q]) => {
-    if(i < 0) return;
-    const p = PRODUCTS[i];
-    inv += p.price * q;
-    const L = LINE_MATH[p.cat];
-    if(L){ mezcla += p.price * q; conos += L.conos * q; bolsas += q; }
-  });
-  return {inv, mezcla, conos, bolsas};
-}
-function renderKits(m){
-  const precio = calc.precio;
-  $('#kitGrid').innerHTML = KITS.map(k => {
-    const km = kitMath(k);
-    return `<article class="kit${k.feat ? ' feat' : ''}" style="--kc:${k.c}">
-      ${k.feat ? '<span class="ribbon-tag">Recomendado</span>' : ''}
-      <h3>${k.name}</h3>
-      <p class="kfor">${k.for}</p>
-      <div class="kprice">${money(km.inv)}<small>COP</small></div>
-      <div class="kunit">${km.bolsas} bolsas · rinde ${km.conos.toLocaleString('es-CO')} conos de 70 g</div>
-      <ul>${k.bullets.map(b => `<li>${b}</li>`).join('')}</ul>
-      <div class="kmath">
-        <div><span>Ventas a ${money(precio)} por cono</span><b>${money(km.conos * precio)}</b></div>
-        <div class="hi"><span>Te quedan, con todo incluido</span><b>${money(km.conos * Math.max(0, precio - calc.costo))}</b></div>
-      </div>
-      <button class="btn btn-primary" onclick="addKit('${k.id}', event)">Agregar kit al pedido</button>
-    </article>`;
-  }).join('');
-}
-function addKit(id, ev){
-  const k = KITS.find(x => x.id === id);
-  if(k) addMany(k.items.map(([i, qty]) => ({i, qty})), ev, `${k.name} quedó en tu pedido`);
-}
 function addMany(list, ev, msg){
   let n = 0, last = null;
   list.forEach(({i, qty}) => {
@@ -3001,10 +3383,20 @@ function cartTotals(){
     qty: items.reduce((s,[,x]) => s + x.qty, 0),
     total: items.reduce((s,[,x]) => s + x.qty * (x.price || 0), 0),
     quoteQty: items.reduce((s,[,x]) => s + (x.price == null ? x.qty : 0), 0),
+    promo: promoState(eligibleIn(cart)),
   };
 }
+let lastPromo = null;
+function promoNudge(st){
+  const prev = lastPromo; lastPromo = st;
+  if(!prev || st.eligible <= prev.eligible) return;
+  if(st.gifts > prev.gifts) showToast(st.gifts === 1 ? '¡Desbloqueaste 1 bolsa adicional sin costo!' : `¡Ya son ${st.gifts} bolsas adicionales sin costo!`);
+  else if(st.missing <= 5 && prev.missing > 5) showToast(`Te ${st.missing === 1 ? 'falta' : 'faltan'} ${st.missing} ${bagsWord(st.missing)} para tu bolsa adicional`);
+}
 function renderCart(bump){
-  const {items, qty, total, quoteQty} = cartTotals();
+  const {items, qty, total, quoteQty, promo} = cartTotals();
+  promoNudge(promo);
+  renderPromoLive(promo);
   const badge = $('#cartCount');
   badge.textContent = qty;
   badge.classList.toggle('on', qty > 0);
@@ -3028,7 +3420,12 @@ function renderCart(bump){
     </div>`;
     return;
   }
-  box.innerHTML = items.map(([k,x]) => {
+  const giftRow = promo.gifts ? `<div class="line-item gift">
+      <span class="sw">${giftIcon}</span>
+      <div><b>${promo.gifts === 1 ? 'Bolsa adicional' : 'Bolsas adicionales'} de regalo</b><small>Promoción 20 + 1 · sin costo</small></div>
+      <div class="gift-q">× ${promo.gifts}</div>
+    </div>` : '';
+  box.innerHTML = promoMeterHTML(promo, true) + items.map(([k,x]) => {
     const p = PRODUCTS.find(pp => keyOf(pp) === k) || {name:x.name, cat:''};
     const [c1,c2] = flavor(p);
     return `<div class="line-item" style="--c1:${c1};--c2:${c2}">
@@ -3038,7 +3435,13 @@ function renderCart(bump){
         : `<small>${esc(x.unit)} · ${money(x.price)} c/u</small><br><small style="color:var(--text)">${money(x.price*x.qty)}</small>`}</div>
       <div class="mini-step"><button onclick="changeQty('${esc(k).replace(/'/g,"\\'")}',-1)" aria-label="Quitar uno">−</button><span>${x.qty}</span><button onclick="changeQty('${esc(k).replace(/'/g,"\\'")}',1)" aria-label="Agregar uno">+</button></div>
     </div>`;
-  }).join('');
+  }).join('') + giftRow + suggestHTML();
+}
+// Complementos: insumos de limpieza que aún no están en el pedido (no cuentan para 20 + 1).
+function suggestHTML(){
+  const list = LIMPIEZA.map(([i]) => i).filter(i => i >= 0 && !cart[keyOf(PRODUCTS[i])]);
+  if(!list.length) return '';
+  return `<div class="suggest"><h4>Complementa tu pedido</h4>${list.map(i => { const p = PRODUCTS[i]; return `<div class="sg-row"><div><b>${esc(p.name)}</b><small>${esc(p.unit)} · ${money(p.price)}</small></div><button class="add sm" onclick="addToCart(${i}, event)">+ Agregar</button></div>`; }).join('')}</div>`;
 }
 function updateMbar(qty, total, quoteQty){
   const bar = $('#mbar');
@@ -3081,27 +3484,37 @@ function greeting(){
   return h < 12 ? 'Buenos días' : h < 19 ? 'Buenas tardes' : 'Buenas noches';
 }
 function orderMessage(){
-  const {items, total, quoteQty} = cartTotals();
+  const {items, total, quoteQty, promo} = cartTotals();
   if(!items.length) return '';
-  const name = ($('#cName') ? $('#cName').value : '').trim();
-  const city = ($('#cCity') ? $('#cCity').value : '').trim();
+  const val = id => ($('#' + id) ? $('#' + id).value : '').trim();
+  const name = val('cName'), city = val('cCity'), obs = val('cObs');
   const units = items.reduce((s,[,x]) => s + x.qty, 0);
-  let m = `${greeting()}, equipo de Gelato Mix.\n\n`;
-  m += name ? `Mi nombre es ${name}. ` : '';
-  m += `Estoy interesado(a) en realizar el siguiente pedido desde su catálogo web:\n\n`;
-  items.forEach(([,x], n) => {
-    m += `${n + 1}. *${x.name}*${x.unit ? ' · ' + x.unit : ''}\n`;
+  let m = `${greeting()}, equipo de Gelato Mix.\n`;
+  m += `Quiero hacer el siguiente pedido desde su catálogo web.\n\n`;
+  m += `*Cliente*\nNombre: ${name || '(por confirmar)'}\nCiudad de entrega: ${city || '(por confirmar)'}\n\n`;
+  m += `*Productos*\n`;
+  items.forEach(([k, x], n) => {
+    const p = prodByKey(k), line = p && LINES[p.cat] ? LINES[p.cat].label : '';
+    m += `${n + 1}. *${x.name}*${line ? ' · ' + line : ''}${x.unit ? ' · ' + x.unit : ''}\n`;
     m += x.price == null
       ? `    ${x.qty} ${x.qty === 1 ? 'unidad' : 'unidades'} · precio por confirmar\n`
       : `    ${x.qty} × ${money(x.price)} = ${money(x.qty * x.price)}\n`;
   });
+  if(promo.eligible){
+    m += `\n*Promoción 20 + 1*\n`;
+    m += `Bolsas que cuentan: ${promo.eligible}\n`;
+    m += promo.gifts
+      ? `Bolsas adicionales de regalo: ${promo.gifts} (sin costo)\n`
+      : `Bolsas adicionales: 0 (me faltan ${promo.missing} para la primera)\n`;
+  }
   m += `\n*Resumen*\n`;
-  m += `Productos: ${units} ${units === 1 ? 'unidad' : 'unidades'}\n`;
-  m += `Total estimado: *${money(total)} COP*`;
+  m += `Productos: ${units} ${units === 1 ? 'unidad' : 'unidades'}`;
+  if(promo.gifts) m += ` + ${promo.gifts} de regalo`;
+  m += `\nTotal estimado: *${money(total)} COP*`;
   if(quoteQty) m += `\n+ ${quoteQty} ${quoteQty === 1 ? 'bolsa' : 'bolsas'} Sin Azúcar por cotizar`;
-  m += `\nEnvío: por cotizar${city ? ' a ' + city : ''}\n\n`;
-  if(!city) m += `Ciudad de entrega: (por confirmar)\n\n`;
-  m += `¿Me confirman disponibilidad, valor del envío y medios de pago para proceder? Quedo atento(a).\n\nMuchas gracias.`;
+  m += `\nEnvío: por cotizar${city ? ' a ' + city : ''}\n`;
+  if(obs) m += `\n*Observaciones*\n${obs}\n`;
+  m += `\n¿Me confirman disponibilidad, valor del envío y medios de pago para proceder? Quedo atento(a).\n\nMuchas gracias.`;
   return m;
 }
 function waURL(){
@@ -3370,11 +3783,11 @@ function countTo(el, to, dur=1400){
 document.addEventListener('keydown', e => { if(e.key === 'Escape'){ closeQuick(); toggleCart(false); closeAuth(); toggleMenu(false); closeAccMenu(); } });
 
 /* Barra de navegación y enlace activo */
-const sections = ['catalogo','kits','rentabilidad','preparacion','maquinas','ruta','academia','preguntas'].map(id => document.getElementById(id));
+const sections = ['inicio','mezclas','promo','diferencias','catalogo','kits','rentabilidad','academia','preparacion','preguntas','contacto','maquinas','ruta'].map(id => document.getElementById(id)).filter(el => el && !el.hidden);
 function onScroll(){
   $('#nav').classList.toggle('scrolled', scrollY > 20);
   let cur = '';
-  sections.forEach(s => { if(s.getBoundingClientRect().top < 140) cur = s.id; });
+  sections.forEach(s => { if(s.getBoundingClientRect().top < 180) cur = s.id; });
   $$('#navLinks a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
 }
 addEventListener('scroll', onScroll, {passive:true});
@@ -3388,6 +3801,236 @@ const io = new IntersectionObserver(entries => entries.forEach(en => {
 $$('.reveal').forEach(el => io.observe(el));
 
 /* =====================================================
+   IMÁGENES DE LAS BOLSAS — se dibuja la etiqueta real de cada referencia
+   ===================================================== */
+const bagCache = new Map();
+let bagReady = null;
+function paintBagImgs(root){
+  if(!bagReady){
+    if(!flatLogo.getAttribute('src')) flatLogo.src = LOGOW;
+    bagReady = Promise.all([
+      flatLogo.decode ? flatLogo.decode().catch(() => {}) : null,
+      document.fonts ? document.fonts.load('40px "Lilita One"').catch(() => {}) : null,
+      document.fonts ? document.fonts.load('600 20px Manrope').catch(() => {}) : null,
+    ]);
+  }
+  bagReady.then(() => {
+    const imgs = $$('img[data-bag]:not([src])', root || document);
+    let k = 0;
+    (function step(){
+      const t0 = performance.now();
+      while(k < imgs.length && performance.now() - t0 < 12){
+        const img = imgs[k++], i = +img.dataset.bag;
+        if(!PRODUCTS[i]) continue;
+        if(!bagCache.has(i)){
+          const c = document.createElement('canvas'); c.width = 300; c.height = 352;
+          paintFront(c, PRODUCTS[i], flatLogo);
+          bagCache.set(i, c.toDataURL('image/webp', .86));
+        }
+        img.src = bagCache.get(i);
+      }
+      if(k < imgs.length) requestAnimationFrame(step);
+    })();
+  });
+}
+const arrowSm = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const cleanIcon = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6v4H9z"/><path d="M8 7h8l1 3v10a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1V10z"/><path d="M10 13h4M10 16h4"/></svg>';
+const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const goTo = id => document.getElementById(id).scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'});
+
+/* =====================================================
+   LÍNEAS DE MEZCLA, MÁS PEDIDOS Y COMPARACIÓN
+   ===================================================== */
+const CAT_ORDER = ['Tradicionales', 'Premium', 'Yogurt', 'Sin Azúcar', 'Vending', 'Limpieza'];
+// Bolsa que representa cada línea en las tarjetas (si no existe, se usa la primera de la línea).
+const CAT_SAMPLE = {Tradicionales:'Fresa', Premium:'Chocolate Premium', Yogurt:'Yogurt Natural', 'Sin Azúcar':'Mora Sin Azúcar'};
+const catSample = cat => { const j = PRODUCTS.findIndex(p => p.cat === cat && p.name === CAT_SAMPLE[cat]); return j >= 0 ? j : PRODUCTS.findIndex(p => p.cat === cat); };
+function priceRange(cat){
+  const ps = PRODUCTS.filter(p => p.cat === cat && p.price != null).map(p => p.price);
+  return ps.length ? [Math.min(...ps), Math.max(...ps)] : null;
+}
+function goCategory(cat){ setCategory(cat); goTo('catalogo'); }
+function renderCats(){
+  $('#catGrid').innerHTML = CAT_ORDER.filter(c => LINES[c]).map(cat => {
+    const L = LINES[cat], r = priceRange(cat), n = PRODUCTS.filter(p => p.cat === cat).length;
+    const i = catSample(cat);
+    return `<button class="cat" style="--c:${L.color}" data-cat="${esc(cat)}">
+      <span class="cat-img">${cat === 'Limpieza' ? cleanIcon : `<img data-bag="${i}" alt="">`}</span>
+      <span class="cat-body">
+        <span class="cat-top"><b>${esc(L.label)}</b>${PROMO.eligible.includes(cat) ? '<span class="tag20">20 + 1</span>' : ''}</span>
+        <span class="cat-intro">${esc(L.intro)}</span>
+        <span class="cat-meta">${n} ${n === 1 ? 'referencia' : 'referencias'} · ${r ? 'desde ' + money(r[0]) : 'precio por WhatsApp'}</span>
+        <span class="cat-go">Ver sabores ${arrowSm}</span>
+      </span>
+    </button>`;
+  }).join('');
+  $$('#catGrid .cat').forEach(b => b.onclick = () => goCategory(b.dataset.cat));
+}
+function renderBest(){
+  const list = BEST.map(n => PRODUCTS.findIndex(p => p.name === n)).filter(i => i >= 0);
+  $('#bestRow').innerHTML = list.map(i => {
+    const p = PRODUCTS[i], L = LINES[p.cat], [c1, c2] = flavor(p);
+    return `<article class="bcard" style="--c1:${c1};--c2:${c2}" data-key="${esc(keyOf(p))}">
+      <button class="bc-img" onclick="openQuick(${i})" aria-label="Ver la ficha de ${esc(p.name)}"><img data-bag="${i}" alt="Bolsa de ${esc(p.name)}, línea ${esc(L.label)}"></button>
+      <div class="bc-body">
+        <small style="color:${L.color}">${esc(L.label)}</small>
+        <b>${esc(p.name)}</b>
+        <span class="bc-price">${money(p.price)} <small>COP</small></span>
+        ${isEligible(p) ? '<span class="tag20">Cuenta para 20 + 1</span>' : ''}
+        <div class="card-cta">${ctaHTML(i, cart[keyOf(p)]?.qty || 0)}</div>
+      </div>
+    </article>`;
+  }).join('');
+}
+function renderCompare(){
+  $('#cmpGrid').innerHTML = ['Tradicionales', 'Premium'].map(cat => {
+    const L = LINES[cat], LB = LINE_BAG[cat], LM = LINE_MATH[cat], r = priceRange(cat), n = PRODUCTS.filter(p => p.cat === cat).length;
+    const i = catSample(cat);
+    const rows = [
+      ['Preparación', 'Con ' + LB.liq],
+      ['Rendimiento', `≈ ${LM.conos} conos de 70 g por bolsa`],
+      ['Precio por bolsa', r[0] === r[1] ? money(r[0]) : `${money(r[0])} a ${money(r[1])}`],
+      ['Mezcla por cono', `desde ${money(Math.round(r[0] / LM.conos))}`],
+      ['Sabores', `${n} sabores`],
+    ];
+    return `<article class="cmp-card${cat === 'Premium' ? ' prem' : ''}" style="--c:${L.color}">
+      <div class="cmp-head"><img data-bag="${i}" alt=""><div>${PROMO.eligible.includes(cat) ? '<span class="tag20">Cuenta para 20 + 1</span>' : ''}<h3>${esc(L.label)}</h3><p>${esc(L.intro)}</p></div></div>
+      <dl>${rows.map(([a, b]) => `<div><dt>${a}</dt><dd>${esc(b)}</dd></div>`).join('')}</dl>
+      <button class="btn ${cat === 'Premium' ? 'btn-ghost' : 'btn-primary'}" onclick="goCategory('${cat}')">Ver sabores ${esc(L.label)}</button>
+    </article>`;
+  }).join('');
+}
+function renderPromoLive(st){
+  const box = $('#promoLive'); if(box) box.innerHTML = promoMeterHTML(st, false);
+  const pb = $('#pbStatus');
+  if(pb) pb.textContent = !st.eligible ? '' : st.gifts
+    ? `Llevas ${st.eligible} · +${st.gifts} ${st.gifts === 1 ? 'adicional' : 'adicionales'}`
+    : `Llevas ${st.eligible} · te ${st.missing === 1 ? 'falta' : 'faltan'} ${st.missing}`;
+  if(boxReady) renderBoxSummary();
+}
+
+/* =====================================================
+   ARMA TU CAJA — constructor de cajas personalizadas
+   Cada bolsa conserva su referencia (línea, sabor, precio) hasta el pedido.
+   ===================================================== */
+const BOX_LINES = ['Tradicionales', 'Premium'];
+let box = {};
+try{ box = cleanItems(JSON.parse(store.get('gm_box') || '{}'), true); }catch(e){ box = {}; }
+Object.keys(box).forEach(k => { if(!BOX_LINES.includes(prodByKey(k).cat)) delete box[k]; });
+let boxTab = 'Tradicionales', boxStart = 'personal', boxReady = false;
+const saveBox = () => store.set('gm_box', JSON.stringify(box));
+function boxTotals(){
+  const items = Object.entries(box).map(([k, q]) => ({k, q, p:prodByKey(k), i:PRODUCTS.findIndex(p => keyOf(p) === k)})).filter(x => x.p);
+  return {items, bags:items.reduce((s, x) => s + x.q, 0), sub:items.reduce((s, x) => s + x.q * x.p.price, 0)};
+}
+function boxStep(i, d){
+  const p = PRODUCTS[i]; if(!p || !BOX_LINES.includes(p.cat)) return;
+  const k = keyOf(p), q = Math.max(0, Math.min(999, (box[k] || 0) + d));
+  if(q) box[k] = q; else delete box[k];
+  saveBox(); updateBoxTile(i); renderBoxTabs(); renderBoxSummary();
+}
+function boxRemove(i){ const k = keyOf(PRODUCTS[i]); delete box[k]; saveBox(); updateBoxTile(i); renderBoxTabs(); renderBoxSummary(); }
+function updateBoxTile(i){
+  const el = $(`#bGrid .b-item[data-i="${i}"]`); if(!el) return;
+  const q = box[keyOf(PRODUCTS[i])] || 0;
+  el.classList.toggle('picked', q > 0);
+  $('.b-step span', el).textContent = q;
+  $('.b-step button', el).disabled = !q;
+}
+function renderBoxTabs(){
+  $$('#bTabs [data-tab]').forEach(b => {
+    const on = b.dataset.tab === boxTab;
+    b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on));
+    const n = Object.entries(box).reduce((s, [k, q]) => s + (prodByKey(k).cat === b.dataset.tab ? q : 0), 0);
+    $('.bt-n', b).textContent = n || '';
+  });
+}
+function renderBoxGrid(){
+  renderBoxTabs();
+  const L = LINES[boxTab], LM = LINE_MATH[boxTab], LB = LINE_BAG[boxTab];
+  $('#bInfo').innerHTML = `<b>${esc(L.label)}:</b> cada bolsa de 1000 g se prepara con ${esc(LB.liq)} y rinde ≈ ${LM.conos} conos de 70 g.${boxStart === 'comenzar' ? ' Arriba están los sabores más pedidos.' : ''}`;
+  const list = PRODUCTS.map((p, i) => ({p, i})).filter(({p}) => p.cat === boxTab);
+  if(boxStart === 'comenzar') list.sort((a, b) => (isBest(b.p) ? 1 : 0) - (isBest(a.p) ? 1 : 0));
+  $('#bGrid').innerHTML = list.map(({p, i}) => {
+    const q = box[keyOf(p)] || 0, [c1, c2] = flavor(p);
+    return `<article class="b-item${q ? ' picked' : ''}${boxStart === 'comenzar' && isBest(p) ? ' hl' : ''}" data-i="${i}" style="--c1:${c1};--c2:${c2}">
+      ${isBest(p) ? '<span class="b-best">Más pedido</span>' : ''}
+      <img data-bag="${i}" alt="Bolsa de ${esc(p.name)}">
+      <div class="b-txt"><b>${esc(p.name)}</b><span>${money(p.price)}</span><small>${money(Math.round(p.price / LM.conos))} de mezcla por cono</small></div>
+      <div class="stepper b-step"><button onclick="boxStep(${i},-1)" aria-label="Quitar una bolsa de ${esc(p.name)}"${q ? '' : ' disabled'}>−</button><span aria-live="polite">${q}</span><button onclick="boxStep(${i},1)" aria-label="Agregar una bolsa de ${esc(p.name)}">+</button></div>
+    </article>`;
+  }).join('');
+  paintBagImgs($('#bGrid'));
+}
+function renderBoxSummary(){
+  const el = $('#bSum'); if(!el) return;
+  const t = boxTotals(), inCart = eligibleIn(cart), st = promoState(eligibleIn(box) + inCart);
+  const groups = BOX_LINES.map(cat => ({cat, rows:t.items.filter(x => x.p.cat === cat)})).filter(g => g.rows.length);
+  const wa = $('#fabWa svg') ? $('#fabWa svg').outerHTML : '';
+  el.innerHTML = `<div class="bs-head"><h3>Tu caja</h3><span>${t.bags} ${bagsWord(t.bags)}</span></div>
+    ${groups.length ? groups.map(g => `<div class="bs-group"><h4 style="color:${LINES[g.cat].color}">${esc(LINES[g.cat].label)} <small>· ${g.cat === 'Premium' ? 'con agua o agua con leche' : 'con leche'}</small></h4>
+      ${g.rows.map(x => `<div class="bs-row"><div><b>${esc(x.p.name)}</b><small>${x.q} × ${money(x.p.price)}</small></div><span>${money(x.q * x.p.price)}</span><button class="bs-x" onclick="boxRemove(${x.i})" aria-label="Quitar ${esc(x.p.name)} de la caja">×</button></div>`).join('')}</div>`).join('')
+      : '<p class="bs-empty">Agrega sabores con el botón +. Puedes cambiar entre Tradicional y Premium sin perder lo que elijas.</p>'}
+    <div class="bs-tot"><span>Bolsas</span><b>${t.bags}</b></div>
+    <div class="bs-tot big"><span>Subtotal</span><b>${money(t.sub)} <small>COP</small></b></div>
+    ${promoMeterHTML(st, true)}
+    ${inCart ? `<p class="bs-note">Incluye ${inCart} ${bagsWord(inCart)} que ya tienes en tu pedido.</p>` : ''}
+    <button class="btn btn-primary" id="boxAdd"${t.bags ? '' : ' disabled'}>Agregar mi caja al carrito</button>
+    <button class="btn btn-wa" id="boxWa"${t.bags || cartTotals().qty ? '' : ' disabled'}>${wa}Finalizar pedido por WhatsApp</button>
+    ${t.bags ? '<button class="link-btn" id="boxClear">Vaciar caja</button>' : ''}`;
+  $('#boxAdd').onclick = ev => boxToCart(ev, false);
+  $('#boxWa').onclick = ev => boxToCart(ev, true);
+  if($('#boxClear')) $('#boxClear').onclick = () => { box = {}; saveBox(); renderBoxGrid(); renderBoxSummary(); };
+  const bar = $('#bBar');
+  bar.hidden = !t.bags;
+  bar.innerHTML = `<span class="bb-t"><b>${t.bags} ${bagsWord(t.bags)} · ${money(t.sub)}</b><small>${st.gifts ? `+${st.gifts} ${st.gifts === 1 ? 'bolsa adicional' : 'bolsas adicionales'}` : `Te ${st.missing === 1 ? 'falta' : 'faltan'} ${st.missing} para 20 + 1`}</small></span><span class="bb-go">Ver caja</span>`;
+}
+// Pasa la caja al carrito con cada referencia por separado y, si se pide, abre WhatsApp.
+function boxToCart(ev, wa){
+  const list = boxTotals().items.map(x => ({i:x.i, qty:x.q}));
+  if(list.length){ addMany(list, ev, 'Tu caja quedó en el pedido'); box = {}; saveBox(); renderBoxGrid(); renderBoxSummary(); }
+  if(wa){ if(cartTotals().items.length){ toggleCart(true); openWhatsApp(); } return; }
+  toggleCart(true);
+}
+function initBuilder(){
+  $$('#boxStarts .start').forEach(b => b.onclick = () => {
+    boxStart = b.dataset.start; boxTab = 'Tradicionales';
+    $$('#boxStarts .start').forEach(x => x.classList.toggle('on', x === b));
+    $('#builder').classList.toggle('goal', boxStart === 'surtir');
+    renderBoxGrid(); renderBoxSummary(); goTo('builder');
+  });
+  $$('#bTabs [data-tab]').forEach(b => b.onclick = () => { boxTab = b.dataset.tab; renderBoxGrid(); });
+  $('#bBar').onclick = () => { $('#bSum').scrollIntoView({behavior: reduceMotion ? 'auto' : 'smooth', block:'start'}); $('#bSum').focus({preventScroll:true}); };
+  boxReady = true;
+  renderBoxGrid(); renderBoxSummary();
+}
+
+/* =====================================================
+   ACADEMIA POR TEMAS
+   ===================================================== */
+const ACA_ORDER = ['Preparación', 'Gramajes', 'Mezclas', 'Limpieza', 'Operación', 'Rentabilidad', 'Ventas'];
+function renderAcademia(tag){
+  const tags = ACA_ORDER.filter(t => ACADEMIA.some(a => a.tag === t));
+  $('#acaTabs').innerHTML = ['Todos', ...tags].map(t => `<button role="tab" aria-selected="${t === tag}" class="${t === tag ? 'on' : ''}" data-t="${esc(t)}">${esc(t)}</button>`).join('');
+  $$('#acaTabs button').forEach(b => b.onclick = () => renderAcademia(b.dataset.t));
+  const list = tag === 'Todos' ? ACADEMIA : ACADEMIA.filter(a => a.tag === tag);
+  $('#academiaList').innerHTML = accHTML(list, true); bindAcc($('#academiaList'));
+}
+
+/* Datos estructurados para buscadores (se generan de los datos del catálogo) */
+(function(){
+  const url = 'https://gelatomixprojectnew.vercel.app/';
+  const strip = h => String(h).replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+  const list = {'@context':'https://schema.org', '@type':'ItemList', name:'Mezclas para helado suave e insumos — Gelato Mix', itemListElement:PRODUCTS.map((p, n) => {
+    const item = {'@type':'Product', name:`${p.name} · ${LINES[p.cat].label} · ${p.unit}`, brand:{'@type':'Brand', name:'Gelato Mix'}, category:LINES[p.cat].label, description:LINES[p.cat].intro};
+    if(p.price != null) item.offers = {'@type':'Offer', price:p.price, priceCurrency:'COP', url};
+    return {'@type':'ListItem', position:n + 1, item};
+  })};
+  const faq = {'@context':'https://schema.org', '@type':'FAQPage', mainEntity:FAQS.map(f => ({'@type':'Question', name:f.q, acceptedAnswer:{'@type':'Answer', text:strip(f.a)}}))};
+  [list, faq].forEach(d => { const s = document.createElement('script'); s.type = 'application/ld+json'; s.textContent = JSON.stringify(d); document.head.appendChild(s); });
+})();
+
+/* =====================================================
    INICIO
    ===================================================== */
 $$('img[data-logo]').forEach(i => i.src = LOGO);
@@ -3395,7 +4038,7 @@ $$('img[data-logo]').forEach(i => i.src = LOGO);
 (function ribbon(){
   const flavors = [['Vainilla','#fff1dc'],['Arequipe','#e9b57a'],['Chocolate','#9a6243'],['Capuchino','#d7ae86'],['Fresa','#ff9cbf'],['Maracuyá','#ffd84a'],['Mango','#f5ba45'],['Lulo','#c6e46a'],['Limón','#9be07a'],['Mora','#b98ae8'],['Uva','#9a6bd6'],['Frutos Rojos','#ff6f95'],['Frutos Morados','#8a5bd0'],['Yogurt Natural','#f4f8ff']];
   const html = flavors.map(([n,c]) => `<span><i style="background:${c}"></i>${n}</span>`).join('');
-  $('#ribbon').innerHTML = html + html;
+  if($('#ribbon')) $('#ribbon').innerHTML = html + html;
 })();
 setTimeout(() => { if(!document.documentElement.classList.contains('pouch3d') && !flatMode){ flatMode = true; flatPouches(); } }, 5000);
 $('#searchInput').addEventListener('input', () => renderProducts(true));
@@ -3405,7 +4048,16 @@ $$('[data-count]').forEach(el => new IntersectionObserver(([en], o) => { if(en.i
 
 /* Calculadora */
 renderCalcControls();
-$('#calcProd').addEventListener('change', e => { calc.prod = +e.target.value; renderCalc(); });
+$('#calcProd').addEventListener('change', e => { calc.prod = +e.target.value; calc.rinde = LINE_MATH[PRODUCTS[calc.prod].cat].conos; $('#calcRinde').value = calc.rinde; renderCalc(); });
+$('#calcRinde').addEventListener('input', e => { const v = parseInt(e.target.value, 10); calc.rinde = isNaN(v) ? 0 : Math.min(200, Math.max(1, v)); renderCalc(); });
+$('#calcRinde').addEventListener('blur', e => { if(!calc.rinde || calc.rinde < 10) calc.rinde = LINE_MATH[PRODUCTS[calc.prod].cat].conos; e.target.value = calc.rinde; renderCalc(); });
+$('#calcFijos').addEventListener('input', e => {
+  const digits = e.target.value.replace(/\D/g, '').slice(0, 9);
+  calc.fijos = parseInt(digits || '0', 10);
+  e.target.value = digits ? calc.fijos.toLocaleString('es-CO') : '';
+  renderCalc();
+});
+$$('#conosQuick button').forEach(b => b.onclick = () => { calc.conosDia = +b.dataset.v; $('#calcConos').value = calc.conosDia; renderCalc(); });
 $('#calcConos').addEventListener('input', e => { calc.conosDia = +e.target.value; renderCalc(); });
 $('#calcCosto').addEventListener('input', e => { calc.costo = +e.target.value; renderCalc(); });
 $('#calcPrecio').addEventListener('input', e => {
@@ -3432,14 +4084,20 @@ $('#tblToggle').onclick = () => {
 };
 renderCalc();
 
-['cName','cCity'].forEach(id => { const el = $('#'+id); el.value = store.get('gm_'+id) || ''; el.addEventListener('input', () => { store.set('gm_'+id, el.value); renderMsgPreview(); }); });
+['cName','cCity','cObs'].forEach(id => { const el = $('#'+id); el.value = store.get('gm_'+id) || ''; el.addEventListener('input', () => { store.set('gm_'+id, el.value); renderMsgPreview(); }); });
 { const rc = $('.hero-stats b[data-count]'); if(rc) rc.dataset.count = PRODUCTS.length; }
 renderChips();
 renderFlavors();
 renderProducts();
+$$('[data-feature="machines"]').forEach(el => el.hidden = !SHOW_MACHINES);
+renderCats();
+renderBest();
+renderCompare();
+initBuilder();
 renderCart();
-renderMachines();
-$('#academiaList').innerHTML = accHTML(ACADEMIA, true); bindAcc($('#academiaList'));
+if(SHOW_MACHINES) renderMachines();
+renderAcademia('Todos');
+paintBagImgs();
 $('#faqList').innerHTML = accHTML(FAQS, false); bindAcc($('#faqList'));
 renderPrep('trad', false);
 setupVideo($('#heroVideo'));
@@ -3464,7 +4122,7 @@ if(!pouchOK && typeof flatPouches === 'function'){ flatMode = true; flatPouches(
 const stage = document.getElementById('mVisual');
 function webglOK(){ try{ const c = document.createElement('canvas'); return !!(window.WebGLRenderingContext && (c.getContext('webgl2') || c.getContext('webgl'))); }catch(e){ return false; } }
 
-if(stage && webglOK()) init();
+if(stage && SHOW_MACHINES && webglOK()) init();
 
 function init(){
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -3999,9 +4657,9 @@ function init(){
 <script type="module">
 /* =====================================================
    HERO 3D — Cómo funciona una máquina de helado suave
-   2 tolvas (Vainilla y Chocolate) y 3 boquillas:
-   izquierda = Vainilla, derecha = Chocolate, centro = combinado (mixto).
-   Sirve un cono de cada uno y los tres quedan a la vista en sus soportes.
+   2 tolvas (Vainilla y Chocolate) y 3 boquillas.
+   Las dos mezclas bajan por sus tuberías, se combinan y la boquilla del
+   centro sirve un solo cono mixto en espiral, que gira con destellos.
    ===================================================== */
 import * as THREE from 'three';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
@@ -4120,7 +4778,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   }
 
   /* ---------- máquina: tolvas, cabezal, tuberías y boquillas ---------- */
-  const S = 1.7;                  // escala del cono y el helado (protagonistas)
+  const S = 1.95;                 // escala del cono y el helado (protagonistas)
   const headY = 1.32, headH = .5, front = .3;
   const nozzleY = headY - headH/2 - .1;
   // base y bandeja
@@ -4169,7 +4827,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   // tres soportes fijos, uno bajo cada boquilla: cada cono servido se queda a la vista
   const serveZ = front - .08;
   const coneY = .3 - .2 * S;       // la punta del cono queda dentro del soporte
-  const serves = SERVES.map(s => {
+  const MIX = SERVES[2];
+  const serves = [MIX].map(s => {
     const st = new THREE.Group(); st.position.set(s.x, 0, serveZ); root.add(st);
     const holder = new THREE.Mesh(new THREE.TorusGeometry(.065 * S, .007, 10, 48), M.chrome); holder.rotation.x = Math.PI/2; holder.position.y = .3; st.add(holder);
     const post = cyl(.008, .008, .3, M.chrome, 10); post.position.set(0, .15, -.1 * S); st.add(post);
@@ -4180,8 +4839,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     const stream = makeStream(s.a, s.b); stream.scale.x = stream.scale.z = S; root.add(stream);
     return {s, g, sw, stream};
   });
-  // brillos discretos cuando queda listo el mixto
-  const sparks = Array.from({length:7}, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:star, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, color:0xfff3d6})); sp.visible = false; root.add(sp); return sp; });
+  // destellos cuando queda listo el cono
+  const sparks = Array.from({length:9}, () => { const sp = new THREE.Sprite(new THREE.SpriteMaterial({map:star, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending, color:0xfff3d6})); sp.visible = false; root.add(sp); return sp; });
   // sombra de contacto
   const sh = tex(128, 128, (g) => { const gr = g.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(12,52,82,.35)'); gr.addColorStop(1,'rgba(12,52,82,0)'); g.fillStyle = gr; g.fillRect(0,0,128,128); });
   const shadow = new THREE.Mesh(new THREE.PlaneGeometry(2.2, .9), new THREE.MeshBasicMaterial({map:sh, transparent:true, depthWrite:false})); shadow.rotation.x = -Math.PI/2; shadow.position.y = -.071; root.add(shadow);
@@ -4192,7 +4851,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     <span class="h3d-tag" data-a="hl"><i style="background:${VAN}"></i>Vainilla</span>
     <span class="h3d-tag" data-a="hr"><i style="background:${CHO}"></i>Chocolate</span>
     <div class="h3d-spouts">${SERVES.slice().sort((a,b) => a.x - b.x).map(s => `<span data-n="${s.name}"><i style="background:${s.b ? `linear-gradient(90deg,${s.a} 50%,${s.b} 50%)` : s.a}"></i>${s.name}</span>`).join('')}</div>
-    <p class="h3d-note">2 sabores · la boquilla del centro los combina</p>`;
+    <p class="h3d-note" id="h3dNote">Vainilla + chocolate · la boquilla del centro los combina</p>`;
   const anchors = {hl: new THREE.Vector3(-.34, headY + headH/2 + .66, -.04), hr: new THREE.Vector3(.34, headY + headH/2 + .66, -.04)};
   const v3 = new THREE.Vector3();
   function placeUI(){
@@ -4204,6 +4863,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   }
   function setNow(s){
     ui.querySelectorAll('.h3d-spouts span').forEach(el => el.classList.toggle('on', s === 'all' || (!!s && el.dataset.n === s.name)));
+    ui.querySelectorAll('.h3d-tag').forEach(el => el.classList.toggle('on', s === 'all'));
   }
 
   /* ---------- cámara y tamaño ---------- */
@@ -4217,56 +4877,50 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   }
   new ResizeObserver(resize).observe(stage); resize();
 
-  /* ---------- secuencia: Vainilla → Chocolate → Mixto → los tres a la vista ---------- */
+  /* ---------- secuencia: las dos mezclas bajan → se combinan → cono mixto ---------- */
   const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
   const easeOutBack = t => { const c = 1.6; return 1 + (c + 1) * Math.pow(t - 1, 3) + c * Math.pow(t - 1, 2); };
   const clamp01 = v => Math.min(1, Math.max(0, v));
-  const SERVE = 3.6, HOLD = 3.2, CYCLE = SERVE * 3 + HOLD, OUT = .55;
-  const T0 = .45, T1 = 2.75;       // la palanca baja en T0 y sube en T1 (tiempo de cada cono)
-  let cur = -2, clock = new THREE.Clock(), T = 0, running = false;
+  const CYCLE = 7.4, T0 = .6, T1 = 3.9, OUT = .6;   // la palanca central baja en T0 y sube en T1
+  let phase = '', clock = new THREE.Clock(), T = 0, running = false;
+  const note = ui.querySelector('#h3dNote');
+  function setPhase(p){
+    if(p === phase) return; phase = p;
+    setNow(p === 'flow' ? 'all' : p === 'done' ? MIX : null);
+    if(note) note.textContent = p === 'done' ? 'Listo: un cono mixto perfecto' : 'Vainilla + chocolate · la boquilla del centro los combina';
+  }
   function update(dt){
     T += dt;
-    const t = T % CYCLE;
-    const active = t < SERVE * 3 ? Math.floor(t / SERVE) : -1;
+    const t = T % CYCLE, o = serves[0], lever = levers[2];
     const out = t > CYCLE - OUT ? ease((t - (CYCLE - OUT)) / OUT) : 0;
-    if(active !== cur){ cur = active; setNow(active < 0 ? 'all' : SERVES[active]); }
-    let flowing = null, mixSpin = 0;
-    serves.forEach((o, i) => {
-      const lt = t - i * SERVE, lever = levers[i];
-      if(lt < 0){ o.g.scale.setScalar(.001); o.sw.geometry.setDrawRange(0, 0); o.stream.visible = false; lever.rotation.x = 0; lever.userData.knob.material = M.knob; return; }
-      // 1) aparece el cono en su soporte
-      const pop = lt < .35 ? easeOutBack(lt / .35) : 1;
-      o.g.scale.setScalar(Math.max(.001, S * pop * (1 - out)));
-      // 2) palanca
-      const pull = lt < T0 ? 0 : lt < T0 + .3 ? ease((lt - T0) / .3) : lt < T1 ? 1 : lt < T1 + .3 ? 1 - ease((lt - T1) / .3) : 0;
-      lever.rotation.x = .5 * pull; lever.userData.knob.material = pull > .05 ? M.knobOn : M.knob;
-      // 3) el helado sale en espiral y arma el cono
-      const f = ease(clamp01((lt - T0 - .2) / (T1 - T0 - .1)));
-      o.sw.geometry.setDrawRange(0, Math.floor(o.sw.userData.total * f / 6) * 6);
-      const on = lt > T0 + .15 && lt < T1 + .05 && !out;
-      o.stream.visible = on;
-      if(on){
-        flowing = o.s;
-        const p = o.sw.userData.curve.getPointAt(Math.min(1, f));
-        const topY = coneY + S * (.275 + p.y) + .03;
-        o.stream.scale.y = Math.max(.01, nozzleY - topY);
-        o.stream.position.set(o.s.x + p.x * S * .5, nozzleY, serveZ); o.stream.rotation.y += dt * 2;
-      }
-      // 4) una vuelta completa para mostrarlo y queda de frente
-      const sp = lt > T1 + .3 ? clamp01((lt - T1 - .3) / 1.1) : 0;
-      o.g.rotation.y = ease(sp) * Math.PI * 2;
-      if(i === 2) mixSpin = sp;
-    });
-    // tuberías activas
-    const act = !flowing ? [] : flowing.name === 'Vainilla' ? ['vL'] : flowing.name === 'Chocolate' ? ['cR'] : ['vC', 'cC'];
-    Object.entries(tubes).forEach(([id, m]) => { const a = act.includes(id); m.material.opacity += ((a ? 1 : .28) - m.material.opacity) * Math.min(1, dt * 6); if(a) m.material.map.offset.x -= dt * 1.6; });
-    // las tolvas bajan un poco mientras sirven
-    hoppers.forEach((h, i) => { const use = !!flowing && (flowing.name === 'Mixto' || (i === 0 ? flowing.name === 'Vainilla' : flowing.name === 'Chocolate')); h.fill.scale.y += ((use ? .33 : .36) - h.fill.scale.y) * Math.min(1, dt * (use ? .6 : 1.5)); h.fill.position.y = h.fill.scale.y / 2 + .01; });
-    // destellos discretos alrededor del mixto
+    // 1) aparece el cono bajo la boquilla central
+    const pop = t < .4 ? easeOutBack(t / .4) : 1;
+    o.g.scale.setScalar(Math.max(.001, S * pop * (1 - out)));
+    // 2) palanca central
+    const pull = t < T0 ? 0 : t < T0 + .3 ? ease((t - T0) / .3) : t < T1 ? 1 : t < T1 + .3 ? 1 - ease((t - T1) / .3) : 0;
+    lever.rotation.x = .5 * pull; lever.userData.knob.material = pull > .05 ? M.knobOn : M.knob;
+    // 3) el helado mixto sale en espiral y arma el cono
+    const f = ease(clamp01((t - T0 - .2) / (T1 - T0 - .1)));
+    o.sw.geometry.setDrawRange(0, Math.floor(o.sw.userData.total * f / 6) * 6);
+    const on = t > T0 + .15 && t < T1 + .05 && !out;
+    o.stream.visible = on;
+    if(on){
+      const p = o.sw.userData.curve.getPointAt(Math.min(1, f));
+      const topY = coneY + S * (.275 + p.y) + .03;
+      o.stream.scale.y = Math.max(.01, nozzleY - topY);
+      o.stream.position.set(MIX.x + p.x * S * .5, nozzleY, serveZ); o.stream.rotation.y += dt * 2;
+    }
+    // 4) una vuelta para mostrarlo, con destellos, y queda de frente
+    const sp = t > T1 + .3 ? clamp01((t - T1 - .3) / 1.4) : 0;
+    o.g.rotation.y = ease(sp) * Math.PI * 2;
+    setPhase(t < T0 ? 'start' : t < T1 + .1 ? 'flow' : 'done');
+    // tuberías: las dos tolvas alimentan la boquilla central
+    Object.entries(tubes).forEach(([id, m]) => { const a = on && (id === 'vC' || id === 'cC'); m.material.opacity += ((a ? 1 : .22) - m.material.opacity) * Math.min(1, dt * 6); if(a) m.material.map.offset.x -= dt * 1.6; });
+    hoppers.forEach(h => { h.fill.scale.y += ((on ? .32 : .36) - h.fill.scale.y) * Math.min(1, dt * (on ? .6 : 1.5)); h.fill.position.y = h.fill.scale.y / 2 + .01; });
     sparks.forEach((spk, i) => {
-      const life = mixSpin > 0 && mixSpin < 1 ? Math.sin(Math.min(1, mixSpin * 1.4 - i * .06) * Math.PI) : 0;
-      spk.visible = life > 0;
-      if(spk.visible){ const a = i / sparks.length * Math.PI * 2 + mixSpin * 1.5, r = .28 + (i % 3) * .05; spk.position.set(Math.cos(a) * r, coneY + S * .36 + Math.sin(a * 1.3) * .2, serveZ + Math.sin(a) * .15); spk.scale.setScalar(.07 * life + .015); spk.material.opacity = life * .8; }
+      const life = sp > 0 && sp < 1 ? Math.sin(clamp01(sp * 1.3 - i * .05) * Math.PI) : 0;
+      spk.visible = life > 0 && !out;
+      if(spk.visible){ const a = i / sparks.length * Math.PI * 2 + sp * 2, r = .3 + (i % 3) * .06; spk.position.set(MIX.x + Math.cos(a) * r, coneY + S * .38 + Math.sin(a * 1.3) * .24, serveZ + Math.sin(a) * .16); spk.scale.setScalar(.08 * life + .015); spk.material.opacity = life * .9; }
     });
     root.rotation.y = Math.sin(T * .25) * .08;
   }
@@ -4277,7 +4931,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
     placeUI();
     renderer.render(scene, camera);
   }
-  if(reduce){ T = SERVE * 3 + 1.6; }   // sin movimiento: los tres conos listos
+  if(reduce){ T = T1 + 2.2; }   // sin movimiento: el cono mixto listo
   function loop(on){ if(on === running) return; running = on; renderer.setAnimationLoop(on ? tick : null); if(on) clock.getDelta(); }
   let vis = true;
   new IntersectionObserver(([en]) => { vis = en.isIntersecting; loop(vis && !document.hidden); }).observe(stage);
@@ -4285,7 +4939,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
   update(0); root.updateMatrixWorld(); placeUI(); renderer.render(scene, camera);
   stage.classList.add('ready');
   loop(true);
-  window.GMHero = {at: t => { T = t; cur = -2; update(0); root.updateMatrixWorld(); placeUI(); renderer.render(scene, camera); }};
+  window.GMHero = {at: t => { T = t; phase = ''; update(0); root.updateMatrixWorld(); placeUI(); renderer.render(scene, camera); }};
 })();
 </script>
 </body>

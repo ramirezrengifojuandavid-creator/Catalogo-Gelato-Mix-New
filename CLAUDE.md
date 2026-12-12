@@ -17,7 +17,7 @@ Guía de trabajo para Claude Code en este repositorio. Léela completa antes de 
 
 ```
 /
-├── index.html          # Todo el sitio: HTML + CSS + JS (unas 4.200 líneas, ~373 KB)
+├── index.html          # Todo el sitio: HTML + CSS + JS (unas 4.950 líneas, ~400 KB)
 ├── media/              # prep.mp4 y prep.jpg (video), icon-192.png (ícono) y og.jpg (imagen al compartir)
 ├── robots.txt, sitemap.xml  # SEO (apuntan a la URL pública)
 ├── vendor/
@@ -32,9 +32,9 @@ Guía de trabajo para Claude Code en este repositorio. Léela completa antes de 
 
 Dentro de `index.html` hay tres bloques de script:
 
-1. **Script clásico**: datos (`PRODUCTS`, `LINES`, `KITS`, `FAQS`, `ACADEMIA`, `MACHINES`, `PREP`), catálogo con filtros, buscador y carrusel, carrito (`cart`, `localStorage` `gm_cart`), WhatsApp (`orderMessage`, `openWhatsApp`, `sendToWhatsApp`), calculadora de rentabilidad, kits y dibujo de etiquetas de las bolsas (`paintLabel`, `paintFront`, `paintBack`).
+1. **Script clásico**: datos (`PRODUCTS`, `LINES`, `PROMO`, `SHOW_MACHINES`, `FAQS`, `ACADEMIA`, `MACHINES`, `PREP`), catálogo con filtros, buscador y carrusel, carrito (`cart`, `localStorage` `gm_cart`, validado con `cleanItems`), promoción 20 + 1 (`promoGifts`, `promoState`), constructor **Arma tu caja** (`box`, `localStorage` `gm_box`, `renderBoxGrid`, `renderBoxSummary`, `boxToCart`), WhatsApp (`orderMessage`, `openWhatsApp`, `sendToWhatsApp`), calculadora de rentabilidad y dibujo de etiquetas de las bolsas (`paintLabel`, `paintFront`, `paintBack`; `paintBagImgs` las usa como fotos en las tarjetas).
 2. **Módulo three.js** (`importmap` → `./vendor/`): máquinas 3D de `#maquinas` (`GM3D`) y bolsas 3D del catálogo (`initPouches`, con respaldo plano `flatPouches`).
-3. **Módulo three.js del hero** (`#heroStage`, `GMHero`): máquina con dos tolvas (Vainilla y Chocolate) y tres boquillas: sirve un cono de vainilla, uno de chocolate y el mixto por la boquilla central; los tres quedan a la vista.
+3. **Módulo three.js del hero** (`#heroStage`, `GMHero`): máquina con dos tolvas (Vainilla y Chocolate) y tres boquillas: las dos mezclas bajan y la boquilla central sirve **un solo cono mixto**.
 
 No hay backend, compilación ni `package.json`. Los logos van en base64 dentro de `index.html` (`LOGO`, `LOGOW`).
 
@@ -64,9 +64,12 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 - **Primero el celular**: prueba en 390 px. No puede haber scroll horizontal.
 - Un llamado a la acción principal por sección; WhatsApp siempre accesible.
 - Las máquinas 3D muestran el funcionamiento real: **2 sabores y la boquilla central combinada**.
+- Orden de la página: barra 20 + 1, menú (Inicio, Mezclas, Sabores, Promoción 20 + 1, Calculadora, Kits, Aprende, Contacto), héroe, categorías y más pedidos (`#mezclas`), promoción (`#promo`), diferencias Tradicional/Premium, catálogo, Arma tu caja (`#kits`), calculadora, academia, preparación, preguntas, contacto.
+- **Promoción 20 + 1** (configurable en `PROMO`): por cada 20 bolsas de Tradicional o Premium (cualquier sabor) va 1 bolsa adicional sin costo (`Math.floor(n/20)`). Limpieza, Yogurt, Sin Azúcar y Vending no cuentan. Internamente el regalo es Tradicional, pero al cliente solo se le dice "bolsa adicional"; el regalo nunca cuenta para más regalos.
+- No hay testimonios porque no hay reseñas reales; no los inventes.
 - Las bolsas del catálogo giran 120° y vuelven de frente (ciclo de 7 s, en ola); al girar muestran un reverso de marca (`paintCardBack`).
 - El héroe no lleva partículas ni adornos que compitan con la máquina.
-- Las dos máquinas (mesa y piso) **llegan en enero de 2027**: estado `jan` en `MACHINES`. Cuando lleguen, cambia el estado (ver `MACHINE_STATUS`) y quita el aviso "Nuevo" del héroe.
+- Las dos máquinas (mesa y piso) **llegan en enero de 2027**: estado `jan` en `MACHINES`. Por ahora están **ocultas** (`SHOW_MACHINES = false`): el código y las secciones `#maquinas` y `#ruta` siguen en el archivo con `data-feature="machines"`. Para mostrarlas, pon `SHOW_MACHINES = true` y cambia el estado (ver `MACHINE_STATUS`).
 - No vuelvas a agregar lo que se eliminó a propósito: el Club Gelato (cuentas y puntos) y las máquinas de granizado y de yogurt.
 - Antes de cambiar colores, tipografías o estructura visual, **pregúntale al dueño qué cambia y qué no**.
 
@@ -89,7 +92,7 @@ No hay backend, compilación ni `package.json`. Los logos van en base64 dentro d
 ## 8. Pruebas
 
 ```bash
-python3 tests/smoke_test.py            # 9 verificaciones: secciones, conteos, buscador, carrito, WhatsApp, responsive, errores JS
+python3 tests/smoke_test.py            # 17 verificaciones: secciones y menú, conteos, buscador, promoción 20 + 1 (19, 20, 21, 39, 40, 41 y 60 bolsas), Arma tu caja, carrito, WhatsApp, calculadora, 390 px, errores JS
 python3 tests/smoke_test.py --shots    # además guarda capturas en tests/screenshots/ (ignoradas por git)
 ```
 
